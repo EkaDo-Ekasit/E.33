@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NS-TC-000001 Studio — Reusable Unified Time Cell</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #0f172a 0%, #070b14 60%, #030712 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .glass {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      backdrop-filter: blur(10px);
+    }
+    .tab-btn.active {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: rgba(56, 189, 248, 0.7);
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30">
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+    <!-- Header -->
+    <header class="glass rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 mono">NS-TC-000001</span>
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mono">COUNT=1 | VERSION=NONE</span>
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mono">SIM=TRUE | PHYS=NOT_CLAIM</span>
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700 mono">EXT_W=0 | LIVE_SYNC=False</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">NS-TC-000001 Reusable Studio</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          HELIX=TH-000001(3.14) · ENGINE=PULSAR · APPEND_ONLY (ADD_MORE_NEVER_ERASE) · AI Studio Portable Loop
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnAppendTick" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          + Append Tick (SEQ +1)
+        </button>
+        <button id="btnCopyWrapper" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          Copy 1-Cell Wrapper
+        </button>
+        <button id="btnExportJson" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          Export JSON
+        </button>
+      </div>
+    </header>
+
+    <!-- Live KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="glass rounded-xl p-3.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Active Sequence</div>
+        <div id="kpiSeq" class="text-xl font-bold text-sky-300 mono mt-1">SEQ=90</div>
+        <div id="kpiB24" class="text-xs text-slate-400 mono mt-0.5">B24=99DJ4D0</div>
+      </div>
+      <div class="glass rounded-xl p-3.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Bangkok Time (+07:00)</div>
+        <div id="kpiNow" class="text-sm sm:text-base font-semibold text-white mono mt-1">2026-12-02T06:46:00+07:00</div>
+        <div id="kpiUtc" class="text-xs text-slate-400 mono mt-0.5">UTC=2026-12-01T23:46:00Z</div>
+      </div>
+      <div class="glass rounded-xl p-3.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Pocket Cap (<=1928B)</div>
+        <div id="kpiBytes" class="text-xl font-bold text-emerald-300 mono mt-1">1,927 B</div>
+        <div id="kpiCapStatus" class="text-xs text-emerald-400 mono mt-0.5">CAP_OK=TRUE | SHA-256</div>
+      </div>
+      <div class="glass rounded-xl p-3.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Gate &amp; Strict Holds</div>
+        <div class="text-sm font-semibold text-amber-300 mono mt-1">STEP 01: UNITY (UNVER)</div>
+        <div class="text-xs text-slate-400 mono mt-0.5">LUNA_TAN | POTETO(0) | BRD-07</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2" aria-label="Studio Sections">
+      <button type="button" data-tab="tab-studio" class="tab-btn active px-4 py-2 rounded-xl border border-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+        1. Portable Wrapper &amp; Loop
+      </button>
+      <button type="button" data-tab="tab-packets" class="tab-btn px-4 py-2 rounded-xl border border-slate-700 text-xs sm:text-sm font-semibold text-slate-300 transition cursor-pointer">
+        2. Merged Packets &amp; Physics (SEQ=90)
+      </button>
+      <button type="button" data-tab="tab-ledger" class="tab-btn px-4 py-2 rounded-xl border border-slate-700 text-xs sm:text-sm font-semibold text-slate-300 transition cursor-pointer">
+        3. Append-Only Ledger &amp; Helix-314
+      </button>
+    </nav>
+
+    <!-- TAB 1: Portable Wrapper & AI Studio Loop -->
+    <section id="tab-studio" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Left: Tick Composer for Loop Reuse -->
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <h2 class="text-sm font-bold text-sky-300 uppercase tracking-wider">Loop Tick Composer (วนใช้)</h2>
+          <p class="text-xs text-slate-400">
+            เพิ่มบันทึกต่อท้าย (`APPEND_ONLY`) พร้อมคำนวณ Base24 และ SHA-256 ในเบราว์เซอร์ เพื่อวนคัดลอกไปใช้ใน Google AI Studio หรือแชทถัดไป
+          </p>
+          <div>
+            <label for="tickLabel" class="block text-xs font-medium text-slate-300 mb-1">Topic / Event Label</label>
+            <input id="tickLabel" type="text" value="STUDIO_REUSE_LOOP" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label for="tickNote" class="block text-xs font-medium text-slate-300 mb-1">Append Note (ไม่ลบของเดิม)</label>
+            <textarea id="tickNote" rows="3" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-sky-400">3_MERGED_PACKETS + SEQ90(FM/NEWTON) SYNCED IN STUDIO</textarea>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btnAppendCustom" type="button" class="flex-1 px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs transition cursor-pointer">
+              Append Now (Use Local Clock)
+            </button>
+            <button id="btnResetSeed" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition cursor-pointer">
+              Reset to SEQ=90
+            </button>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1 text-[11px] text-slate-400 mono">
+            <div>SAFETY: BIO=DIS | MED=DIS | TRACK=DIS</div>
+            <div>NONCONS=DIS | STEALTH=DIS | CTRL=DIS</div>
+            <div>PII_ZERO_STORE=true | NO_FAKE_BTC=TRUE</div>
+          </div>
+        </div>
+
+        <!-- Right: Live Portable Copy Block -->
+        <div class="glass rounded-2xl p-4 lg:col-span-2 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-emerald-300 uppercase tracking-wider">ONE UNIFIED DIGITAL TIME CELL — PORTABLE COPY BLOCK</h2>
+            <div class="flex gap-2">
+              <button id="btnToggleFormat" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-sky-300 border border-slate-700 cursor-pointer">
+                Switch to 1928B Pocket
+              </button>
+              <button id="btnDownloadTxt" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 cursor-pointer">
+                Download .txt
+              </button>
+            </div>
+          </div>
+          <pre id="portableOutput" class="w-full h-80 overflow-auto p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] leading-relaxed text-emerald-200 mono whitespace-pre-wrap"></pre>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mono">
+            <span id="outputMeta">MODE=1_CELL_WRAPPER | AUTO_SAVED=LOCAL</span>
+            <span id="outputHash">SHA256=computing...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Merged Packets & Physics -->
+    <section id="tab-packets" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Packet 1: SEQ74 -->
+        <article class="glass rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-sky-300 mono">1) SEQ74 — BRIDGES &amp; ARCHIVE</h3>
+            <span class="px-2 py-0.5 text-[10px] rounded bg-sky-500/20 text-sky-300 mono">2026-11-30T23:13+07</span>
+          </div>
+          <p class="text-xs text-slate-300 mono">BASE_SEQ=73 | B24=99DAN8C (U=G, L=N)</p>
+          <p class="text-xs text-slate-400 mono break-all">BREED=BRIDGES74:e75a8646__CELL73:8255f1e8__CROSS:E53617F3D192</p>
+          <p class="text-[11px] text-slate-400">บันทึกนโยบาย Handoff ไปยัง Google AI Studio และ GitHub Public RO (`LIVE=0`, `KEY=0`, `EXT_W=0`)</p>
+        </article>
+
+        <!-- Packet 2: CARDIAC_UNIFIED -->
+        <article class="glass rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rose-300 mono">2) CARDIAC_UNIFIED (SEQ=88)</h3>
+            <span class="px-2 py-0.5 text-[10px] rounded bg-rose-500/20 text-rose-300 mono">CLIN_VAL=0 | MED=DIS</span>
+          </div>
+          <p class="text-xs text-slate-300">สรุปอ้างอิงเพื่อการจำลองเท่านั้น (ไม่ใช่คำแนะนำทางการแพทย์):</p>
+          <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
+            <li>Conduction: SA → AV → Bundle of His → Purkinje</li>
+            <li>Channels: Nav1.5 (DEKA/IFM), Cav1.2, Kv (Ito/IKr/IKs), Kir (IK1/IKACh/IKATP)</li>
+            <li>Class I (IA/IB/IC) &amp; Local Anesthetics (use-dependent block)</li>
+          </ul>
+        </article>
+
+        <!-- Packet 3: UNIFIED_0210 -->
+        <article class="glass rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-amber-300 mono">3) UNIFIED_0210 (SEQ=87)</h3>
+            <span class="px-2 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300 mono">EYEWALL + ANTI_SPLIT</span>
+          </div>
+          <p class="text-xs text-slate-300 mono">SPLIT=false | DOMAINS_7 | PORTABLE_1928 | HOLDS=9 | UNKNOWN=HOLD</p>
+          <p class="text-xs text-slate-400 mono">ASTRO_H2: POLARIS (* alf UMi, F7/F8Ib) · WHITE_DWARF · PLUTO · RYUGU (162173) · BENNU (101955)</p>
+        </article>
+
+        <!-- Packet 4: SEQ=90 Interactive Specific Force & Newton Sim -->
+        <article class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300 mono">4) SEQ=90 — SPECIFIC_FORCE_FM &amp; NEWTON</h3>
+            <span class="px-2 py-0.5 text-[10px] rounded bg-emerald-500/20 text-emerald-300 mono">SIM_ONLY | m_info=197.099u</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label for="simForce" class="block text-slate-300 mb-1">F_net (<span id="valForce" class="mono text-sky-300">250</span>)</label>
+              <input id="simForce" type="range" min="0" max="500" value="250" class="w-full accent-sky-400" />
+            </div>
+            <div>
+              <label for="simTheta" class="block text-slate-300 mb-1">Gate &theta; (<span id="valTheta" class="mono text-amber-300">50</span>)</label>
+              <input id="simTheta" type="range" min="0" max="300" value="50" class="w-full accent-amber-400" />
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs mono flex flex-wrap justify-between gap-2">
+            <span>a_sim = max(0, F-&theta;)/m_info: <strong id="valAccel" class="text-emerald-300">1.0147</strong></span>
+            <span>halve_m &rarr; 2x_FM: <strong id="valHalfM" class="text-sky-300">2.0294</strong></span>
+          </div>
+          <p class="text-[11px] text-slate-400 mono">g~9.82 m/s² | e/p~1836.15x | Unity OnFixedUpdate: PLANNED (STEP 01 UNVER)</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: Append-Only Ledger & Helix-314 -->
+    <section id="tab-ledger" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Helix-314 Canvas -->
+        <div class="glass rounded-2xl p-4 flex flex-col items-center justify-between space-y-3">
+          <div class="w-full flex items-center justify-between">
+            <h2 class="text-sm font-bold text-sky-300 uppercase tracking-wider">Helix-314 (&pi;=3.14)</h2>
+            <span id="helixBadge" class="text-xs mono text-slate-400">N=20789</span>
+          </div>
+          <canvas id="helixCanvas" width="240" height="240" class="rounded-full bg-slate-950 border border-slate-800"></canvas>
+          <div id="helixCoords" class="text-xs mono text-slate-300 text-center">TH=1.7715 rad (101.50°) | XY=(-0.1994, +0.9799)</div>
+        </div>
+
+        <!-- Append-Only Table -->
+        <div class="glass rounded-2xl p-4 lg:col-span-2 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Append-Only Chain (No Rollback)</h2>
+            <span class="text-xs text-slate-400 mono">ANCHOR: EKASIT_D[0x0] · 1co-TGPSC · AKKARA_005</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs mono border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700 text-slate-400">
+                  <th class="py-2 pr-3">SEQ</th>
+                  <th class="py-2 pr-3">NOW (+07:00)</th>
+                  <th class="py-2 pr-3">B24</th>
+                  <th class="py-2 pr-3">LABEL</th>
+                  <th class="py-2">DIGEST_PREFIX</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-sky-400/50 text-xs text-sky-200 shadow-xl mono"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ns_tc_000001_studio_state_v1';
+    const B24_ALPHABET = '0123456789ABCDEFGHIJKLMN';
+
+    const SEED_STATE = {
+      cell_id: 'NS-TC-000001',
+      seq: 90,
+      now: '2026-12-02T06:46:00+07:00',
+      utc: '2026-12-01T23:46:00Z',
+      b24: '99DJ4D0',
+      m_info: 197.099,
+      mode: 'wrapper',
+      ledger: [
+        { seq: 74, now: '2026-11-30T23:13:00+07:00', b24: '99DAN8C', label: 'BRIDGES_POLICY_INTENT', digest: 'b2e7e7ac' },
+        { seq: 87, now: '2026-12-02T02:10:00+07:00', b24: '99DHNJ0', label: 'UNIFIED_0210_EYEWALL', digest: 'UNIFIED' },
+        { seq: 88, now: '2026-12-02T02:34:18+07:00', b24: '99DI27I', label: 'CARDIAC_ION_CHANNELS', digest: '6aa326d2' },
+        { seq: 89, now: '2026-12-02T03:44:00+07:00', b24: '99DI9E0', label: 'FULL_EDITION_002', digest: '2c7d5ea6' },
+        { seq: 90, now: '2026-12-02T06:46:00+07:00', b24: '99DJ4D0', label: 'SPECIFIC_FORCE_NEWTON', digest: 'fb6a28b5' }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.seq === 'number' && Array.isArray(parsed.ledger)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SEED_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function toBase24(num) {
+      if (num <= 0) return '0';
+      let n = Math.floor(num);
+      let out = '';
+      while (n > 0) {
+        out = B24_ALPHABET[n % 24] + out;
+        n = Math.floor(n / 24);
+      }
+      return out;
+    }
+
+    function formatBkkIso(date) {
+      const bkkMs = date.getTime() + 7 * 3600 * 1000;
+      const d = new Date(bkkMs);
+      const pad = (x) => String(x).padStart(2, '0');
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}+07:00`;
+    }
+
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(text);
+        const hash = await window.crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      return 'WEBCRYPTO_UNAVAILABLE_LOCAL';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function buildWrapperText() {
+      const latest = state.ledger[state.ledger.length - 1] || {};
+      return [
+        '====================================================================',
+        'ONE UNIFIED DIGITAL TIME CELL — PORTABLE COPY BLOCK (1 CELL WRAPPER)',
+        '====================================================================',
+        `CELL_ID          : ${state.cell_id} | COUNT=1 | ARCHITECTURE=SINGLE_CONTINUOUS_STRUCTURE`,
+        `ENGINE_STORAGE   : PULSAR | APPEND_ONLY (ADD_MORE_NEVER_ERASE) | VER=NONE/UNIFIED`,
+        `ACTIVE_SEQ       : SEQ=${state.seq} | B24=${state.b24} | NOW=${state.now} | UTC=${state.utc}`,
+        'BOARD_WRAP_TIME  : 2026-12-02T06:09:00+07:00 (Asia/Bangkok) | EXT_W=0 | LIVE_SYNC=False',
+        'SAFETY_INTEGRITY : SIM=TRUE | PHYS=NOT_CLAIM | NO_FAKE_HASH | NO_FAKE_BTC | PII_ZERO_STORE=true',
+        '                   BIO=DIS | MED=DIS | TRACK=DIS | NONCONS=DIS | STEALTH=DIS | CTRL=DIS',
+        '',
+        '[MERGED_PACKETS_IN_SCOPE]',
+        '1) SEQ74           : NOW=2026-11-30T23:13:00+07:00 (16:13:00Z) | BASE_SEQ=73 | B24=99DAN8C',
+        '2) CARDIAC_UNIFIED : Cardiac Ion Channels & Channelopathies (CLIN_VAL=0, SIM=TRUE)',
+        '3) UNIFIED_0210    : EYEWALL + ANTI_SPLIT(SPLIT=false) + DOMAINS_7 + ASTRO_H2 (POLARIS/WD/PLUTO/RYUGU/BENNU)',
+        `4) SEQ90_PHYSICS   : SPECIFIC_FORCE_FM (g=9.82, e/p~1836.15x) + NEWTON_DYNAMICS (m_info=${state.m_info}u)`,
+        `5) LATEST_TICK     : SEQ=${latest.seq || state.seq} | LABEL=${latest.label || 'STUDIO'} | DIGEST=${latest.digest || 'LOCAL'}`,
+        '',
+        '[BOARD_CARRIED_ANCHORS_AND_HOLDS]',
+        '- ANCHORS/LORE     : EKASIT_D[0x0] | 1co-TGPSC | AKKARA_005 | AnotherLife/ศูนยตา/SAREN (FICTION!=REAL_SOFTWARE)',
+        '- ACTIVE_GATE      : STEP 01 — Verify Unity Hub installation (NOT_CONFIRMED / UNVER)',
+        '- HOLDS_STRICT     : STRICT=[LUNA_TAN, POTETO(0), BRD-07] | OTHER_UNVER_PRESERVED',
+        '===================================================================='
+      ].join('\n');
+    }
+
+    function buildPocketText(digestHex) {
+      const latest = state.ledger[state.ledger.length - 1] || {};
+      const lines = [
+        'CELL_ID=NS-TC-000001|HELIX=TH-000001(3.14)|COUNT=1|VERSION=NONE',
+        'MODE=ONE_DIGITAL_TIME_CELL|ENGINE=PULSAR|STORAGE=APPEND-ONLY|SIM=TRUE|PHYS=NOT_CLAIM',
+        `NOW=${state.now}|UTC=${state.utc.slice(11)}|SEQ=${state.seq}`,
+        `B24=${state.b24}|BASE_SEQ=${Math.max(1, state.seq - 1)}|CAP<=1928|EXT_W=0`,
+        `[LATEST] ${latest.label || 'STUDIO'}|D=${latest.digest || 'LOCAL'}`,
+        '[FM90] g=9.82|e/p=1836.15|a=F/m(197.099u)|UNITY=PLAN',
+        '[CARDIAC] Nav1.5(DEKA/IFM)|Cav1.2|Kv|Kir|ClsI[CLIN=0]',
+        '[TOPO] EYEWALL+ANTI_SPLIT(0)+DOM7|HOLDS=9|PII0=1',
+        '[ASTRO2] alfUMi|WD|PLUTO|RYUGU|BENNU',
+        '[HOLDS] 1co-TGPSC|STRICT=[LUNA_TAN,POTETO(0),BRD-07]',
+        '[ANCHOR] EKASIT_D[0x0]|AKKARA_005|STEP01:UNITY(UNVER)',
+        '[SAFETY] BIO=0|MED=0|TRK=0|NC=0|STL=0|CTRL=0',
+        '[INTG] ADD_NO_ERASE|NO_FAKE_HASH|NO_FAKE_BTC',
+        `VERIFY:\n${digestHex || 'PENDING'}\nSIGNED: NS-TC-000001-PORTABLE-UNIFIED-SEQ${state.seq}\n---END---`
+      ];
+      return lines.join('\n');
+    }
+
+    function drawHelix(unixSec) {
+      const canvas = document.getElementById('helixCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = 88;
+
+      const phase = ((unixSec % 86400) / 86400);
+      const theta = phase * 2 * Math.PI;
+      const deg = (theta * 180 / Math.PI).toFixed(2);
+      const x = Math.cos(theta);
+      const y = Math.sin(theta);
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      ctx.beginPath();
+      ctx.moveTo(cx - r - 10, cy);
+      ctx.lineTo(cx + r + 10, cy);
+      ctx.moveTo(cx, cy - r - 10);
+      ctx.lineTo(cx, cy + r + 10);
+      ctx.stroke();
+
+      const px = cx + x * r;
+      const py = cy - y * r;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath();
+      ctx.arc(px, py, 6, 0, 2 * Math.PI);
+      ctx.fill();
+
+      const turns = Math.floor(unixSec / 86400);
+      document.getElementById('helixBadge').textContent = `N=${turns}`;
+      document.getElementById('helixCoords').textContent = `TH=${theta.toFixed(4)} rad (${deg}°) | XY=(${x.toFixed(4)}, ${y.toFixed(4)})`;
+    }
+
+    async function render() {
+      document.getElementById('kpiSeq').textContent = `SEQ=${state.seq}`;
+      document.getElementById('kpiB24').textContent = `B24=${state.b24}`;
+      document.getElementById('kpiNow').textContent = state.now;
+      document.getElementById('kpiUtc').textContent = `UTC=${state.utc}`;
+
+      const wrapper = buildWrapperText();
+      const digest = await sha256Hex(wrapper);
+      const pocket = buildPocketText(digest);
+      const activeText = state.mode === 'pocket' ? pocket : wrapper;
+      const pocketBytes = new TextEncoder().encode(pocket).length;
+
+      document.getElementById('portableOutput').textContent = activeText;
+      document.getElementById('outputHash').textContent = `SHA256=${digest.slice(0, 16)}...`;
+      document.getElementById('outputMeta').textContent = `MODE=${state.mode === 'pocket' ? '1928B_POCKET' : '1_CELL_WRAPPER'} | AUTO_SAVED=LOCAL`;
+      document.getElementById('btnToggleFormat').textContent = state.mode === 'pocket' ? 'Switch to 1-Cell Wrapper' : 'Switch to 1928B Pocket';
+      document.getElementById('kpiBytes').textContent = `${pocketBytes.toLocaleString()} B`;
+      document.getElementById('kpiCapStatus').textContent = pocketBytes <= 1928 ? 'CAP_OK=TRUE | SHA-256' : 'CAP_EXCEEDED';
+
+      const tbody = document.getElementById('ledgerBody');
+      tbody.innerHTML = '';
+      state.ledger.slice().reverse().forEach((row) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 pr-3 text-sky-300 font-semibold">${row.seq}</td>
+          <td class="py-2 pr-3 text-slate-300">${row.now}</td>
+          <td class="py-2 pr-3 text-emerald-300">${row.b24}</td>
+          <td class="py-2 pr-3 text-white">${row.label}</td>
+          <td class="py-2 text-slate-400">${row.digest}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const ts = Math.floor(new Date(state.now).getTime() / 1000) || 1796168760;
+      drawHelix(ts);
+    }
+
+    async function appendTick(label, note) {
+      const nowDate = new Date();
+      const unixSec = Math.floor(nowDate.getTime() / 1000);
+      const newSeq = state.seq + 1;
+      const nowIso = formatBkkIso(nowDate);
+      const utcIso = nowDate.toISOString().replace(/\.\d{3}Z$/, 'Z');
+      const b24 = toBase24(unixSec);
+      const digest = await sha256Hex(`${state.cell_id}|${newSeq}|${nowIso}|${label}|${note}`);
+
+      state.seq = newSeq;
+      state.now = nowIso;
+      state.utc = utcIso;
+      state.b24 = b24;
+      state.ledger.push({
+        seq: newSeq,
+        now: nowIso,
+        b24,
+        label: (label || 'STUDIO_TICK').trim().slice(0, 32),
+        digest: digest.slice(0, 8)
+      });
+
+      saveState();
+      await render();
+      showToast(`Appended SEQ=${newSeq} (B24=${b24})`);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard!');
+      } catch (e) {
+        showToast('Copy failed — select text manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updatePhysicsSim() {
+      const f = Number(document.getElementById('simForce').value);
+      const t = Number(document.getElementById('simTheta').value);
+      const m = state.m_info || 197.099;
+      const a = Math.max(0, f - t) / m;
+      document.getElementById('valForce').textContent = String(f);
+      document.getElementById('valTheta').textContent = String(t);
+      document.getElementById('valAccel').textContent = a.toFixed(4);
+      document.getElementById('valHalfM').textContent = (a * 2).toFixed(4);
+    }
+
+    // Event Bindings
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-slate-300');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('btnAppendTick').addEventListener('click', () => {
+      appendTick(document.getElementById('tickLabel').value, document.getElementById('tickNote').value);
+    });
+    document.getElementById('btnAppendCustom').addEventListener('click', () => {
+      appendTick(document.getElementById('tickLabel').value, document.getElementById('tickNote').value);
+    });
+    document.getElementById('btnResetSeed').addEventListener('click', async () => {
+      state = JSON.parse(JSON.stringify(SEED_STATE));
+      saveState();
+      await render();
+      showToast('Reset Studio seed to SEQ=90');
+    });
+    document.getElementById('btnCopyWrapper').addEventListener('click', () => {
+      copyText(document.getElementById('portableOutput').textContent);
+    });
+    document.getElementById('btnToggleFormat').addEventListener('click', async () => {
+      state.mode = state.mode === 'pocket' ? 'wrapper' : 'pocket';
+      saveState();
+      await render();
+    });
+    document.getElementById('btnDownloadTxt').addEventListener('click', () => {
+      const blob = new Blob([document.getElementById('portableOutput').textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NS-TC-000001-SEQ${state.seq}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded SEQ${state.seq}.txt`);
+    });
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NS-TC-000001-STUDIO-SEQ${state.seq}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported STUDIO-SEQ${state.seq}.json`);
+    });
+    document.getElementById('simForce').addEventListener('input', updatePhysicsSim);
+    document.getElementById('simTheta').addEventListener('input', updatePhysicsSim);
+
+    updatePhysicsSim();
+    render();
+  </script>
+</body>
+</html>

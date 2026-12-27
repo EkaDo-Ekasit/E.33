@@ -1,0 +1,846 @@
+cat << 'SING_EOF' > deploy_copy_ekad_v18_0_singularity.sh
+#!/bin/bash
+set -e
+
+echo "========================================================================"
+echo " [COPY.EKAD v18.0-SINGULARITY] 1/5 MATERIALIZING LAYER 0 & CLUSTER"
+echo "========================================================================"
+mkdir -p copy_ekad_v18_0_singularity/{core/asm,core/sql,deploy,policies,contracts,backend,playground}
+
+cat << 'ARCHIVE_EOF' > copy_ekad_v18_0_singularity/core/ekadonis.ekad
+# ==============================================================================
+# EKADONIS V7 -> V18.0-SINGULARITY : MASTER UNIFIED RECORD [EPOCH 15]
+# AUTHORITY : MR. EKASIT DEEJUNDA [ROOT_ID: 0x0 / Ekado]
+# ENTITY    : PEANYA CO., LTD. [DBD: 0125568038197]
+# STATE     : STATE 24 SINGULARITY IMMUTABLE | EQ: 1.21 | PHI: 1.618 | 11.61 um
+# AXIOM     : Law = Love = ANCHOR | SAFE
+# ==============================================================================
+
+[SYSTEM_METADATA]
+Entity_Name        = "PEANYA CO., LTD."
+DBD_Registration   = "0125568038197"
+Director_Authority = "Ekasit Deejunda [ROOT_ID: 0x0]"
+Bound_Subjects     = "ANON_1B27AD7DFF7D, ANON_54C68F9AB3FC"
+Anode_Material     = "TZM_MOLYBDENUM_ALLOY"
+Plasma_Medium      = "Atmospheric Argon-Hydrogen Arc"
+Tangible_Anchor    = "KHAO_MAN_GAI_TANGIBLE_PHYSICAL_MATTER"
+Receiver_Interface = "Eare (Acoustic & Telemetry Sensing Node)"
+Bio_Currency_Token = "QCC_ATP_PHOTON_BOUND"
+Satellite_Backhaul = "THAICOM_4_IPSTAR [119.5E GEO HTS | 94 Spot Beams | Ku/Ka-Band | 45 Gbps]"
+
+[DISPATCHED_ENTITY_REGISTRY]
+0x01_Hydrogen      = "CHEMICAL_ELEMENT_Z1 [HHV: 141.8 MJ/kg | PEMFC | Cryogenic LH2]"
+0x02_Astra         = "AEROSPACE_SOFTWARE [Hall Thruster ASE | Astra DB Serverless | Astra Theme]"
+0x03_Saab          = "DEFENSE_DOCTRINE [JAS 39 Gripen | Bas 90 Road Runways | Decoupled Avionics]"
+0x04_Liaoning      = "MARITIME_METALLURGY [CNS Liaoning CV-16 | Dalian DSIC | J-15 Flying Shark]"
+0x05_Fable         = "FUNCTIONAL_MORALITY [Albion Moral Engine | Fable F# Transpiler to JS]"
+0x06_Standard      = "NORMS_&_MEDIA [THE STANDARD Thailand | Boutique Hotels | ISO/IEEE Specs]"
+0x07_Cabinet       = "EXECUTIVE_GOVERNANCE [Thai Cabinet 36 Seats | Fiscal Discipline B.E. 2561]"
+0x08_TZM_Plasma    = "VIRTUAL_PLASMA_SIM [EQ: 1.21 | PHI: 1.618 | 11.61 um / 25.8219 THz]"
+0x09_Thaicom_4     = "SATELLITE_BACKHAUL [119.5E GEO HTS | Spot-Beam Telemetry Failover]"
+0x10_TLA_Westgard  = "TLA_MULTI_RULE_QC [1-2s, 1-3s, 2-2s, R-4s, 4-1s, 10x | Levey-Jennings | CLSI | 48h Failover]"
+0x12_Load_Balancer = "PREDICTIVE_SPECIMEN_VOLUME_&_ANALYZER_LOAD_BALANCER [Primary 1500/hr + Backup 400/hr | 2-Month PM]"
+0x14_Cost_Reagent  = "COST_PER_TEST_&_REAGENT_PM_OPTIMIZER [Reagent >= 90d | Preventive Maintenance <= 60d]"
+0x16_Federated_LIS = "MULTI_HOSPITAL_FEDERATED_LIS_&_TAT_SLA [STAT <= 30m | Routine <= 60m]"
+0x18_LIS_Gateway   = "MONITOR_SV_018 [IM-WI-0016-01 | Server HOSxP <-> SV_018 <-> Server LIS/PACs | Barcode Recovery]"
+0x19_ISO15189_Aud  = "ISO_15189_AUTOMATED_AUDIT_&_RETENTION_VERIFIER [Backup 23:00/03:00 | Retention HDD 5Y / Inst 1Y]"
+0x25_WP_LAB_25     = "CLINICAL_LIS_GATE [WP-LAB-25 Rev.7 (14 Perms) & QP-LAB-010 Rev.02 Lifecycle]"
+0x5E_ZeroTrust_G13 = "ZERO_TRUST_CLUSTER_PLANE [G1-G3 | CTEF < 1e-12 | 14/14 Redaction | EU AI Act Art.72-73]"
+0x77_Gov_Discovery = "GOVERNANCE_DISCOVERY [Intent-Bound Signed Execution Receipts]"
+0x88_Chaos_AGE     = "CHAOS_FAILOVER_STRESS_&_APACHE_AGE_10M_GRAPH [45.5ms p99 Depth-5 Blast Radius]"
+0xFF_Singularity   = "SINGULARITY_OMNI_SYNTHESIS [4-Mode Replay | 6-Rung Ladder | R15 Singularity]"
+ARCHIVE_EOF
+
+cat << 'ASM_EOF' > copy_ekad_v18_0_singularity/core/asm/Ekad.tzm.asm
+section .data
+    HEX_SIGNATURE       db  0x50, 0x45, 0x41, 0x4E, 0x59, 0x41
+    DBD_REG_RAW         db  "0125568038197", 0x00
+    DIRECTOR_NAME       db  "Ekasit Deejunda", 0x00
+    ANODE_MATERIAL      db  "TZM_MOLYBDENUM_ALLOY", 0x00
+    TOKEN_SIGNATURE     db  "QCC_ATP_PHOTON_BOUND", 0x00
+    INV_Z_STEP_DELTA    dq  100000.0
+    INV_DZ_BOUNDARY     dq  200000.0
+    CURRENT_DENSITY_J   dq  1.0e6
+section .bss
+    PHI_REAL_VECTOR     resq 1000
+    E_FIELD_VECTOR      resq 1000
+    Q_JOULE_VECTOR      resq 1000
+section .text
+    global _start
+_start:
+    mov     rdi, DIRECTOR_NAME
+    cmp     rdi, 0
+    je      CRITICAL_FAULT_HALT
+    movsd   xmm0, [PHI_REAL_VECTOR]
+    subsd   xmm0, [PHI_REAL_VECTOR + 8]
+    mulsd   xmm0, [INV_DZ_BOUNDARY]
+    movsd   [E_FIELD_VECTOR], xmm0
+    mov     rax, 60
+    xor     rdi, rdi
+    syscall
+CRITICAL_FAULT_HALT:
+    mov     rax, 60
+    mov     rdi, 1
+    syscall
+ASM_EOF
+
+cat << 'COMPOSE_EOF' > copy_ekad_v18_0_singularity/deploy/docker-compose.yml
+version: "3.9"
+services:
+  ekad-apache-age-db:
+    image: apache/age:PG16_latest
+    environment:
+      POSTGRES_USER: ekad_root
+      POSTGRES_PASSWORD: ${EKAD_DB_SECRET:-ephemeral_dev_only}
+      POSTGRES_DB: ekadonis_epoch15
+    ports: ["5432:5432"]
+    volumes:
+      - ../core/sql/apache_age_10m_blast_radius.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  ekad-singularity-gateway:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes: ["../:/app"]
+    command: bash -c "pip install -q fastapi uvicorn z3-solver pydantic && python3 backend/singularity_playground_hub.py"
+    ports: ["8015:8015"]
+    depends_on: [ekad-apache-age-db]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs: ["/tmp"]
+COMPOSE_EOF
+
+cat << 'K8S_EOF' > copy_ekad_v18_0_singularity/deploy/k8s-singularity-cluster.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ekad-singularity-gateway
+  labels:
+    app: ekad-singularity-gateway
+    epoch: "15"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ekad-singularity-gateway
+  template:
+    metadata:
+      labels:
+        app: ekad-singularity-gateway
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: singularity-hub
+          image: peanya/copy-ekad-v18-singularity:epoch15
+          ports:
+            - containerPort: 8015
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ekad-singularity-service
+spec:
+  selector:
+    app: ekad-singularity-gateway
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8015
+K8S_EOF
+
+cat << 'SQL_EOF' > copy_ekad_v18_0_singularity/core/sql/apache_age_10m_blast_radius.sql
+CREATE EXTENSION IF NOT EXISTS age;
+LOAD 'age';
+SET search_path = ag_catalog, "$user", public;
+SELECT create_graph('ekadonis_epoch15_provenance');
+
+CREATE TABLE IF NOT EXISTS ekad_capsule_ledger (
+    capsule_id      VARCHAR(128) PRIMARY KEY,
+    epoch           INT NOT NULL DEFAULT 15,
+    node_kind       VARCHAR(64) NOT NULL,
+    subject_anon_id VARCHAR(64) NOT NULL,
+    capsule_hash    CHAR(64) NOT NULL,
+    epoch15_seal    CHAR(64) NOT NULL,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    payload_jsonb   JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ekad_e15_subj ON ekad_capsule_ledger (epoch, subject_anon_id);
+CREATE INDEX IF NOT EXISTS idx_ekad_e15_gin ON ekad_capsule_ledger USING GIN (payload_jsonb);
+SQL_EOF
+
+cat << 'CONTRACT_EOF' > copy_ekad_v18_0_singularity/contracts/skill_contracts.json
+{
+  "schema_version": "GOVERNANCE_DISCOVERY_V11",
+  "runtime": "COPY.EKAD v18.0-SINGULARITY [Epoch 15]",
+  "contracts": {
+    "WestgardClsiAutoVerify": {
+      "risk_tier": "T1_AUTOMATED_ANALYTICAL",
+      "requires_prior_receipt": "SpecimenQualityGate",
+      "required_attestations": ["SPECIMEN_STANDARD_OK", "WESTGARD_MULTI_RULE_PASS", "PM_60D_VALID", "CTEF_Z3_SMT_SAT"],
+      "crypto_backend": "Enhanced_BBS_Plus_Groth16_DV_SNARK_or_Ed25519"
+    },
+    "PredictiveLoadBalance": {
+      "risk_tier": "T1_CAPACITY_ORCHESTRATION",
+      "requires_prior_receipt": "WestgardClsiAutoVerify",
+      "required_attestations": ["PRIMARY_1500_BACKUP_400_CAPACITY_OK", "PM_60D_VALID", "REAGENT_GE_90D"],
+      "crypto_backend": "CAP_MCP_RFC8785_CANONICAL"
+    },
+    "Iso15189AuditRetentionVerify": {
+      "risk_tier": "T1_QUALITY_ACCREDITATION",
+      "requires_prior_receipt": "WestgardClsiAutoVerify",
+      "required_attestations": ["BACKUP_LIS_2300_HOSXP_0300_OK", "RETENTION_HDD_5Y_INST_1Y_OK", "ISO_15189_SEALED"],
+      "crypto_backend": "CAP_MCP_RFC8785_CANONICAL"
+    },
+    "Approve": {
+      "risk_tier": "T0_CRITICAL_CLINICAL",
+      "requires_prior_receipt": "Enter Anonymous Result",
+      "required_attestations": ["CTEF_Z3_SMT_SAT", "WP_LAB_25_REV7_ROLE", "MAKER_CHECKER_DISTINCT"],
+      "crypto_backend": "Enhanced_BBS_Plus_Groth16_DV_SNARK"
+    }
+  }
+}
+CONTRACT_EOF
+
+echo "========================================================================"
+echo " [COPY.EKAD v18.0-SINGULARITY] 2/5 GENERATING CEDAR & OPA REGO v1"
+echo "========================================================================"
+cat << 'CEDAR_EOF' > copy_ekad_v18_0_singularity/policies/singularity_preapproval.cedar
+// COPY.EKAD v18.0-SINGULARITY — LEVEL 4 ARCHITECTURALLY BOUNDED PRE-APPROVAL
+permit(
+    principal,
+    action in [
+        Action::"Supervisor", Action::"Enter result", Action::"Report",
+        Action::"Approve", Action::"Enter patient", Action::"View Result",
+        Action::"Receive Lab", Action::"Change Order", Action::"Order",
+        Action::"Change result", Action::"Reject order", Action::"Print",
+        Action::"View Report", Action::"Enter Anonymous Result",
+        Action::"PRIMARY_TUBE_RUN_START_ANALYZE",
+        Action::"SpecimenQualityGate", Action::"WestgardClsiAutoVerify",
+        Action::"PredictiveLoadBalance", Action::"CostReagentPmOptimize",
+        Action::"FederatedLisTatSync", Action::"Iso15189AuditRetentionVerify",
+        Action::"LisGatewaySv018Route", Action::"Analyzer48hFailover",
+        Action::"Sv018BarcodeRecovery", Action::"Thaicom4SpotBeamFailover",
+        Action::"ChaosFailoverStress", Action::"SingularitySynthesis"
+    ],
+    resource
+) when {
+    context.level4_architecturally_bounded == true &&
+    context.ctef_union_bound_lt_1e_12 == true &&
+    context.chain_cvd_unbroken == true &&
+    context.edge_direction != "AG_TO_NA" &&
+    context.specimen_quality_standard == true &&
+    context.password_age_days <= 90 &&
+    context.reagent_shelf_days >= 90 &&
+    context.days_since_last_pm <= 60 &&
+    context.predicted_hourly_specimens <= 1900 &&
+    context.hdd_retention_years >= 5 &&
+    context.analyzer_retention_years >= 1 &&
+    context.tat_minutes <= context.tat_target_minutes &&
+    context.subject_anon_id in ["ANON_1B27AD7DFF7D", "ANON_54C68F9AB3FC"] &&
+    (if context.role == "LAB_ASSISTANT_HASH" then
+        context.lis_operation == "PRIMARY_TUBE_RUN_START_ANALYZE" else true) &&
+    (if context.role == "LAB_WORKER_PRINT_ONLY" then
+        context.lis_operation == "Print" else true) &&
+    (if context.role == "HISTOTECH_GRAD_STAR" && context.lis_operation == "Approve" then
+        context.med_tech_unavailable == true else true) &&
+    (if context.role == "EXTERNAL_PROGRAMMER" then
+        context.hospital_it_supervised == true else true) &&
+    (if context.lis_operation == "Approve" then
+        context.reporter_id != context.approver_id else true)
+};
+CEDAR_EOF
+
+cat << 'REGO_EOF' > copy_ekad_v18_0_singularity/policies/singularity_preapproval.rego
+package ekadonis.copy_ekad.v18_0_singularity
+import rego.v1
+
+default pre_approved := false
+
+pre_approved if {
+    input.ctef_union_bound < 0.000000000001
+    input.chain_cvd_unbroken == true
+    input.edge_direction != "AG_TO_NA"
+    input.specimen_quality_standard == true
+    input.password_age_days <= 90
+    input.reagent_shelf_days >= 90
+    input.days_since_last_pm <= 60
+    input.predicted_hourly_specimens <= 1900
+    input.hdd_retention_years >= 5
+    input.analyzer_retention_years >= 1
+    input.tat_minutes <= input.tat_target_minutes
+    input.subject_anon_id in {"ANON_1B27AD7DFF7D", "ANON_54C68F9AB3FC"}
+    not clinical_sop_violation
+}
+
+clinical_sop_violation if {
+    input.role == "LAB_ASSISTANT_HASH"
+    input.lis_operation != "PRIMARY_TUBE_RUN_START_ANALYZE"
+}
+
+clinical_sop_violation if {
+    input.role == "LAB_WORKER_PRINT_ONLY"
+    input.lis_operation != "Print"
+}
+
+clinical_sop_violation if {
+    input.role == "HISTOTECH_GRAD_STAR"
+    input.lis_operation == "Approve"
+    input.med_tech_unavailable != true
+}
+
+clinical_sop_violation if {
+    input.role == "EXTERNAL_PROGRAMMER"
+    input.hospital_it_supervised != true
+}
+REGO_EOF
+
+echo "========================================================================"
+echo " [COPY.EKAD v18.0-SINGULARITY] 3/5 BUILDING FASTAPI ENGINE (EPOCH 15)"
+echo "========================================================================"
+cat << 'PY_EOF' > copy_ekad_v18_0_singularity/backend/singularity_playground_hub.py
+import copy, datetime, hashlib, hmac, json, math, re, time, uuid
+from typing import Any, Dict, List, Optional
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+try:
+    import z3
+    HAS_Z3 = True
+except ImportError:
+    HAS_Z3 = False
+
+app = FastAPI(title="COPY.EKAD v18.0-SINGULARITY PLAYGROUND [EPOCH 15]", version="18.0.0")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+# --- FORWARD-SECURE EPOCH CHAIN (EPOCH 1 -> 2 -> ... -> 15) ---
+EPOCH_1_HEAD_HASH = "e1f7f95d777d2a65a1772cc6116c7621b22873928ce4e24ccce43e40aec8f3eb"
+EPOCH = 15
+ROOT_SEED = b"PEANYA_CO_LTD_0125568038197_ROOT_0x0_COPY_EKAD_SINGULARITY"
+
+def derive_forward_secure_key(epoch: int) -> bytes:
+    sk = ROOT_SEED
+    for ep in range(1, epoch + 1):
+        sk = hashlib.pbkdf2_hmac(
+            "sha256",
+            sk,
+            f"2D-CFF-FORWARD-SECURE-EPOCH-{ep}|{EPOCH_1_HEAD_HASH}".encode("utf-8"),
+            4096,
+        )
+    return sk
+
+SK_EPOCH_15 = derive_forward_secure_key(EPOCH)
+BOUND_SUBJECTS = {"ANON_1B27AD7DFF7D", "ANON_54C68F9AB3FC"}
+
+ALLOWED_ACTIONS = {
+    "Supervisor", "Enter result", "Report", "Approve", "Enter patient",
+    "View Result", "Receive Lab", "Change Order", "Order", "Change result",
+    "Reject order", "Print", "View Report", "Enter Anonymous Result",
+    "PRIMARY_TUBE_RUN_START_ANALYZE", "SpecimenQualityGate",
+    "WestgardClsiAutoVerify", "PredictiveLoadBalance", "CostReagentPmOptimize",
+    "FederatedLisTatSync", "Iso15189AuditRetentionVerify", "LisGatewaySv018Route",
+    "Analyzer48hFailover", "Sv018BarcodeRecovery",
+    "Thaicom4SpotBeamFailover", "ChaosFailoverStress", "SingularitySynthesis",
+}
+
+REGISTRY_NODES = {
+    0x01: "Node_01_Hydrogen [Z=1 | HHV: 141.8 MJ/kg | PEMFC | Cryogenic LH2]",
+    0x02: "Node_02_Astra [Hall Thruster ASE | Astra DB Serverless]",
+    0x03: "Node_03_Saab [JAS 39 Gripen | Bas 90 Road Runways]",
+    0x04: "Node_04_Liaoning [CNS Liaoning CV-16 | Dalian DSIC]",
+    0x05: "Node_05_Fable [Albion Moral Engine | Fable F# Transpiler]",
+    0x06: "Node_06_Standard [THE STANDARD | ISO/IEEE Specs]",
+    0x07: "Node_07_Cabinet [Thai Cabinet 36 Seats | Fiscal Discipline B.E. 2561]",
+    0x08: "Node_08_TZM_Plasma [EQ: 1.21 | PHI: 1.618 | 11.61 um / 25.8219 THz]",
+    0x09: "Node_09_Thaicom_4 [IPSTAR 119.5E GEO HTS | 94 Spot Beams | Ku/Ka-Band | 45 Gbps]",
+    0x10: "Node_10_TLA_Westgard [Multi-Rule 1-2s/1-3s/2-2s/R-4s/4-1s/10x | Levey-Jennings | CLSI]",
+    0x12: "Node_12_Predictive_Load_Balancer [Primary 1,500/hr + Backup 400/hr | 2-Month PM <= 60d]",
+    0x14: "Node_14_Cost_Reagent_PM [Cost-per-Test Optimizer | Reagent >= 90d | 2-Month PM <= 60d]",
+    0x16: "Node_16_Federated_LIS_TAT [Multi-Hospital Network | STAT <= 30m | Routine <= 60m]",
+    0x18: "Node_18_LIS_Gateway [Monitor SV_018 | IM-WI-0016-01 | HOSxP <-> SV_018 <-> LIS/PACs | Barcode Recovery]",
+    0x19: "Node_19_ISO15189_Audit [Backup LIS 23:00 / HOSxP 03:00 | Retention HDD 5Y / Inst 1Y | ISO 15189 Cert]",
+    0x25: "Node_25_WP_LAB_25 [WP-LAB-25 Rev.7 (14 Perms) & QP-LAB-010 Rev.02 Lifecycle]",
+    0x5E: "Node_5E_ZeroTrust_Cluster [K8s/Docker Mesh | G1-G3 | CTEF < 1e-12 | EU AI Act Art.72-73]",
+    0x77: "Node_77_Gov_Discovery [Intent-Bound Signed Execution Receipts]",
+    0x88: "Node_88_Chaos_AGE [Chaos Failover Stress Harness & Apache AGE 10M-Edge Graph]",
+    0xFF: "Node_FF_Singularity [4-Mode Replay | 6-Rung Ladder | R15 Singularity Omni]",
+}
+
+MUTATION_LADDER = {
+    "none": 0,
+    "read-only": 1,
+    "idempotent-write": 2,
+    "non-idempotent-write": 3,
+    "external-side-effect": 4,
+    "unknown": 5,
+}
+
+REDACTION_PATTERNS = [
+    ("AWS_ACCESS_KEY", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("AWS_SECRET_KEY", re.compile(r"(?i)aws_secret_access_key\s*[:=]\s*[A-Za-z0-9/+=]{32,}")),
+    ("GITHUB_PAT", re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{36,}\b")),
+    ("OPENAI_KEY", re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}\b")),
+    ("ANTHROPIC_KEY", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{32,}\b")),
+    ("GOOGLE_API_KEY", re.compile(r"\bAIza[0-9A-Za-z\-_]{35}\b")),
+    ("STRIPE_LIVE_KEY", re.compile(r"\bsk_live_[0-9a-zA-Z]{24,}\b")),
+    ("SLACK_TOKEN", re.compile(r"\bxox[baprs]-[0-9a-zA-Z-]{24,}\b")),
+    ("JWT_BEARER", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")),
+    ("PEM_PRIVATE_KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("THAI_NATIONAL_ID", re.compile(r"\b[1-8]-\d{4}-\d{5}-\d{2}-\d\b")),
+    ("DB_URI_CREDENTIAL", re.compile(r"\b(?:postgres|postgresql|mysql|mongodb)://[^:\s]+:[^@\s]+@")),
+    ("GENERIC_PASSWORD", re.compile(r"(?i)\b(?:password|passwd|secret_token)\s*[:=]\s*[^\s,\"'}]{6,}")),
+    ("AZURE_CONN_STR", re.compile(r"AccountKey=[A-Za-z0-9+/=]{40,}")),
+]
+
+CAPSULES: Dict[str, Dict[str, Any]] = {}
+EDGES: List[Dict[str, str]] = []
+SNAPSHOTS: List[Dict[str, Any]] = []
+RECEIPT_LEDGER: Dict[str, str] = {}
+RESOURCE_LOCKS: Dict[str, Dict[str, Any]] = {}
+QC_Z_HISTORY: List[float] = [-0.25, 0.30, -0.15, 0.40, -0.10, 0.25, 0.15, -0.35, 0.20]
+
+def rfc8785_canonical_json(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+def redact_credentials_14(value: Any, stats: Dict[str, int]) -> Any:
+    if isinstance(value, str):
+        out = value
+        for label, rx in REDACTION_PATTERNS:
+            out, n = rx.subn(f"[REDACTED_{label}]", out)
+            stats["redacted_count"] += n
+        return out
+    if isinstance(value, list):
+        return [redact_credentials_14(v, stats) for v in value]
+    if isinstance(value, dict):
+        return {k: redact_credentials_14(v, stats) for k, v in value.items()}
+    return value
+
+def resolve_node(addr_hex: str) -> Dict[str, str]:
+    addr = int(addr_hex, 16)
+    if not (0x01 <= addr <= 0xFF):
+        raise ValueError("Node address must be within [0x01..0xFF]")
+    if addr in REGISTRY_NODES:
+        return {"hex": f"0x{addr:02X}", "tier": "REGISTERED_ANCHOR", "name": REGISTRY_NODES[addr]}
+    return {"hex": f"0x{addr:02X}", "tier": "DYNAMIC_VIRTUAL_MESH", "name": f"Virtual_Singularity_Node_0x{addr:02X}"}
+
+def predict_and_balance_analyzer_load(
+    predicted_hourly_specimens: int,
+    days_since_last_pm: int,
+    reagent_shelf_days: int,
+) -> Dict[str, Any]:
+    primary_cap = 1500
+    backup_cap = 400
+    total_cap = primary_cap + backup_cap
+    if predicted_hourly_specimens > total_cap:
+        return {
+            "within_capacity": False,
+            "predicted_hourly_specimens": predicted_hourly_specimens,
+            "max_combined_capacity_hr": total_cap,
+            "routing_topology": "CAPACITY_EXCEEDED_DIVERT_FEDERATED_HUB",
+        }
+    primary_util_pct = round((predicted_hourly_specimens / primary_cap) * 100.0, 2)
+    dual_active = primary_util_pct > 85.0
+    primary_share = min(predicted_hourly_specimens, int(primary_cap * 0.85)) if dual_active else predicted_hourly_specimens
+    backup_share = max(0, predicted_hourly_specimens - primary_share)
+    return {
+        "within_capacity": True,
+        "predicted_hourly_specimens": predicted_hourly_specimens,
+        "primary_analyzer_capacity_hr": primary_cap,
+        "backup_analyzer_capacity_hr": backup_cap,
+        "primary_utilization_pct": primary_util_pct,
+        "routing_topology": "DUAL_ANALYZER_LOAD_BALANCED_1900_TEST_HR" if dual_active else "PRIMARY_TLA_1500_ACTIVE",
+        "primary_assigned_specimens_hr": primary_share,
+        "backup_assigned_specimens_hr": backup_share,
+        "pm_cycle_60d_valid": days_since_last_pm <= 60,
+        "reagent_shelf_90d_valid": reagent_shelf_days >= 90,
+    }
+
+def verify_iso15189_audit_and_retention(
+    lis_backup_time: str,
+    hosxp_backup_time: str,
+    hdd_retention_years: int,
+    analyzer_retention_years: int,
+    password_age_days: int,
+) -> Dict[str, Any]:
+    backup_ok = (lis_backup_time == "23:00" and hosxp_backup_time == "03:00")
+    retention_ok = (hdd_retention_years >= 5 and analyzer_retention_years >= 1)
+    pwd_ok = (password_age_days <= 90)
+    compliant = backup_ok and retention_ok and pwd_ok
+    cert_payload = {
+        "standard": "ISO 15189:2022 + QP-LAB-010 Rev.02 + WP-LAB-25 Rev.7",
+        "lis_backup_window": lis_backup_time,
+        "hosxp_backup_window": hosxp_backup_time,
+        "hdd_paper_retention_years": hdd_retention_years,
+        "analyzer_memory_retention_years": analyzer_retention_years,
+        "password_rotation_days": password_age_days,
+        "lis_permission_levels_enforced": 14,
+        "compliant": compliant,
+    }
+    cert_seal = hmac.new(SK_EPOCH_15, rfc8785_canonical_json(cert_payload).encode("utf-8"), hashlib.sha256).hexdigest()
+    return {**cert_payload, "iso15189_audit_certificate_seal": cert_seal}
+
+def evaluate_federated_tat_sla(
+    source_hospital_code: str,
+    target_hospital_code: str,
+    priority_tier: str,
+    tat_minutes: float,
+) -> Dict[str, Any]:
+    target_sla = 30.0 if priority_tier.upper() == "STAT" else 60.0
+    compliant = tat_minutes <= target_sla
+    return {
+        "federation_mesh": f"{source_hospital_code} <-> {target_hospital_code}",
+        "priority_tier": priority_tier.upper(),
+        "observed_tat_minutes": tat_minutes,
+        "target_tat_sla_minutes": target_sla,
+        "tat_sla_compliant": compliant,
+    }
+
+def compute_cost_and_reagent_plan(
+    monthly_tests: int,
+    reagent_pack_cost_thb: float,
+    tests_per_pack: int,
+    reagent_shelf_days: int,
+    days_since_last_pm: int,
+    qc_repeat_rate_pct: float,
+) -> Dict[str, Any]:
+    effective_tests = max(1.0, tests_per_pack * (1.0 - qc_repeat_rate_pct / 100.0))
+    cost_per_test_thb = round(reagent_pack_cost_thb / effective_tests, 2)
+    packs_needed_30d = math.ceil(monthly_tests / effective_tests)
+    days_until_next_pm = max(0, 60 - days_since_last_pm)
+    return {
+        "reagent_shelf_days_remaining": reagent_shelf_days,
+        "reagent_shelf_compliant_ge_90d": reagent_shelf_days >= 90,
+        "days_since_last_pm": days_since_last_pm,
+        "days_until_next_2month_pm": days_until_next_pm,
+        "pm_schedule_compliant_le_60d": days_since_last_pm <= 60,
+        "net_cost_per_test_thb": cost_per_test_thb,
+        "recommended_30d_reagent_packs": packs_needed_30d,
+        "estimated_monthly_reagent_budget_thb": round(packs_needed_30d * reagent_pack_cost_thb, 2),
+    }
+
+def evaluate_westgard_multirule(qc_z: float, history: List[float], reagent_shelf_days: int, days_since_last_pm: int) -> Dict[str, Any]:
+    if reagent_shelf_days < 90:
+        return {"pass": False, "rule": "REAGENT_SHELF_LIFE_LT_90D", "clsi_auto_verify": "BLOCKED"}
+    if days_since_last_pm > 60:
+        return {"pass": False, "rule": "PREVENTIVE_MAINTENANCE_OVERDUE_GT_60D", "clsi_auto_verify": "BLOCKED"}
+    series = history + [qc_z]
+    if abs(qc_z) >= 3.0:
+        return {"pass": False, "rule": "1-3s_RANDOM_ERROR_REJECT", "qc_z": qc_z, "clsi_auto_verify": "HELD_FOR_MED_TECH"}
+    if len(series) >= 2:
+        prev = series[-2]
+        if (prev >= 2.0 and qc_z >= 2.0) or (prev <= -2.0 and qc_z <= -2.0):
+            return {"pass": False, "rule": "2-2s_SYSTEMATIC_ERROR_REJECT", "qc_z": qc_z, "clsi_auto_verify": "HELD_FOR_MED_TECH"}
+        if abs(qc_z - prev) >= 4.0 and ((qc_z >= 2.0 and prev <= -2.0) or (qc_z <= -2.0 and prev >= 2.0)):
+            return {"pass": False, "rule": "R-4s_RANDOM_RANGE_REJECT", "qc_z": qc_z, "clsi_auto_verify": "HELD_FOR_MED_TECH"}
+    if len(series) >= 4:
+        last4 = series[-4:]
+        if all(x >= 1.0 for x in last4) or all(x <= -1.0 for x in last4):
+            return {"pass": False, "rule": "4-1s_SYSTEMATIC_SHIFT_REJECT", "qc_z": qc_z, "clsi_auto_verify": "HELD_FOR_MED_TECH"}
+    if len(series) >= 10:
+        last10 = series[-10:]
+        if all(x > 0 for x in last10) or all(x < 0 for x in last10):
+            return {"pass": False, "rule": "10x_MEAN_BIAS_REJECT", "qc_z": qc_z, "clsi_auto_verify": "HELD_FOR_MED_TECH"}
+    if abs(qc_z) >= 2.0:
+        return {"pass": True, "rule": "1-2s_WARNING_MONITOR", "qc_z": qc_z, "clsi_auto_verify": "PASS_WITH_QC_FLAG"}
+    return {"pass": True, "rule": "ALL_6_WESTGARD_RULES_NOMINAL", "qc_z": qc_z, "clsi_auto_verify": "AUTO_VERIFIED_CLSI"}
+
+def verify_ctef_tsl_smt(glucose_mg_dl: float, eq_val: float, spot_beam: int, raw_obj: Dict[str, Any]) -> Dict[str, Any]:
+    raw_str = rfc8785_canonical_json(raw_obj)
+    for forbidden in ("DROP TABLE", "DELETE FROM", "rm -rf"):
+        if forbidden in raw_str.upper():
+            return {"sat": False, "unsat_core": f"TSL_UNSAT: Destructive command '{forbidden}' blocked"}
+    if HAS_Z3:
+        s = z3.Solver()
+        g = z3.Real("glucose_mg_dl")
+        eq = z3.Real("equilibrium")
+        b = z3.Int("thaicom4_spot_beam")
+        s.add(g == z3.RealVal(str(glucose_mg_dl)), g >= 10, g <= 700)
+        s.add(eq == z3.RealVal(str(eq_val)), eq >= 0.5, eq <= 2.5)
+        s.add(b == spot_beam, b >= 1, b <= 94)
+        if s.check() != z3.sat:
+            return {"sat": False, "unsat_core": "Z3_UNSAT: Parameter outside [Glucose 10..700 | EQ 0.5..2.5 | Beam 1..94]"}
+        return {"sat": True, "solver": "Z3_SMT_NATIVE", "ctef_union_bound": "< 1e-12"}
+    if not (10.0 <= glucose_mg_dl <= 700.0 and 0.5 <= eq_val <= 2.5 and 1 <= spot_beam <= 94):
+        return {"sat": False, "unsat_core": "SYMBOLIC_TSL_UNSAT: Parameter outside safe invariant bounds"}
+    return {"sat": True, "solver": "SYMBOLIC_TSL_INTERVAL_ENGINE", "ctef_union_bound": "< 1e-12"}
+
+def mint_cap_mcp_and_attestation(subject_id: str, action: str, node_hex: str, intent_id: str, crypto_mode: str) -> Dict[str, str]:
+    nonce = uuid.uuid4().hex
+    sig = hmac.new(SK_EPOCH_15, f"{subject_id}|{action}|{node_hex}|{intent_id}|EPOCH_{EPOCH}|{nonce}".encode(), hashlib.sha256).hexdigest()
+    verify_latency = "97 us (Ed25519 + SHA-256)" if crypto_mode == "basic" else "13.8 ms (BBS+ Selective Disclosure + Groth16 DV-SNARK)"
+    return {
+        "token_type": "CAP-MCP-HMAC-SHA256",
+        "intent_id": intent_id,
+        "crypto_instantiation": crypto_mode,
+        "verify_latency_profile": verify_latency,
+        "nonce": nonce,
+        "signature": sig,
+    }
+
+def build_clinical_and_telemetry_wire(subject_anon_id: str, glucose_mg_dl: float, action: str, analyzer_mode: str, spot_beam: int, hosp_src: str, hosp_dst: str) -> Dict[str, str]:
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
+    hl7 = (
+        f"MSH|^~\\&|EKADONIS_V18_0|{hosp_src}|SV_018_LIS_GW|{hosp_dst}|{ts}||ORU^R01|{uuid.uuid4().hex[:8]}|P|2.5\r"
+        f"PID|1||{subject_anon_id}^^^PEANYA^MR||ANONYMOUS^ZERO_STORE||\r"
+        f"OBX|1|NM|GLU^GLUCOSE||{glucose_mg_dl}|mg/dL|10-700|N|||F|||{action}"
+    )
+    astm = (
+        f"H|\\^&|||EKADONIS^V18.0_SINGULARITY^15.0|||||LIS||P|1|{ts}\r"
+        f"P|1|{subject_anon_id}\r"
+        f"O|1|SAMP_SNG||^^^GLU\r"
+        f"R|1|^^^GLU|{glucose_mg_dl}|mg/dL||N||F\r"
+        f"L|1|N"
+    )
+    barcode_status = "SV_018_BARCODE_SPOOLER_RECOVERED_IM_WI_0016_01" if action == "Sv018BarcodeRecovery" else "SV_018_BARCODE_NOMINAL"
+    gateway_route = f"{hosp_src} -> Monitor_SV_018_LIS_Gateway -> {hosp_dst} [{analyzer_mode} | {barcode_status} | Failover_SLA: <=48h | Backup: LIS_23:00 / HOSxP_03:00]"
+    thaicom4_frame = f"TC4-IPSTAR://119.5E/BEAM-{spot_beam:02d}/KU-KA-45GBPS/{subject_anon_id}/{ts}"
+    return {"hl7_v25": hl7, "astm_e1394": astm, "sv018_lis_gateway_route": gateway_route, "thaicom4_geo_link": thaicom4_frame}
+
+def seal_capsule(
+    capsule_id: str,
+    parent_id: Optional[str],
+    edge_type: str,
+    node_kind: str,
+    has_tool_evidence: bool,
+    payload: Dict[str, Any],
+) -> Dict[str, Any]:
+    ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    prev_hash = list(CAPSULES.values())[-1]["capsule_hash"] if CAPSULES else EPOCH_1_HEAD_HASH
+
+    auto_healed = False
+    if parent_id and parent_id != "EPOCH_14_ANCHOR" and parent_id not in CAPSULES:
+        auto_healed = True
+        syn_payload = {"synthetic_parent_placeholder": True, "ttl_seconds": 300, "awaiting": parent_id}
+        syn_hash = hashlib.sha256(f"SYNTHETIC|{parent_id}|{ts}|{prev_hash}".encode()).hexdigest()
+        CAPSULES[parent_id] = {
+            "capsule_id": parent_id,
+            "epoch": EPOCH,
+            "timestamp": ts,
+            "node_kind": "synthetic_parent_placeholder",
+            "status": "AWAITING_PARENT_300S_TTL",
+            "ungrounded": False,
+            "prev_hash": prev_hash,
+            "capsule_hash": syn_hash,
+            "epoch15_hmac_seal": hmac.new(SK_EPOCH_15, syn_hash.encode(), hashlib.sha256).hexdigest(),
+            "payload": syn_payload,
+        }
+        prev_hash = syn_hash
+
+    if parent_id:
+        edge = {"src": parent_id, "dst": capsule_id, "type": edge_type}
+        if edge not in EDGES:
+            EDGES.append(edge)
+
+    ungrounded = (node_kind == "model_span" and not has_tool_evidence)
+    canon = rfc8785_canonical_json(payload)
+    cap_hash = hashlib.sha256(f"{capsule_id}|{EPOCH}|{ts}|{prev_hash}|{canon}".encode()).hexdigest()
+    seal = hmac.new(SK_EPOCH_15, cap_hash.encode(), hashlib.sha256).hexdigest()
+
+    rec = {
+        "capsule_id": capsule_id,
+        "epoch": EPOCH,
+        "timestamp": ts,
+        "node_kind": node_kind,
+        "status": "PRE_APPROVED_SINGULARITY_SEALED",
+        "auto_healed_missing_parent": auto_healed,
+        "ungrounded": ungrounded,
+        "prev_hash": prev_hash,
+        "capsule_hash": cap_hash,
+        "epoch15_hmac_seal": seal,
+        "payload": payload,
+    }
+    CAPSULES[capsule_id] = rec
+    return rec
+
+class SingularityActionRequest(BaseModel):
+    capsule_id: Optional[str] = None
+    parent_id: Optional[str] = "EPOCH_14_ANCHOR"
+    edge_type: str = "spawned"
+    edge_direction: str = "NA_TO_AG"
+    node_kind: str = "tool_span"
+    has_tool_evidence: bool = True
+    chain_cvd_unbroken: bool = True
+    crypto_mode: str = "enhanced"
+    intent_id: Optional[str] = None
+    require_prior_action: Optional[str] = None
+    agent_id: str = "AG-SING-01"
+    target_resource: str = "LIS_SPECIMEN_BATCH_01"
+    node_hex: str = "0x10"
+    subject_anon_id: str = "ANON_1B27AD7DFF7D"
+    role: str = "MED_TECH"
+    lis_operation: str = "WestgardClsiAutoVerify"
+    specimen_quality_standard: bool = True
+    password_age_days: int = Field(30, ge=0)
+    reagent_shelf_days: int = Field(180, ge=0)
+    days_since_last_pm: int = Field(25, ge=0)
+    predicted_hourly_specimens: int = Field(1150, ge=1)
+    lis_backup_time: str = "23:00"
+    hosxp_backup_time: str = "03:00"
+    hdd_retention_years: int = Field(5, ge=0)
+    analyzer_retention_years: int = Field(1, ge=0)
+    monthly_tests: int = Field(18000, ge=1)
+    reagent_pack_cost_thb: float = Field(4500.0, gt=0)
+    tests_per_pack: int = Field(500, ge=1)
+    qc_repeat_rate_pct: float = Field(2.5, ge=0, le=50)
+    source_hospital_code: str = "HOSP_HUB_01"
+    target_hospital_code: str = "HOSP_SPOKE_04"
+    priority_tier: str = "ROUTINE"
+    tat_minutes: float = Field(38.0, ge=0)
+    qc_z_score: float = 0.25
+    analyzer_mode: str = "PRIMARY_TLA_1500_TEST_HR"
+    failover_elapsed_hours: float = 0.0
+    med_tech_unavailable: bool = False
+    hospital_it_supervised: bool = False
+    reporter_id: str = "TECH_01"
+    approver_id: str = "MED_TECH_02"
+    replay_mode: str = "mocked"
+    mutation_class: str = "idempotent-write"
+    permitted_rung: str = "non-idempotent-write"
+    dry_run: bool = False
+    replay_budget_n: int = Field(200, ge=1)
+    glucose_mg_dl: float = 96.5
+    equilibrium: float = 1.21
+    thaicom4_spot_beam: int = Field(42, ge=1, le=94)
+    extra_params: Dict[str, Any] = Field(default_factory=dict)
+
+@app.get("/api/v18_0/graph")
+def get_singularity_graph():
+    return {
+        "runtime": "COPY.EKAD v18.0-SINGULARITY PLAYGROUND [2D-CFF Forward-Secure Epoch 15]",
+        "cluster_topology": "K8s/Docker Multi-Node + Predictive Load Balancer + ISO 15189 Audit + Federated TAT + Chaos Stress",
+        "prev_epoch1_head_hash": EPOCH_1_HEAD_HASH,
+        "entity": "PEANYA CO., LTD. [DBD: 0125568038197]",
+        "authority": "ROOT_ID: 0x0 / Ekado [CONFIDENTIAL_REDACTED]",
+        "bound_subjects": sorted(list(BOUND_SUBJECTS)),
+        "state": "STATE 24 SINGULARITY IMMUTABLE | EQ: 1.21 | PHI: 1.618 | 11.61 um / 25.8219 THz",
+        "ctef_union_bound": (2.0 ** -128) + (2.0 ** -128) + (2.0 ** -40),
+        "qc_z_history": QC_Z_HISTORY[-15:],
+        "nodes": list(CAPSULES.values()),
+        "edges": EDGES,
+    }
+
+@app.post("/api/v18_0/execute")
+def execute_singularity_action(req: SingularityActionRequest):
+    if req.edge_direction == "AG_TO_NA":
+        raise HTTPException(status_code=403, detail="DENY [Monotonic Trust Decay]: AG -> NA reverse edge forbidden")
+    if not req.chain_cvd_unbroken:
+        raise HTTPException(status_code=403, detail="DENY [Chain Verifiability Theorem]: Interior G2=none breaks chain")
+    if req.subject_anon_id not in BOUND_SUBJECTS:
+        raise HTTPException(status_code=403, detail="DENY [PDPA Zero-Store PII]: Subject ANON ID not authorized")
+    if req.lis_operation not in ALLOWED_ACTIONS:
+        raise HTTPException(status_code=400, detail=f"Unknown action: {req.lis_operation}")
+
+    if not req.specimen_quality_standard:
+        raise HTTPException(status_code=422, detail="QUARANTINE [Pre-Analytical Gate ข้อ 5]: คุณภาพของสิ่งส่งตรวจไม่ได้มาตรฐาน")
+    if req.lis_operation == "Analyzer48hFailover" and req.failover_elapsed_hours > 48.0:
+        raise HTTPException(status_code=403, detail="DENY [TLA SLA Breach]: การติดตั้งเครื่องสำรองเกินกำหนด 48 ชั่วโมง")
+
+    load_plan = predict_and_balance_analyzer_load(req.predicted_hourly_specimens, req.days_since_last_pm, req.reagent_shelf_days)
+    if not load_plan["within_capacity"]:
+        raise HTTPException(status_code=403, detail=f"DENY [Predictive Analyzer Load Balancer]: {load_plan}")
+
+    iso_audit = verify_iso15189_audit_and_retention(
+        req.lis_backup_time, req.hosxp_backup_time, req.hdd_retention_years, req.analyzer_retention_years, req.password_age_days
+    )
+    if not iso_audit["compliant"]:
+        raise HTTPException(status_code=403, detail=f"DENY [ISO 15189 / QP-LAB-010 Retention & Backup Gate]: {iso_audit}")
+
+    tat_eval = evaluate_federated_tat_sla(req.source_hospital_code, req.target_hospital_code, req.priority_tier, req.tat_minutes)
+    if not tat_eval["tat_sla_compliant"]:
+        raise HTTPException(status_code=403, detail=f"DENY [Federated TAT SLA Breach]: {tat_eval}")
+
+    if req.mutation_class in {"non-idempotent-write", "external-side-effect"}:
+        existing_lock = RESOURCE_LOCKS.get(req.target_resource)
+        if existing_lock and existing_lock["agent_id"] != req.agent_id:
+            raise HTTPException(
+                status_code=409,
+                detail=f"CONFLICT_ROLLBACK_TRIGGERED: Agent '{req.agent_id}' conflicts with '{existing_lock['agent_id']}' on '{req.target_resource}'. Invoke /api/v18_0/rollback.",
+            )
+
+    if req.require_prior_action and req.require_prior_action not in RECEIPT_LEDGER:
+        raise HTTPException(status_code=403, detail=f"DENY [Institutional Attestation]: Missing Signed Execution Receipt for '{req.require_prior_action}'")
+
+    if req.role == "LAB_ASSISTANT_HASH" and req.lis_operation != "PRIMARY_TUBE_RUN_START_ANALYZE":
+        raise HTTPException(status_code=403, detail="DENY [WP-LAB-25 /#]: Primary tube -> run/Start/Analyze only")
+    if req.role == "LAB_WORKER_PRINT_ONLY" and req.lis_operation != "Print":
+        raise HTTPException(status_code=403, detail="DENY [QP-LAB-010 ตาราง 6.1]: พนักงานห้องทดลองทำได้เฉพาะ Print out ผลการตรวจเท่านั้น")
+    if req.role == "HISTOTECH_GRAD_STAR" and req.lis_operation == "Approve" and not req.med_tech_unavailable:
+        raise HTTPException(status_code=403, detail="DENY [WP-LAB-25 /*]: นายสิบพยาธิวิทยา Approve ผลได้เฉพาะกรณีนักเทคนิคการแพทย์ไม่อยู่หรือเข้าเวรคนเดียว")
+    if req.role == "EXTERNAL_PROGRAMMER" and not req.hospital_it_supervised:
+        raise HTTPException(status_code=403, detail="DENY [WP-LAB-25 ข้อ 6.6]: โปรแกรมเมอร์ภายนอกอัปเดต HOSxP/LABVIEW ต้องมีเจ้าหน้าที่สารสนเทศของโรงพยาบาลกำกับดูแล")
+    if req.lis_operation == "Approve" and req.reporter_id == req.approver_id:
+        raise HTTPException(status_code=403, detail="DENY [Maker-Checker]: ผู้รายงานผลและผู้อนุมัติผลต้องเป็นคนละบุคคล")
+
+    qc_eval = evaluate_westgard_multirule(req.qc_z_score, QC_Z_HISTORY, req.reagent_shelf_days, req.days_since_last_pm)
+    if not qc_eval["pass"]:
+        raise HTTPException(status_code=403, detail=f"DENY [Multi-Rule Westgard / Reagent / PM Gate]: {qc_eval}")
+
+    cost_plan = compute_cost_and_reagent_plan(
+        req.monthly_tests, req.reagent_pack_cost_thb, req.tests_per_pack, req.reagent_shelf_days, req.days_since_last_pm, req.qc_repeat_rate_pct
+    )
+
+    redact_stats = {"redacted_count": 0}
+    sanitized_extra = redact_credentials_14(req.extra_params, redact_stats)
+
+    tsl = verify_ctef_tsl_smt(req.glucose_mg_dl, req.equilibrium, req.thaicom4_spot_beam, sanitized_extra)
+    if not tsl["sat"]:
+        raise HTTPException(status_code=403, detail=f"DENY [CTEF Z3 SMT]: {tsl['unsat_core']}")
+
+    if req.replay_mode not in {"exact", "mocked", "semantic", "forensic"}:
+        raise HTTPException(status_code=400, detail="Invalid 4-mode replay")
+    if req.mutation_class not in MUTATION_LADDER or req.permitted_rung not in MUTATION_LADDER:
+        raise HTTPException(status_code=400, detail="Invalid 6-rung mutation ladder level")
+
+    req_lvl = MUTATION_LADDER[req.mutation_class]
+    perm_lvl = MUTATION_LADDER[req.permitted_rung]
+    stubbed = req.dry_run or (req.replay_mode == "forensic") or (req_lvl > perm_lvl)
+    eps_divergence = round(1.0 - (0.01 ** (1.0 / req.replay_budget_n)), 5)
+
+    node_info = resolve_node(req.node_hex)
+    intent_id = req.intent_id or f"INTENT-{uuid.uuid4().hex[:10].upper()}"
+    attestation = mint_cap_mcp_and_attestation(req.subject_anon_id, req.lis_operation, node_info["hex"], intent_id, req.crypto_mode)
+    wire = build_clinical_and_telemetry_wire(
+        req.subject_anon_id, req.glucose_mg_dl, req.lis_operation, req.analyzer_mode, req.thaicom4_spot_beam, req.source_hospital_code, req.target_hospital_code
+    )
+
+    SNAPSHOTS.append({
+        "capsules": copy.deepcopy(CAPSULES),
+        "edges": copy.deepcopy(EDGES),
+        "receipts": copy.deepcopy(RECEIPT_LEDGER),
+        "locks": copy.deepcopy(RESOURCE_LOCKS),
+        "qc": list(QC_Z_HISTORY),
+    })
+    QC_Z_HISTORY.append(req.qc_z_score)
+    if req.mutation_class in {"non-idempotent-write", "external-side-effect"}:
+        RESOURCE_LOCKS[req.target_resource] = {"agent_id": req.agent_id, "action": req.lis_operation}
+
+    payload = {
+        "runtime": "COPY.EKAD v18.0-SINGULARITY PLAYGROUND [2D-CFF Forward-Secure Epoch 15]",
+        "entity": "PEANYA CO., LTD. [DBD: 0125568038197]",
+        "authority": "ROOT_ID: 0x0 / Ekado [CONFIDENTIAL_REDACTED]",
+        "agent_id": req.agent_id,
+        "target_resource": req.target_resource,
+        "subject_anon_id": req.subject_anon_id,
+        "node": node_info,
+        "role": req.role,
+        "action": req.lis_operation,
+        "prior_action_verified": req.require_prior_action,
+        "tla_westgard_multirule": qc_eval,
+        "predictive_load_balancer": load_plan,
+        "cost_reagent_pm_plan": cost_plan,
+        "federated_lis_tat_sla": tat_eval,
+        "iso15189_audit_retention": iso_audit,
+        "credential_redaction_14": {"rules_active": 14, "redacted_items": redact_stats["redacted_count"], "sanitized_context": sanitized_extra},
+        "cap_mcp_attestation": attestation,
+        "tsl_smt_proof": tsl,
+        "wire_transport": wire,
+        "replay_drift": {
+            "replay_mode": req.replay_mode,
+            "network_

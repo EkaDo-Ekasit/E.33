@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NS-TC Time-Cell Encryption v4.1 (Standalone + Phase 2 Ready)</title>
+<style>
+  :root {
+    --bg: #0b1016; --panel: #131a23; --border: #263344;
+    --text: #e6edf3; --muted: #8b9bb0; --accent: #38bdf8;
+    --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.45;
+  }
+  h1 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+  .sub { color: var(--muted); margin-bottom: 12px; font-size: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--accent); text-transform: uppercase; }
+  textarea, input, select {
+    width: 100%; background: #080c11; color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 7px 8px; font-family: inherit; font-size: 12px;
+  }
+  textarea { min-height: 155px; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+  button {
+    background: #1d2836; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; cursor: pointer; font-family: inherit; font-size: 12px;
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: #0369a1; border-color: #0ea5e9; }
+  button.ok { background: #15803d; border-color: #22c55e; }
+  button.warn { background: #92400e; border-color: #f59e0b; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; border: 1px solid var(--border); background: #080c11;
+  }
+  .ok-txt { color: var(--ok); border-color: var(--ok); }
+  .warn-txt { color: var(--warn); border-color: var(--warn); }
+  .bad-txt { color: var(--bad); border-color: var(--bad); }
+  .log-list { max-height: 235px; overflow: auto; margin-top: 8px; }
+  .log-row {
+    background: #080c11; border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px; margin-bottom: 6px; cursor: pointer;
+  }
+  .log-row:hover { border-color: var(--accent); }
+  .mono-small { font-size: 11px; color: var(--muted); word-break: break-all; }
+  .msg-box {
+    margin-top: 8px; padding: 8px; border-radius: 6px;
+    background: #080c11; border: 1px solid var(--border);
+    white-space: pre-wrap; word-break: break-word; min-height: 44px;
+  }
+</style>
+</head>
+<body>
+
+<h1>NS-TC Time-Cell Encryption v4.1 (AES-256-GCM + HMAC + Phase 2 SQLite)</h1>
+<div class="sub">
+  SIM=TRUE | PHYS=NOT_CLAIM | TXT!=EXEC | ADD_NO_ERASE | HARD_CAP&lt;=1928 | EXT_WRITE=0 | NO_FAKE_HASH
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>1. โหมดทำงาน &amp; เซลล์เวลา</h2>
+    <div class="row" style="margin-top:0;">
+      <span id="modeBadge" class="badge warn-txt">DETECTING...</span>
+      <span id="liveClock" class="badge ok-txt">LIVE</span>
+    </div>
+    <div class="row">
+      <span id="cellBadge" class="badge ok-txt">CELL: ALIVE</span>
+      <span id="lifeRemainBadge" class="badge ok-txt">REM: -</span>
+    </div>
+    <div class="row">
+      <span id="lifeCodeBadge" class="badge">LIFE_CODE: -</span>
+    </div>
+    <div class="row">
+      <label style="font-size:11px;color:var(--muted);">TTL (วินาที):</label>
+      <input id="ttlInput" type="number" min="15" value="180" style="width:85px;">
+      <label style="font-size:11px;color:var(--muted);">Auto-Log:</label>
+      <select id="hbInput" style="width:auto;">
+        <option value="0">Manual/Encrypt เท่านั้น</option>
+        <option value="10" selected>ทุก 10 วินาที</option>
+        <option value="30">ทุก 30 วินาที</option>
+      </select>
+      <button id="btnApplyCfg">บันทึกค่าเวลา</button>
+    </div>
+
+    <h2 style="margin-top:14px;">2. เข้ารหัส + เซ็นชื่อด้วยเซลล์เวลา (AES-256-GCM + HMAC)</h2>
+    <div class="row" style="margin-top:0;">
+      <input id="encPass" type="password" placeholder="Passphrase ลับ (ใช้สร้างทั้งคีย์ AES และคีย์ HMAC)">
+    </div>
+    <div class="row">
+      <textarea id="plainInput" style="min-height:90px;" placeholder="พิมพ์ข้อความลับที่ต้องการเข้ารหัสผูกเซลล์เวลา..."></textarea>
+    </div>
+    <div class="row">
+      <button class="ok" id="btnEncrypt">🔒 เข้ารหัส + เซ็นชื่อ HMAC</button>
+      <span id="encStatus" class="badge">READY</span>
+    </div>
+
+    <h2 style="margin-top:14px;">3. กล่องส่งออกล่าสุด (Hard CAP &lt;= 1928B)</h2>
+    <div class="row" style="margin-top:0;margin-bottom:6px;">
+      <span id="outCapBadge" class="badge">0 / 1928 B</span>
+      <button class="primary" id="btnCopyOut">📋 คัดลอกกล่อง</button>
+    </div>
+    <textarea id="outputBox" readonly></textarea>
+  </div>
+
+  <div class="card">
+    <h2>4. ตรวจสอบลายเซ็น HMAC &amp; ถอดรหัส</h2>
+    <textarea id="decryptInput" placeholder="วางกล่องข้อความเพื่อตรวจสอบ VERIFY + HMAC + ถอดรหัส..."></textarea>
+    <div class="row">
+      <input id="decPass" type="password" placeholder="Passphrase สำหรับตรวจสอบและถอดรหัส" style="flex:1;">
+      <label style="font-size:11px;display:flex;align-items:center;gap:4px;">
+        <input id="strictTtl" type="checkbox" checked style="width:auto;"> ล็อกอายุขัย (ห้ามถอดถ้า EXPIRED)
+      </label>
+    </div>
+    <div class="row">
+      <button class="primary" id="btnDecrypt">🔓 ตรวจ HMAC &amp; ถอดรหัส</button>
+      <span id="decStatus" class="badge">-</span>
+    </div>
+    <div id="decryptedView" class="msg-box">ผลลัพธ์หลังตรวจสอบและถอดรหัสจะแสดงที่นี่...</div>
+
+    <h2 style="margin-top:14px;">5. ค้นหาทันที (Instant Search | Append-Only)</h2>
+    <div class="row" style="margin-top:0;">
+      <input id="searchInput" placeholder="ค้นหาทันที เช่น #22, LC-, ENC_TC, HMAC, EXPIRED ...">
+    </div>
+    <div class="row">
+      <span id="logStats" class="badge">0 Records</span>
+      <button id="btnDownloadLog">⬇ ดาวน์โหลด Log (.txt)</button>
+    </div>
+    <div id="logList" class="log-list"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const CAP_LIMIT = 1928;
+  const STORAGE_KEY = "nstc_v4_1_local_log";
+  let usePhase2 = false;
+  let isEncrypting = false;
+
+  function sha256Hex(str) {
+    const bytes = new TextEncoder().encode(str);
+    const bitLen = bytes.length * 8;
+    const padLen = ((bytes.length + 8) >>> 6) + 1;
+    const words = new Uint32Array(padLen * 16);
+    for (let i = 0; i < bytes.length; i++) words[i >>> 2] |= bytes[i] << (24 - (i & 3) * 8);
+    words[bytes.length >>> 2] |= 0x80 << (24 - (bytes.length & 3) * 8);
+    words[words.length - 2] = Math.floor(bitLen / 0x100000000);
+    words[words.length - 1] = bitLen >>> 0;
+
+    const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+    const H = new Uint32Array(8), K = new Uint32Array(64);
+    let pCount = 0;
+    for (let n = 2; pCount < 64; n++) {
+      let ok = true;
+      for (let d = 2; d * d <= n; d++) { if (n % d === 0) { ok = false; break; } }
+      if (ok) {
+        if (pCount < 8) { const s = Math.sqrt(n); H[pCount] = ((s - Math.floor(s)) * 0x100000000) >>> 0; }
+        const c = Math.cbrt(n); K[pCount] = ((c - Math.floor(c)) * 0x100000000) >>> 0;
+        pCount++;
+      }
+    }
+    const W = new Uint32Array(64);
+    for (let i = 0; i < words.length; i += 16) {
+      for (let t = 0; t < 16; t++) W[t] = words[i + t];
+      for (let t = 16; t < 64; t++) {
+        const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+        const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let t = 0; t < 64; t++) {
+        const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+        const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+      H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+      H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return Array.from(H).map(x => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  function byteLen(str) { return new TextEncoder().encode(str).length; }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function pad3(n) { return String(n).padStart(3, "0"); }
+
+  function toB64(uint8) {
+    let bin = "";
+    for (let i = 0; i < uint8.length; i++) bin += String.fromCharCode(uint8[i]);
+    return btoa(bin);
+  }
+  function fromB64(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bufToHex(buf) {
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  function hexToBytes(hex) {
+    const out = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    return out;
+  }
+
+  function formatTs(ms) {
+    const unixSec = Math.floor(ms / 1000);
+    const remMs = ms % 1000;
+    const utcDate = new Date(ms);
+    const bkkDate = new Date(ms + 7 * 3600 * 1000);
+    return {
+      nowStr: `${bkkDate.getUTCFullYear()}-${pad2(bkkDate.getUTCMonth() + 1)}-${pad2(bkkDate.getUTCDate())}T${pad2(bkkDate.getUTCHours())}:${pad2(bkkDate.getUTCMinutes())}:${pad2(bkkDate.getUTCSeconds())}+07:00`,
+      utcStr: `${pad2(utcDate.getUTCHours())}:${pad2(utcDate.getUTCMinutes())}:${pad2(utcDate.getUTCSeconds())}Z`,
+      epochMsStr: `${unixSec}_${pad3(remMs)}ms`,
+      b24EpochS: unixSec.toString(24).toUpperCase(),
+      utcHr: utcDate.getUTCHours().toString(24).toUpperCase(),
+      locHr: bkkDate.getUTCHours().toString(24).toUpperCase()
+    };
+  }
+
+  function parseBox(rawText) {
+    const clean = rawText.replace(/\r\n/g, "\n").trim();
+    const lines = clean.split("\n").map(l => l.trim()).filter(Boolean);
+    const kv = {}, sections = {};
+    let verifyHash = "";
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (line === "VERIFY:" && i + 1 < lines.length && /^[a-f0-9]{64}$/i.test(lines[i + 1])) {
+        verifyHash = lines[i + 1].toLowerCase(); i++; continue;
+      }
+      if (line.startsWith("SIGNED:") || line === "---END---") continue;
+      if (line.startsWith("[")) {
+        const endB = line.indexOf("]");
+        if (endB > 1) { sections[line.slice(1, endB)] = line.slice(endB + 1).trim(); continue; }
+      }
+      for (const part of line.split("|").map(p => p.trim()).filter(Boolean)) {
+        const eq = part.indexOf("=");
+        if (eq > 0) kv[part.slice(0, eq).trim()] = part.slice(eq + 1).trim();
+      }
+    }
+    const vIdx = clean.indexOf("\nVERIFY:");
+    const body = vIdx >= 0 ? clean.slice(0, vIdx).trimEnd() : clean;
+    const computedHash = sha256Hex(body);
+    return {
+      raw: clean, body, bytes: byteLen(clean), kv, sections,
+      verifyHash, computedHash,
+      hashMatch: Boolean(verifyHash && verifyHash === computedHash),
+      seq: parseInt(kv["SEQ"] || "0", 10) || 0,
+      cellId: kv["CELL_ID"] || "NS-TC-000001"
+    };
+  }
+
+  function makeLifeCode(cellId, bMs, eMs, prevHash) {
+    const b24 = Math.floor(bMs / 1000).toString(24).toUpperCase();
+    const e24 = Math.floor(eMs / 1000).toString(24).toUpperCase();
+    const sig8 = sha256Hex(`${cellId}|${b24}|${e24}|${prevHash}`).slice(0, 8).toUpperCase();
+    return `LC-${b24}-${e24}-${sig8}`;
+  }
+
+  function nextCellId(curId) {
+    const m = curId.match(/^(.*?)(\d+)$/);
+    if (!m) return curId + "-2";
+    return m[1] + String(parseInt(m[2], 10) + 1).padStart(m[2].length, "0");
+  }
+
+  async function derivePairKeys(passphrase, saltStr) {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error("เบราว์เซอร์ปิด Web Crypto API บน file:// กรุณารันผ่าน Phase 2 Server หรือ Chrome/Edge/Firefox");
+    }
+    const enc = new TextEncoder();
+    const mat = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt: enc.encode(saltStr), iterations: 100000, hash: "SHA-256" },
+      mat, 512
+    );
+    const encKey = await crypto.subtle.importKey("raw", bits.slice(0, 32), { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+    const authKey = await crypto.subtle.importKey("raw", bits.slice(32, 64), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+    return { encKey, authKey };
+  }
+
+  // Standalone RAM + localStorage state
+  const appendLog = [];
+  const seqIndex = new Map();
+  let currentState = null;
+  let activeCellId = "NS-TC-000001";
+  let cellGen = 1;
+  let globalSeq = 21;
+  let ttlSec = 180;
+  let bornMs = Date.now();
+  let expireMs = bornMs + ttlSec * 1000;
+  let lifeCode = "";
+  let lastHeartbeatMs = Date.now();
+
+  const el = id => document.getElementById(id);
+
+  async function buildStandaloneBox(pinned, cellStat, encLine, authKey) {
+    const t = formatTs(pinned.nowMs);
+    const bT = formatTs(pinned.bornMs);
+    const eT = formatTs(pinned.expireMs);
+    const remSec = Math.max(0, Math.floor((pinned.expireMs - pinned.nowMs) / 1000));
+    const prevHash = currentState?.verifyHash || currentState?.computedHash || "GENESIS";
+
+    const lines = [
+      `CELL_ID=${pinned.cellId} | HELIX=TH-000001 | GEN=${pinned.gen} | MODE=TIME_CELL_CRYPTO`,
+      `RADIX=BASE24 | RES=1ms | STORAGE=APPEND-ONLY | SIM=TRUE | PHYS=NOT_CLAIM`,
+      `NOW=${t.nowStr} | UTC=${t.utcStr} | ${t.epochMsStr}`,
+      `SEQ=${pinned.seq} | CELL=${cellStat} | TTL_S=${ttlSec} | REM_S=${remSec} | CAP<=${CAP_LIMIT}`,
+      `LIFE_CODE=${pinned.lifeCode} | BORN=${bT.nowStr} | EXP=${eT.nowStr}`,
+      `B24_EPOCH_S=${t.b24EpochS} | UTC_HR=${t.utcHr} | LOC_HR=${t.locHr} | PREV=${prevHash.slice(0, 16)}`
+    ];
+    if (encLine) lines.push(encLine);
+    lines.push(`[SAFETY] BIO=DIS|MED=DIS|TRACK=DIS|NONCONS=DIS|STEALTH=DIS|CTRL=DIS`);
+    lines.push(`[RULES] ADD_NO_ERASE|TXT!=EXEC|SIM!=PHYS|NO_FAKE_HASH|NO_CLINICAL_CLAIM`);
+
+    const coreBody = lines.join("\n\n");
+    let fullBody = coreBody;
+    if (authKey) {
+      const sigBuf = await crypto.subtle.sign("HMAC", authKey, new TextEncoder().encode(coreBody));
+      fullBody = `${coreBody}\n\n[AUTH] HMAC_SHA256=${bufToHex(sigBuf)}`;
+    }
+    const digest = sha256Hex(fullBody);
+    const fullBox = `${fullBody}\n\nVERIFY:\n\n${digest}\n\nSIGNED: ${pinned.cellId}-ENC-SEQ${pinned.seq}\n\n---END---`;
+    const b = byteLen(fullBox);
+    if (b > CAP_LIMIT) throw new Error(`เกินขนาด CAP<=${CAP_LIMIT} (${b} ไบต์)`);
+    return fullBox;
+  }
+
+  function showOutputBox(raw) {
+    el("outputBox").value = raw;
+    const b = byteLen(raw);
+    const cap = el("outCapBadge");
+    cap.textContent = `${b} / ${CAP_LIMIT} B`;
+    cap.className = "badge " + (b <= CAP_LIMIT ? "ok-txt" : "bad-txt");
+  }
+
+  function appendStandaloneRecord(parsed, persist = true) {
+    const entry = { idx: appendLog.length, parsed, blob: parsed.raw.toLowerCase() };
+    appendLog.push(entry);
+    seqIndex.set(parsed.seq, entry);
+    currentState = parsed;
+    globalSeq = Math.max(globalSeq, parsed.seq);
+    showOutputBox(parsed.raw);
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appendLog.slice(-300).map(e => e.parsed.raw))); } catch {}
+    }
+    renderStandaloneLog();
+  }
+
+  function renderLogItems(items, totalCount) {
+    const list = el("logList");
+    list.textContent = "";
+    el("logStats").textContent = `${totalCount} Append-Only Records (Showing ${items.length})`;
+    for (const item of items) {
+      const p = item.parsed || parseBox(item.raw_box);
+      const row = document.createElement("div");
+      row.className = "log-row";
+      row.onclick = () => {
+        showOutputBox(p.raw);
+        el("decryptInput").value = p.raw;
+      };
+      const title = document.createElement("div");
+      const tag = p.sections.ENC_TC ? "🔒 ENC+HMAC" : "⏱ HB";
+      title.textContent = `[${tag}] ${p.cellId} | SEQ=${p.seq} | ${p.kv.CELL || "-"}`;
+      const meta = document.createElement("div");
+      meta.className = "mono-small";
+      meta.textContent = `LIFE=${p.kv.LIFE_CODE || "-"} | ${p.bytes}B | VERIFY=${(p.verifyHash || p.computedHash).slice(0, 18)}...`;
+      row.appendChild(title); row.appendChild(meta);
+      list.appendChild(row);
+    }
+  }
+
+  function renderStandaloneLog() {
+    const q = el("searchInput").value.trim().toLowerCase();
+    let matches = [];
+    if (q.startsWith("#") && /^\d+$/.test(q.slice(1))) {
+      const hit = seqIndex.get(parseInt(q.slice(1), 10));
+      if (hit) matches.push(hit);
+    } else if (!q) {
+      matches = appendLog.slice(-40).reverse();
+    } else {
+      for (let i = appendLog.length - 1; i >= 0; i--) {
+        if (appendLog[i].blob.includes(q)) {
+          matches.push(appendLog[i]);
+          if (matches.length >= 80) break;
+        }
+      }
+    }
+    renderLogItems(matches, appendLog.length);
+  }
+
+  async function refreshSearch() {
+    if (usePhase2) {
+      const q = encodeURIComponent(el("searchInput").value.trim());
+      const res = await fetch(`/api/search?q=${q}`);
+      const data = await res.json();
+      renderLogItems(data.items || [], data.total || 0);
+    } else {
+      renderStandaloneLog();
+    }
+  }
+
+  // Encrypt
+  el("btnEncrypt").onclick = async () => {
+    if (isEncrypting) return;
+    const pass = el("encPass").value;
+    const plain = el("plainInput").value;
+    const st = el("encStatus");
+    if (!pass || !plain) {
+      st.textContent = "ใส่ Passphrase และข้อความก่อน"; st.className = "badge warn-txt"; return;
+    }
+
+    isEncrypting = true;
+    el("btnEncrypt").disabled = true;
+    try {
+      if (usePhase2) {
+        const res = await fetch("/api/encrypt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ passphrase: pass, plaintext: plain })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Encrypt failed");
+        showOutputBox(data.record.raw_box);
+        el("decryptInput").value = data.record.raw_box;
+        st.textContent = `✔ เข้ารหัส+HMAC ฝั่งเซิร์ฟเวอร์สำเร็จ (SEQ=${data.record.seq}, ${data.record.bytes_len}B)`;
+        st.className = "badge ok-txt";
+        await refreshSearch();
+      } else {
+        const nowMs = Date.now();
+        if (nowMs >= expireMs) throw new Error("เซลล์กำลังผลัดรุ่น กดอีกครั้ง");
+        const pinned = {
+          nowMs,
+          seq: globalSeq + 1,
+          cellId: activeCellId,
+          gen: cellGen,
+          lifeCode,
+          bornMs,
+          expireMs
+        };
+        const t = formatTs(pinned.nowMs);
+        const bT = formatTs(pinned.bornMs);
+        const eT = formatTs(pinned.expireMs);
+        const saltStr = `${pinned.cellId}|${pinned.lifeCode}|${t.b24EpochS}`;
+        const aadStr = `${pinned.cellId}|${pinned.seq}|${pinned.lifeCode}|${bT.nowStr}|${eT.nowStr}`;
+        const { encKey, authKey } = await derivePairKeys(pass, saltStr);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ctBuf = await crypto.subtle.encrypt(
+          { name: "AES-GCM", iv, additionalData: new TextEncoder().encode(aadStr) },
+          encKey,
+          new TextEncoder().encode(plain)
+        );
+        const encLine = `[ENC_TC] ALG=AES-256-GCM|KDF=PBKDF2-100K|IV=${toB64(iv)}|CT=${toB64(new Uint8Array(ctBuf))}`;
+        const box = await buildStandaloneBox(pinned, "ALIVE", encLine, authKey);
+        const parsed = parseBox(box);
+        appendStandaloneRecord(parsed);
+        el("decryptInput").value = box;
+        st.textContent = `✔ เข้ารหัส+HMAC สำเร็จ (SEQ=${parsed.seq}, ${parsed.bytes}B)`;
+        st.className = "badge ok-txt";
+      }
+    } catch (err) {
+      st.textContent = `✖ ${err.message}`;
+      st.className = "badge bad-txt";
+    } finally {
+      isEncrypting = false;
+      el("btnEncrypt").disabled = false;
+    }
+  };
+
+  // Decrypt & Verify HMAC
+  el("btnDecrypt").onclick = async () => {
+    const raw = el("decryptInput").value.trim();
+    const pass = el("decPass").value;
+    const strict = el("strictTtl").checked;
+    const st = el("decStatus");
+    const out = el("decryptedView");
+    if (!raw || !pass) {
+      st.textContent = "วางกล่องและใส่ Passphrase"; st.className = "badge warn-txt"; return;
+    }
+
+    try {
+      if (usePhase2) {
+        const res = await fetch("/api/decrypt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ raw_box: raw, passphrase: pass, strict_ttl: strict })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Decrypt failed");
+        out.textContent = data.plaintext || "(ไม่มีข้อความลับ)";
+        st.textContent = `✔ ผ่าน (SEQ=${data.seq} | HMAC=${data.auth_verified ? "OK" : "NONE"})`;
+        st.className = "badge ok-txt";
+      } else {
+        const p = parseBox(raw);
+        if (!p.hashMatch) throw new Error("VERIFY SHA-256 ไม่ตรง (กล่องถูกแก้)");
+        if (strict && p.kv.EXP) {
+          const expMsParsed = Date.parse(p.kv.EXP);
+          if (!Number.isNaN(expMsParsed) && Date.now() >= expMsParsed) {
+            throw new Error(`เซลล์หมดอายุแล้ว (${p.kv.EXP})`);
+          }
+        }
+        const saltStr = `${p.kv.CELL_ID}|${p.kv.LIFE_CODE}|${p.kv.B24_EPOCH_S}`;
+        const { encKey, authKey } = await derivePairKeys(pass, saltStr);
+
+        let authVerified = false;
+        const authMarker = "\n\n[AUTH] HMAC_SHA256=";
+        const idx = p.body.indexOf(authMarker);
+        if (idx >= 0) {
+          const coreBody = p.body.slice(0, idx);
+          const sigHex = p.body.slice(idx + authMarker.length).split("\n", 1)[0].trim();
+          const okHmac = await crypto.subtle.verify(
+            "HMAC", authKey, hexToBytes(sigHex), new TextEncoder().encode(coreBody)
+          );
+          if (!okHmac) throw new Error("HMAC-SHA256 ไม่ถูกต้อง (Passphrase ผิดหรือถูกแก้)");
+          authVerified = true;
+        }
+        const encSec = p.sections.ENC_TC;
+        if (!encSec) {
+          out.textContent = "(ไม่มี [ENC_TC])";
+          st.textContent = `✔ HMAC=${authVerified ? "OK" : "NONE"}`;
+          st.className = "badge ok-txt";
+          return;
+        }
+        const encKv = {};
+        for (const part of encSec.split("|")) {
+          const eq = part.indexOf("=");
+          if (eq > 0) encKv[part.slice(0, eq).trim()] = part.slice(eq + 1).trim();
+        }
+        const aadStr = `${p.kv.CELL_ID}|${p.kv.SEQ}|${p.kv.LIFE_CODE}|${p.kv.BORN}|${p.kv.EXP}`;
+        const ptBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: fromB64(encKv.IV), additionalData: new TextEncoder().encode(aadStr) },
+          encKey,
+          fromB64(encKv.CT)
+        );
+        out.textContent = new TextDecoder().decode(ptBuf);
+        st.textContent = `✔ ถอดรหัสผ่าน (SEQ=${p.kv.SEQ} | HMAC=${authVerified ? "OK" : "NONE"})`;
+        st.className = "badge ok-txt";
+      }
+    } catch (err) {
+      st.textContent = `✖ ${err.message}`;
+      st.className = "badge bad-txt";
+      out.textContent = "";
+    }
+  };
+
+  el("btnApplyCfg").onclick = async () => {
+    const newTtl = Math.max(15, parseInt(el("ttlInput").value, 10) || 180);
+    const newHb = Math.max(0, parseInt(el("hbInput").value, 10) || 0);
+    ttlSec = newTtl;
+    if (usePhase2) {
+      await fetch("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ttl_sec: newTtl, hb_sec: newHb })
+      });
+    }
+  };
+
+  el("searchInput").addEventListener("input", () => { refreshSearch(); });
+
+  el("btnCopyOut").onclick = async () => {
+    const txt = el("outputBox").value;
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      el("btnCopyOut").textContent = "✔ คัดลอกแล้ว";
+      setTimeout(() => { el("btnCopyOut").textContent = "📋 คัดลอกกล่อง"; }, 1200);
+    } catch { el("outputBox").select(); document.execCommand("copy"); }
+  };
+
+  el("btnDownloadLog").onclick = () => {
+    if (usePhase2) {
+      window.location.href = "/api/export.txt";
+      return;
+    }
+    const content = appendLog.map(e => e.parsed.raw).join("\n\n========================================\n\n");
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `ns-tc-v4-1-log-${Date.now()}.txt`;
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+
+  async function spawnStandaloneCell(nowMs, prevHash) {
+    ttlSec = Math.max(15, parseInt(el("ttlInput").value, 10) || 180);
+    bornMs = nowMs;
+    expireMs = bornMs + ttlSec * 1000;
+    lifeCode = makeLifeCode(activeCellId, bornMs, expireMs, prevHash);
+    lastHeartbeatMs = nowMs;
+    el("lifeCodeBadge").textContent = `LIFE_CODE: ${lifeCode}`;
+    const pinned = { nowMs, seq: globalSeq + 1, cellId: activeCellId, gen: cellGen, lifeCode, bornMs, expireMs };
+    const box = await buildStandaloneBox(pinned, "ALIVE", null, null);
+    appendStandaloneRecord(parseBox(box));
+  }
+
+  async function tickStandalone() {
+    if (isEncrypting) return;
+    const nowMs = Date.now();
+    const t = formatTs(nowMs);
+    el("liveClock").textContent = `LIVE ${t.nowStr} | B24=${t.b24EpochS}`;
+    if (nowMs >= expireMs) {
+      isEncrypting = true;
+      try {
+        const prevH = currentState?.verifyHash || currentState?.computedHash || "GENESIS";
+        const expPin = { nowMs, seq: globalSeq + 1, cellId: activeCellId, gen: cellGen, lifeCode, bornMs, expireMs };
+        const expBox = await buildStandaloneBox(expPin, "EXPIRED", null, null);
+        const expParsed = parseBox(expBox);
+        appendStandaloneRecord(expParsed);
+        cellGen += 1;
+        activeCellId = nextCellId(activeCellId);
+        await spawnStandaloneCell(nowMs, expParsed.verifyHash);
+      } finally { isEncrypting = false; }
+    } else {
+      const hbMs = (parseInt(el("hbInput").value, 10) || 0) * 1000;
+      if (hbMs > 0 && nowMs - lastHeartbeatMs >= hbMs) {
+        isEncrypting = true;
+        try {
+          lastHeartbeatMs = nowMs;
+          const pin = { nowMs, seq: globalSeq + 1, cellId: activeCellId, gen: cellGen, lifeCode, bornMs, expireMs };
+          appendStandaloneRecord(parseBox(await buildStandaloneBox(pin, "ALIVE", null, null)));
+        } finally { isEncrypting = false; }
+      }
+    }
+    const remSec = Math.max(0, Math.floor((expireMs - nowMs) / 1000));
+    el("cellBadge").textContent = `CELL: ${activeCellId} (ALIVE)`;
+    el("lifeRemainBadge").textContent = `REM: ${remSec}s / ${ttlSec}s`;
+  }
+
+  async function pollPhase2() {
+    try {
+      const res = await fetch("/api/health");
+      const data = await res.json();
+      const latest = data.latest;
+      const t = formatTs(data.server_now_ms);
+      el("liveClock").textContent = `SERVER ${t.nowStr} | B24=${t.b24EpochS}`;
+      if (latest) {
+        el("cellBadge").textContent = `CELL: ${latest.cell_id} (SEQ=${latest.seq})`;
+        el("lifeCodeBadge").textContent = `LIFE_CODE: ${latest.life_code}`;
+        const remSec = Math.max(0, Math.floor((latest.exp_ms - data.server_now_ms) / 1000));
+        el("lifeRemainBadge").textContent = `REM: ${remSec}s / ${data.ttl_sec}s`;
+        if (!el("outputBox").value) showOutputBox(latest.raw_box);
+      }
+      if (!el("searchInput").value.trim()) await refreshSearch();
+    } catch {}
+  }
+
+  (async function boot() {
+    try {
+      if (location.protocol.startsWith("http")) {
+        const res = await fetch("/api/health");
+        if (res.ok) {
+          usePhase2 = true;
+          const h = await res.json();
+          el("modeBadge").textContent = `PHASE 2: SQLITE WAL (${h.total} rows)`;
+          el("modeBadge").className = "badge ok-txt";
+          el("ttlInput").value = h.ttl_sec;
+          el("hbInput").value = String(h.hb_sec);
+          await pollPhase2();
+          setInterval(pollPhase2, 2000);
+          return;
+        }
+      }
+    } catch {}
+
+    el("modeBadge").textContent = "PHASE 1: STANDALONE (OFFLINE)";
+    el("modeBadge").className = "badge warn-txt";
+    let restored = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) restored = JSON.parse(saved);
+    } catch {}
+    if (Array.isArray(restored) && restored.length > 0) {
+      for (const raw of restored) appendStandaloneRecord(parseBox(raw), false);
+      const last = currentState;
+      activeCellId = last.cellId;
+      cellGen = parseInt(last.kv.GEN || "1", 10) || 1;
+      const expSaved = Date.parse(last.kv.EXP || "");
+      if (!Number.isNaN(expSaved) && Date.now() < expSaved && last.kv.CELL !== "EXPIRED") {
+        bornMs = Date.parse(last.kv.BORN || "") || Date.now();
+        expireMs = expSaved;
+        ttlSec = parseInt(last.kv.TTL_S || "180", 10) || 180;
+        lifeCode = last.kv.LIFE_CODE || makeLifeCode(activeCellId, bornMs, expireMs, last.verifyHash);
+        el("lifeCodeBadge").textContent = `LIFE_CODE: ${lifeCode}`;
+      } else {
+        cellGen += 1;
+        activeCellId = nextCellId(activeCellId);
+        await spawnStandaloneCell(Date.now(), last.verifyHash || last.computedHash);
+      }
+    } else {
+      await spawnStandaloneCell(Date.now(), "GENESIS");
+    }
+    setInterval(tickStandalone, 500);
+  })();
+})();
+</script>
+</body>
+</html>

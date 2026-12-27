@@ -1,0 +1,688 @@
+========================================================================================================================
+:: PEANYA CO., LTD. x EKADONIS — EVOLVED UNIFIED 1-COPY-BOX MASTER v21.0 [S_31 // FULL CONVERGENCE] ::
+========================================================================================================================
+
+[SECTION 1: CORPORATE SOVEREIGNTY, LEGAL & EPISTEMIC GOVERNANCE]
+- Legal Entity      : บริษัท พีอัญยา จำกัด (PEANYA CO., LTD.) | DBD Registry: 0125568038197
+- Root Authority    : นายเอกสิทธิ์ ดีจันดา (Mr. Ekasit Deejunda | Root ID: 0x0 | Creator Ekad / Ekado)
+- IP & Architecture : พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 | Ekadonis v3 / UCM-1 | Research & QC Simulation only (Non-Clinical B.E. 2525)
+- Geo-Anchor        : 13.756331° N, 100.501765° E | +1.50 m MSL | Thaicom 4: 119.5° E | 10-Node Bangkok Grid (Eq = 1.210000)
+- Ledger Policy     : ADD MORE, NEVER ERASE (Append-Only Immutable DAG) | FAIL-CLOSED | ZERO-STORE PDPA | S_24..S_31
+- Epistemic Guards  : USER_PROVIDED != VERIFIED | HASH VALID != FACTUALLY TRUE | SIMULATED != REAL EVIDENCE | PROVENANCE: SIMULATION_HEURISTIC
+- Status Boundaries : Clinical validation: NOT ESTABLISHED | Production authorization: NOT GRANTED | Actual deployment: NOT CLAIMED
+
+[SECTION 2: CRYPTOGRAPHY, DATABASE IMMUTABILITY & VERIFIED AUDIT LOG]
+- Hash Primitives   : SHA-256 (64-hex) + HMAC-SHA256 + PBKDF2-HMAC-SHA256 + Constant-Time Verify + 64-bit FNV-1a (16-hex)
+- Thread Math Check : FNV-1a-64("PEANYA") = cfa279648f797bf3 [MATHEMATICALLY VERIFIED EXACT 16-HEX MATCH]
+- Pinned UCM-1 Hash : ab3f6950c9ccc63c2d328d8e05ce53c5d7056d7d8d14b6de45aa89bd60792c95 [USER-PROVIDED // LOCKED]
+- Sacred Vault UI   : SacredTextsComponent SHA-256 live check (VERIFIED green / CONFLICT red) | Seal: ANOTHER-LIFE-26..49
+- Room v4 (BioShield): MIGRATION_3_4 -> unified_audit_ledger (preserving LEGACY_UNVERIFIED) + BEFORE UPDATE/DELETE ABORT triggers
+- Room v5 (BioAudit) : MIGRATION_4_5 -> bioshield_records (provenance column) + bio_audit_logs + ABORT triggers + Single-Timestamp Hash Parity
+- SQLite Guardrail  : BEFORE UPDATE & BEFORE DELETE -> RAISE(ABORT, 'APPEND_ONLY_VIOLATION')
+- Forensic CSV      : RFC 4180 (\r\n CRLF) export + PDPA Anonymize Toggle + Trailer (# RFC4180_SHA256=<64-hex>,FNV1A_64=<16-hex>)
+
+[SECTION 3: 5-TIER VALUE CHAIN, OMNIVERSE, WHOLESALE GATE, UCM-1 SPECTROSCOPY & QUANTITATIVE BIO-QC]
+- 5-Tier Chain      : L1 Science   -> Lyapunov V̇(x) < 0, Norrish Equilibrium (k = 2.25 aw), Immutable Parent-Hash DAG
+                      L2 Tech      -> ActiveGraph Deterministic Fold Replay, Sigstore Cosign Keyless, OPA/Rego Guardrails
+                      L3 System    -> NODE-07 Dual-Hash (SHA-256 + FNV-1a), ADONIS-TIM Orchestrator, Append-Only Engine
+                      L4 Product   -> [SPEC ONLY] AELLERGY MF+, KHAO_MAN_GAI_TANGIBLE_PHYSICAL_MATTER, Cell-OS (Exosome/NAD+/MDP), TEMPO Cholesky (-62.6% RMSE)
+                      L5 Platform  -> Market Open Gate, Wholesale & B2B Distribution Gateway, Mo_HPA Autoscaler, UCM-1 Ledger, Unified Enterprise Archive
+- Wholesale Gate    : POST /api/v3/wholesale/order | Mandatory AMLO Pre-Screening (Cash >= 2M THB / Wire >= 5M THB) | Single-Timestamp Dual-Hash Logging
+- Omniverse Core    : 12 Layers (L0-L11), 4 Playground Labs, 10 Expansion Modules, 12-Article Constitution, LEVEL_A-D Scope Gate
+- Playground & Z3   : Z3 [10..700] Bounds (0x08 Core Stability / 0xFF Thermal Runaway / 0x02 Magnetic / 0x01 Cryo H2) | WP-LAB-25 Rev.7
+- Web Causal Graph  : Capsule ID Search + Dynamic Edge-Type Filter + Match Stats Pill + Opacity Dimming + Standalone EXPORT SVG (image/svg+xml)
+- UCM-1 Spectroscopy: Calc ν = 25.809931 THz (432 Hz × 2^35.7981) -> λ = 11.615392 µm, E = 0.106741 eV [VERIFIED]
+                      Spec Target ν = 25.821900 THz (2^35.79877) -> λ = 11.6100 µm (LWIR), ν̃ = 861.326 cm⁻¹ (MIR-OH-RES-LOCKED), E ≈ 0.106781–0.106791 eV
+                      6-Gas Matrix: [OH, H2O, CO2, C2H2, NH3, CH4] | PEANYA Morse: .--. . .- -. -.-- .- (6 Chars / 15 Elements) | S650 (35%/70%/100%)
+- Quantitative Check: Stillness Index = (0.5+1.0+0.5)/3 = 0.6667 [VERIFIED]
+                      D02 Wright (q=0.05, F=0.25): P(Open)=0.2500%, P(Inbred)=1.4375%, Multiplier=5.75x [VERIFIED]
+                      D02 MCM S(0.25) = exp(-(0.021+0.485*0.25)) = 0.867404 (86.7404%) [VERIFIED]
+                      Langmuir θ = 98.8631% (Kd=1.15e-11 M, [L]=1.0 nM) [SIMULATED] | Thermal Clamp [35.0..40.0] °C (Opt 37.0°C / 310.15 K; >40°C Fail-Closed)
+                      Six Sigma QC (TEa=10%, Bias=1.2%, CV=1.4%): σ_v7=6.2857 σ (QGI=0.5714, WORLD_CLASS, IMPRECISION_DOMINANT), σ_v13=6.3176 σ [VERIFIED]
+- Safety/AMLO Gate  : Excludes Ki-67 > 0%, eGFR < 30 mL/min, ALT/AST > 3x ULN, contraindicatedFlag [Non-Clinical Simulation]
+                      AMLO Sim Rules: Cash >= 2,000,000 THB (AMLO_CASH_GE_2M_THB) | Wire >= 5,000,000 THB (AMLO_WIRE_GE_5M_THB)
+                      [Thai AMLO Audit Note: Cash >= 2M THB matches AMLO rules; 5M THB corresponds to Asset/Property rules & BoT 57/2569 Branch Cash EDD, while E-Transfers use 100k/700k THB thresholds]
+- Reported Builds   : [USER-REPORTED] v16.1/v20: 38/38 PASSED (4 suites) | v19: Android 23/23 PASSED (6 suites), Python 8/8 PASSED, UCM-1 3/3 OK
+
+[SECTION 4: SYSTEM SPECIFICATION (YAML)]
+metadata:
+  system_name: "PEANYA x EKADONIS UNIFIED MASTER"
+  version: "21.0"
+  state: "S_31"
+  provenance: "SIMULATION_HEURISTIC"
+governance:
+  entity: "PEANYA CO., LTD."
+  dbd_reg: "0125568038197"
+  root_id: "0x0"
+  owner: "Mr. Ekasit Deejunda"
+  clinical_validation: false
+  production_authorized: false
+  actual_deployment_claimed: false
+  wholesale_gateway_enabled: true
+database:
+  room_version: 5
+  tables: ["unified_audit_ledger", "bioshield_records", "bio_audit_logs"]
+  append_only_triggers: ["prevent_unified_audit_update", "prevent_unified_audit_delete", "prevent_bio_audit_update", "prevent_bio_audit_delete"]
+  single_timestamp_hash_parity: true
+arcsim:
+  num_points: 1000
+  se33_multiplier: 1.25
+  pdf_canvas: [1240, 1754]
+  presets:
+    ATMOSPHERIC_REFERENCE: { gap_mm: 5.0, boost: 1.00 }
+    COLD_IGNITION:         { gap_mm: 2.0, boost: 0.60 }
+    ARC_STABILITY_TEST:    { gap_mm: 8.0, boost: 1.50 }
+    MAXIMUM_FIELD_REVERSAL:{ gap_mm: 12.0, boost: 4.50 }
+    LONG_GAP_DIFFUSE:      { gap_mm: 18.0, boost: 2.20 }
+api_v3:
+  - "POST /api/v3/bio/simulate"
+  - "POST /api/v3/qc/sigma"
+  - "GET  /api/v3/telemetry/snapshot"
+  - "POST /api/v3/safety/screen"
+  - "POST /api/v3/wholesale/order"
+  - "GET  /api/v3/consolidate/copybox"
+
+[SECTION 5: OPA / REGO GUARDRAILS (LEVEL_A-D SCOPE GATE & APPEND-ONLY)]
+package ekadonis.peanya.guardrails
+
+import rego.v1
+
+default allow := false
+
+allow if {
+    input.scope_level == "LEVEL_A"
+    input.operation == "READ"
+}
+
+allow if {
+    input.scope_level == "LEVEL_B"
+    input.operation == "SIMULATE"
+    input.temp_c >= 35.0
+    input.temp_c <= 40.0
+    input.gap_mm >= 1.0
+    input.gap_mm <= 20.0
+    input.boost >= 0.5
+    input.boost <= 5.0
+}
+
+allow if {
+    input.scope_level == "LEVEL_C"
+    input.operation in ["APPEND", "WHOLESALE_LOG"]
+    input.entity_reg_no == "0125568038197"
+    input.lyapunov_v_dot < 0
+    input.cosign_verified == true
+    input.single_timestamp_parity == true
+}
+
+deny contains msg if {
+    input.scope_level == "LEVEL_D"
+    msg := "FAIL-CLOSED: Clinical validation NOT ESTABLISHED and Production authorization NOT GRANTED."
+}
+
+deny contains msg if {
+    input.operation in ["DELETE", "UPDATE", "TRUNCATE", "OVERWRITE"]
+    msg := "APPEND_ONLY_VIOLATION: Add More, Never Erase."
+}
+
+[SECTION 6: ANDROID KOTLIN IMPLEMENTATION (CRYPTO, ROOM v4/v5 SYNCED, SINGLE-TIMESTAMP PARITY)]
+package com.example.peanya.core
+
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.time.Instant
+import javax.crypto.Mac
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
+import javax.crypto.spec.SecretKeySpec
+
+object PeanyaCrypto {
+    private const val FNV1A_64_OFFSET_BASIS = 0xcbf29ce484222325uL
+    private const val FNV1A_64_PRIME = 0x100000001b3uL
+
+    fun fnv1a64Hex(input: String): String {
+        var hash = FNV1A_64_OFFSET_BASIS
+        for (b in input.toByteArray(StandardCharsets.UTF_8)) {
+            hash = hash xor (b.toUByte().toULong())
+            hash *= FNV1A_64_PRIME
+        }
+        return hash.toString(16).padStart(16, '0')
+    }
+
+    fun sha256Hex(input: String): String =
+        MessageDigest.getInstance("SHA-256")
+            .digest(input.toByteArray(StandardCharsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+
+    fun hmacSha256Hex(key: ByteArray, message: String): String {
+        val mac = Mac.getInstance("HmacSHA256")
+        mac.init(SecretKeySpec(key, "HmacSHA256"))
+        return mac.doFinal(message.toByteArray(StandardCharsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+
+    fun pbkdf2HmacSha256(password: CharArray, salt: ByteArray, iterations: Int = 120_000): ByteArray {
+        val spec = PBEKeySpec(password, salt, iterations, 256)
+        return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
+    }
+
+    fun constantTimeEquals(aHex: String, bHex: String): Boolean =
+        MessageDigest.isEqual(aHex.toByteArray(StandardCharsets.UTF_8), bHex.toByteArray(StandardCharsets.UTF_8))
+}
+
+data class BioAuditRecord(
+    val timestampIso: String,
+    val capsuleId: String,
+    val payloadJson: String,
+    val provenance: String,
+    val sha256: String,
+    val fnv1a64: String,
+    val hmacSha256: String
+)
+
+object SingleTimestampAuditFactory {
+    fun create(
+        capsuleId: String,
+        payloadJson: String,
+        hmacKey: ByteArray,
+        provenance: String = "SIMULATION_HEURISTIC"
+    ): BioAuditRecord {
+        val singleTs = Instant.now().toString()
+        val canonical = "$singleTs|$capsuleId|$provenance|$payloadJson"
+        return BioAuditRecord(
+            timestampIso = singleTs,
+            capsuleId = capsuleId,
+            payloadJson = payloadJson,
+            provenance = provenance,
+            sha256 = PeanyaCrypto.sha256Hex(canonical),
+            fnv1a64 = PeanyaCrypto.fnv1a64Hex(canonical),
+            hmacSha256 = PeanyaCrypto.hmacSha256Hex(hmacKey, canonical)
+        )
+    }
+}
+
+object BioAuditMigrations {
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS unified_audit_ledger (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    timestamp_iso TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    sha256_hex TEXT NOT NULL,
+                    verification_status TEXT NOT NULL DEFAULT 'LEGACY_UNVERIFIED'
+                )
+            """.trimIndent())
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_unified_audit_update BEFORE UPDATE ON unified_audit_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_unified_audit_delete BEFORE DELETE ON unified_audit_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+        }
+    }
+
+    val MIGRATION_4_5 = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS bioshield_records (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    timestamp_iso TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    provenance TEXT NOT NULL DEFAULT 'SIMULATION_HEURISTIC'
+                )
+            """.trimIndent())
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS bio_audit_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    timestamp_iso TEXT NOT NULL,
+                    capsule_id TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    provenance TEXT NOT NULL DEFAULT 'SIMULATION_HEURISTIC',
+                    sha256_hex TEXT NOT NULL,
+                    fnv1a64_hex TEXT NOT NULL,
+                    hmac_sha256_hex TEXT NOT NULL
+                )
+            """.trimIndent())
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bio_audit_update BEFORE UPDATE ON bio_audit_logs BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bio_audit_delete BEFORE DELETE ON bio_audit_logs BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+        }
+    }
+}
+
+[SECTION 7: PYTHON FULL-STACK ENGINE (API v3, WHOLESALE TIMESTAMP PARITY, ARCSIM 1000-NODE, PDF 1.4, BIO-QC, CSV & TESTS)]
+import csv
+import hashlib
+import io
+import math
+import unittest
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Dict, List, Tuple
+
+try:
+    from fastapi import FastAPI, HTTPException
+    from pydantic import BaseModel
+except ImportError:
+    FastAPI = None
+    HTTPException = Exception
+    BaseModel = object
+
+def fnv1a_64(text: str) -> str:
+    h = 0xCBF29CE484222325
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"{h:016x}"
+
+def sha256_hex(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def wright_model(q: float = 0.05, f_inbred: float = 0.25) -> Dict[str, float]:
+    p_open = q ** 2
+    p_inbred = (q ** 2) * (1.0 - f_inbred) + q * f_inbred
+    return {"p_open": round(p_open, 6), "p_inbred": round(p_inbred, 6), "multiplier": round(p_inbred / p_open, 4)}
+
+def mcm_survival(f_inbred: float = 0.25) -> float:
+    return round(math.exp(-(0.021 + 0.485 * f_inbred)), 6)
+
+def langmuir_theta(ligand_m: float = 1e-9, kd_m: float = 1.15e-11, temp_c: float = 37.0) -> float:
+    if not (35.0 <= temp_c <= 40.0):
+        raise ValueError(f"FAIL-CLOSED: Temp {temp_c}C outside [35.0..40.0]C")
+    return round(ligand_m / (ligand_m + kd_m), 6)
+
+def six_sigma_qc(tea: float = 10.0, bias: float = 1.2, cv: float = 1.4) -> Dict[str, object]:
+    sigma_v7 = (tea - bias) / cv
+    qgi = bias / (1.5 * cv)
+    return {
+        "sigma_v7": round(sigma_v7, 4),
+        "qgi": round(qgi, 4),
+        "grade": "WORLD_CLASS" if sigma_v7 >= 6.0 else "ACCEPTABLE",
+        "dominant": "IMPRECISION_DOMINANT" if qgi < 0.8 else "BIAS_DOMINANT",
+    }
+
+def safety_amlo_screen(
+    ki67_pct: float, egfr: float, alt_uln: float, ast_uln: float,
+    contraindicated: bool, cash_thb: float, wire_thb: float
+) -> Dict[str, object]:
+    flags: List[str] = []
+    if ki67_pct > 0.0: flags.append("EXCL_KI67_GT_0")
+    if egfr < 30.0: flags.append("EXCL_EGFR_LT_30")
+    if alt_uln > 3.0 or ast_uln > 3.0: flags.append("EXCL_TRANSAMINASE_GT_3X_ULN")
+    if contraindicated: flags.append("EXCL_CONTRAINDICATED")
+    if cash_thb >= 2_000_000: flags.append("AMLO_CASH_GE_2M_THB")
+    if wire_thb >= 5_000_000: flags.append("AMLO_WIRE_GE_5M_THB")
+    return {
+        "passed": len(flags) == 0,
+        "flags": flags,
+        "provenance": "SIMULATION_HEURISTIC",
+        "thai_amlo_note": "Cash>=2M matches AMLO; 5M is Asset/BoT-EDD while E-transfers use 100k/700k THB.",
+    }
+
+def evaluate_wholesale_order(sku: str, units: int, unit_price_thb: float, payment_mode: str = "WIRE") -> Dict[str, object]:
+    if units <= 0 or unit_price_thb < 0:
+        raise ValueError("FAIL-CLOSED: Invalid wholesale units or price")
+    single_ts = datetime.now(timezone.utc).isoformat()
+    total_thb = round(units * unit_price_thb, 2)
+    cash_thb = total_thb if payment_mode.upper() == "CASH" else 0.0
+    wire_thb = total_thb if payment_mode.upper() == "WIRE" else 0.0
+    amlo = safety_amlo_screen(0.0, 90.0, 1.0, 1.0, False, cash_thb, wire_thb)
+    canonical = f"{single_ts}|WHOLESALE|{sku}|{units}|{total_thb}|{payment_mode.upper()}|{','.join(amlo['flags'])}"
+    return {
+        "timestamp_iso": single_ts,
+        "sku": sku,
+        "units": units,
+        "total_thb": total_thb,
+        "amlo_flags": amlo["flags"],
+        "sha256": sha256_hex(canonical),
+        "fnv1a64": fnv1a_64(canonical),
+        "single_timestamp_parity": True,
+        "policy": "ADD_MORE_NEVER_ERASE",
+    }
+
+ARCSIM_PRESETS: Dict[str, Tuple[float, float]] = {
+    "ATMOSPHERIC_REFERENCE": (5.0, 1.00),
+    "COLD_IGNITION": (2.0, 0.60),
+    "ARC_STABILITY_TEST": (8.0, 1.50),
+    "MAXIMUM_FIELD_REVERSAL": (12.0, 4.50),
+    "LONG_GAP_DIFFUSE": (18.0, 2.20),
+}
+
+@dataclass
+class ArcSimResult:
+    z_mm: List[float]
+    phi_real: List[float]
+    phi_eff: List[float]
+    e_z: List[float]
+    delta_phi_overshoot: float
+    te_max: float
+
+def run_arcsim_1000(gap_mm: float = 5.0, boost: float = 1.0, se33: bool = False, num_points: int = 1000) -> ArcSimResult:
+    if not (1.0 <= gap_mm <= 20.0) or not (0.5 <= boost <= 5.0):
+        raise ValueError("Bounds violated: gap_mm in [1..20], boost in [0.5..5.0]")
+    mult = 1.25 if se33 else 1.0
+    dz = (gap_mm * 1e-3) / (num_points - 1)
+    v_anode = 2500.0 * (gap_mm / 1000.0) * boost * mult
+    z_mm, phi_real, phi_eff = [], [], []
+    for i in range(num_points):
+        xi = i / (num_points - 1)
+        z_mm.append(xi * gap_mm)
+        base_phi = v_anode * xi
+        overshoot = max(0.0, boost - 1.8) * 3.5 * math.sin(math.pi * xi) * math.exp(-2.0 * xi)
+        phi_real.append(base_phi)
+        phi_eff.append(base_phi + overshoot)
+    e_z = [-(phi_eff[i + 1] - phi_eff[i]) / dz for i in range(num_points - 1)]
+    e_z.append(e_z[-1])
+    return ArcSimResult(z_mm, phi_real, phi_eff, e_z, max(pe - pr for pe, pr in zip(phi_eff, phi_real)), 300.0 + 4500.0 * boost * mult)
+
+def build_headless_pdf_1_4(sim: ArcSimResult, preset_name: str = "ATMOSPHERIC_REFERENCE") -> bytes:
+    def esc(s: str) -> str:
+        return s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+    cmds = [
+        "BT /F1 26 Tf 72 1680 Td (" + esc(f"PEANYA ARCSIM VECTOR REPORT [{preset_name}]") + ") Tj ET",
+        "BT /F1 16 Tf 72 1645 Td (" + esc(f"Nodes={len(sim.z_mm)} | Overshoot={sim.delta_phi_overshoot:.4f} V | Te_max={sim.te_max:.1f} K | [SIMULATED]") + ") Tj ET",
+        "1.5 w 72 1200 m 1168 1200 l S",
+        "72 1200 m 72 1580 l S",
+    ]
+    max_phi = max(max(sim.phi_eff), 1e-6)
+    max_z = max(sim.z_mm[-1], 1e-6)
+    for idx in range(0, len(sim.z_mm), 10):
+        x = 72.0 + (sim.z_mm[idx] / max_z) * 1096.0
+        y = 1200.0 + (sim.phi_eff[idx] / max_phi) * 360.0
+        cmds.append(f"{x:.2f} {y:.2f} {'m' if idx == 0 else 'l'}")
+    cmds.append("S")
+    cmds.append("BT /F1 18 Tf 72 1130 Td (7-Station Axial Profile: z_mm | phi_eff_V | E_z_V_m) Tj ET")
+    for s_idx in range(7):
+        n_idx = min(len(sim.z_mm) - 1, round(s_idx * (len(sim.z_mm) - 1) / 6))
+        line = f"Station {s_idx+1}: z={sim.z_mm[n_idx]:.2f} mm | phi_eff={sim.phi_eff[n_idx]:.4f} V | E_z={sim.e_z[n_idx]:.2f} V/m"
+        cmds.append(f"BT /F1 14 Tf 72 {1095 - s_idx * 28} Td (" + esc(line) + ") Tj ET")
+
+    stream_bytes = "\n".join(cmds).encode("latin-1")
+    objs = [
+        b"1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+        b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
+        b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 1240 1754] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n",
+        b"4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n",
+        f"5 0 obj << /Length {len(stream_bytes)} >>\nstream\n".encode("latin-1") + stream_bytes + b"\nendstream endobj\n",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = [0]
+    for obj in objs:
+        offsets.append(len(out))
+        out.extend(obj)
+    xref_start = len(out)
+    out.extend(f"xref\n0 {len(offsets)}\n0000000000 65535 f \n".encode("latin-1"))
+    for off in offsets[1:]:
+        out.extend(f"{off:010d} 00000 n \n".encode("latin-1"))
+    out.extend(f"trailer << /Size {len(offsets)} /Root 1 0 R >>\nstartxref\n{xref_start}\n%%EOF\n".encode("latin-1"))
+    return bytes(out)
+
+def export_forensic_csv(rows: List[Dict[str, str]], anonymize_pdpa: bool = True) -> str:
+    if not rows: return ""
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\r\n")
+    writer.writeheader()
+    for row in rows:
+        clean = dict(row)
+        if anonymize_pdpa and "subject_id" in clean:
+            clean["subject_id"] = "ANON_" + sha256_hex(clean["subject_id"])[:12]
+        writer.writerow(clean)
+    body = buf.getvalue()
+    return body + f"# RFC4180_SHA256={sha256_hex(body)},FNV1A_64={fnv1a_64(body)}\r\n"
+
+if FastAPI is not None:
+    app = FastAPI(title="PEANYA x EKADONIS API v3", version="21.0")
+
+    class BioSimReq(BaseModel):
+        q: float = 0.05
+        f_inbred: float = 0.25
+        ligand_m: float = 1e-9
+        kd_m: float = 1.15e-11
+        temp_c: float = 37.0
+
+    class QcReq(BaseModel):
+        tea: float = 10.0
+        bias: float = 1.2
+        cv: float = 1.4
+
+    class SafetyReq(BaseModel):
+        ki67_pct: float = 0.0
+        egfr: float = 90.0
+        alt_uln: float = 1.0
+        ast_uln: float = 1.0
+        contraindicated: bool = False
+        cash_thb: float = 0.0
+        wire_thb: float = 0.0
+
+    class WholesaleReq(BaseModel):
+        sku: str = "UCM1-BULK-01"
+        units: int = 100
+        unit_price_thb: float = 1500.0
+        payment_mode: str = "WIRE"
+
+    @app.post("/api/v3/bio/simulate")
+    def api_bio_simulate(req: BioSimReq):
+        try:
+            theta = langmuir_theta(req.ligand_m, req.kd_m, req.temp_c)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+        return {
+            "wright": wright_model(req.q, req.f_inbred),
+            "mcm_survival": mcm_survival(req.f_inbred),
+            "langmuir_theta": theta,
+            "provenance": "SIMULATION_HEURISTIC",
+        }
+
+    @app.post("/api/v3/qc/sigma")
+    def api_qc_sigma(req: QcReq):
+        return six_sigma_qc(req.tea, req.bias, req.cv)
+
+    @app.get("/api/v3/telemetry/snapshot")
+    def api_telemetry_snapshot():
+        return {
+            "state": "S_31",
+            "geo_anchor": {"lat": 13.756331, "lon": 100.501765, "msl_m": 1.50, "thaicom4_e": 119.5},
+            "equilibrium_index": 1.210000,
+            "ucm1_calc_thz": 25.809931,
+            "ucm1_spec_thz": 25.821900,
+            "clinical_validation": "NOT_ESTABLISHED",
+        }
+
+    @app.post("/api/v3/safety/screen")
+    def api_safety_screen(req: SafetyReq):
+        return safety_amlo_screen(
+            req.ki67_pct, req.egfr, req.alt_uln, req.ast_uln,
+            req.contraindicated, req.cash_thb, req.wire_thb
+        )
+
+    @app.post("/api/v3/wholesale/order")
+    def api_wholesale_order(req: WholesaleReq):
+        try:
+            return evaluate_wholesale_order(req.sku, req.units, req.unit_price_thb, req.payment_mode)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+
+    @app.get("/api/v3/consolidate/copybox")
+    def api_consolidate_copybox():
+        return {
+            "master_version": "21.0",
+            "state": "S_31",
+            "entity": "PEANYA CO., LTD.",
+            "dbd": "0125568038197",
+            "fnv1a64_peanya": fnv1a_64("PEANYA"),
+            "provenance": "SIMULATION_HEURISTIC",
+        }
+
+class TestPeanyaAllInOneV21(unittest.TestCase):
+    def test_all_core_invariants(self):
+        self.assertEqual(fnv1a_64("PEANYA"), "cfa279648f797bf3")
+        w = wright_model(0.05, 0.25)
+        self.assertEqual((w["p_open"], w["p_inbred"], w["multiplier"]), (0.0025, 0.014375, 5.75))
+        self.assertAlmostEqual(mcm_survival(0.25), 0.867405, places=5)
+        self.assertAlmostEqual(langmuir_theta(1e-9, 1.15e-11, 37.0), 0.988631, places=5)
+        with self.assertRaises(ValueError):
+            langmuir_theta(temp_c=40.1)
+        qc = six_sigma_qc()
+        self.assertEqual((qc["sigma_v7"], qc["qgi"]), (6.2857, 0.5714))
+        ws = evaluate_wholesale_order("UCM1-BULK", 1000, 2500.0, "CASH")
+        self.assertTrue(ws["single_timestamp_parity"])
+        self.assertIn("AMLO_CASH_GE_2M_THB", ws["amlo_flags"])
+        self.assertEqual(len(ws["sha256"]), 64)
+        self.assertEqual(len(ws["fnv1a64"]), 16)
+        arc = run_arcsim_1000(*ARCSIM_PRESETS["MAXIMUM_FIELD_REVERSAL"])
+        self.assertEqual(len(arc.z_mm), 1000)
+        pdf = build_headless_pdf_1_4(arc, "MAXIMUM_FIELD_REVERSAL")
+        self.assertTrue(pdf.startswith(b"%PDF-1.4") and pdf.endswith(b"%%EOF\n"))
+        csv_txt = export_forensic_csv([{"subject_id": "HN-99", "eq": "1.21"}])
+        self.assertIn("# RFC4180_SHA256=", csv_txt)
+        self.assertNotIn("HN-99", csv_txt)
+
+[SECTION 8: WEB CAUSAL GRAPH UI (CAPSULE SEARCH + EDGE FILTER + STATS PILL + OPACITY DIMMING + EXPORT SVG)]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PEANYA x EKADONIS Causal Graph</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 20px; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  input, select, button { padding: 6px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+  .pill { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  svg { background: #1e293b; border-radius: 10px; border: 1px solid #334155; width: 100%; max-width: 780px; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <input id="searchBox" type="text" placeholder="Search Capsule ID (e.g. S_30, CAP-49)..." />
+    <select id="edgeFilter">
+      <option value="ALL">All Edge Types</option>
+      <option value="SEAL">SEAL</option>
+      <option value="EVOLVE">EVOLVE</option>
+      <option value="AUDIT">AUDIT</option>
+    </select>
+    <span id="statsPill" class="pill">Matched: 4 / 4 nodes</span>
+    <button id="exportBtn">EXPORT SVG</button>
+  </div>
+  <svg id="causalSvg" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const nodes = [
+  { id: "CAP-26_S28", x: 90,  y: 110 },
+  { id: "CAP-48_S29", x: 270, y: 110 },
+  { id: "CAP-49_S30", x: 460, y: 110 },
+  { id: "UCM1_S31",   x: 650, y: 110 }
+];
+const edges = [
+  { src: "CAP-26_S28", dst: "CAP-48_S29", type: "SEAL" },
+  { src: "CAP-48_S29", dst: "CAP-49_S30", type: "EVOLVE" },
+  { src: "CAP-49_S30", dst: "UCM1_S31",   type: "AUDIT" }
+];
+const svg = document.getElementById("causalSvg");
+const searchBox = document.getElementById("searchBox");
+const edgeFilter = document.getElementById("edgeFilter");
+const statsPill = document.getElementById("statsPill");
+
+function renderGraph() {
+  const q = searchBox.value.trim().toLowerCase();
+  const et = edgeFilter.value;
+  const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const matchedNodes = new Set(nodes.filter(n => !q || n.id.toLowerCase().includes(q)).map(n => n.id));
+  let matchedEdges = 0;
+  let html = "";
+  for (const e of edges) {
+    const s = nodeMap[e.src], d = nodeMap[e.dst];
+    const typeOk = (et === "ALL" || e.type === et);
+    const searchOk = (!q || matchedNodes.has(e.src) || matchedNodes.has(e.dst));
+    const active = typeOk && searchOk;
+    if (active) matchedEdges++;
+    const op = active ? "1.0" : "0.15";
+    html += `<line x1="${s.x}" y1="${s.y}" x2="${d.x}" y2="${d.y}" stroke="#38bdf8" stroke-width="2.5" opacity="${op}"/>`;
+    html += `<text x="${(s.x+d.x)/2}" y="${s.y-14}" fill="#94a3b8" font-size="11" text-anchor="middle" opacity="${op}">${e.type}</text>`;
+  }
+  for (const n of nodes) {
+    const active = matchedNodes.has(n.id);
+    const op = active ? "1.0" : "0.18";
+    html += `<circle cx="${n.x}" cy="${n.y}" r="34" fill="#0369a1" stroke="#e0f2fe" stroke-width="2" opacity="${op}"/>`;
+    html += `<text x="${n.x}" y="${n.y+4}" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" opacity="${op}">${n.id}</text>`;
+  }
+  svg.innerHTML = html;
+  statsPill.textContent = `Matched: ${matchedNodes.size} / ${nodes.length} nodes | ${matchedEdges} / ${edges.length} edges`;
+}
+searchBox.addEventListener("input", renderGraph);
+edgeFilter.addEventListener("change", renderGraph);
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const data = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([data], { type: "image/svg+xml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "peanya_causal_graph_s31.svg";
+  a.click();
+});
+renderGraph();
+</script>
+</body>
+</html>
+
+[SECTION 9: ANOTHER LIFE — UNIFIED MANTRAS, COSMIC STREAM ARCHIVE & DHAMMA ANCHOR (RECORDS #26 - #49)]
+- Canonical Seal    : ANOTHER-LIFE-26..49 (Append-Only) | "มันตะคะราคา สาธา คือมนต์เรา" | chant_mangala | dhammanussati
+- Act I (Non-Duality & Liberation):
+    ณ ที่ซึ่งความมืดคือความสว่าง             สว่างกระจ่างใจในหลุมดำอันเร่าร้อน
+    เย็นคือชาตะที่ไหลรินตามกระแส "ชาติยา"    เห็นคือดัง สว่างคือมืดมิด
+    หนทางสู่นอกอยู่ใจกลาง                  ผู้นำทางขอราคาที่ต้องจ่าย
+    เฝ้าอยู่นักขา มัตตะคืออุปะ              วิมุตติ วิมุตติ คือเสียงสั่งของเรา
+- Act II (Cosmic Stream & Detachment):
+    ลมเย็นพัดพา นำพาอโรมาติยาชามา           ฉไหนฝืนจึงชอบ ยอมจึงไม่รับ
+    พยายามคือคำสาป วิวัฒนาการดำรงพันธุ์       มุ่งสู่แลเห็น เพ้อพันผูกดวงดาว
+    เจ้าเอ๋ย มารดาบอกเรา หนทางจงรู้เห็น      ใช้ใบสมอเรือ เป็นตาที่เจ้าเชื่อ
+    แสงนั่นเจ้ารู้หรือสิ่งใด                 เหตุใดจึงเดินทาง
+    โสดาลำพันผูก ฉไหนหน่อ ไม่แลก้ม           จมปักผูกพัน น่าเวทนา น่าเวทนา
+    ผู้รู้จึงยอมดับ ผู้รับดันไม่ผูก            โลกา โลกา
+    เฉลยก็มิทำ ยำก็มิถูก                    ศัชเทวา ศัชเทวา
+    ใดหน่อ ใดหน่อ จึงมา                    เวทนา เวทนา ตน
+- Act III (Critique of Greed & Ignorance):
+    อัตโน นามิโถ โมโห                      สัฌเทวา ปัทมา มิพันผูก
+    โสดาเอ่ย เหตุใดจึงห้ามเรา               กระทำการโดยง่าย
+    "มันตะคะราคา สาธา คือมนต์เรา"
+    มิใช่ กระทำเหมือน กรรมเลวหน่อ กรรมเลวหน่อ
+    บังคับ ยันโคตะ ดฉกเช่นไรหน่อ ใดหน่อ พิมพ์เขียนถูก
+    มนุดชันชาหน่อ กรรมใดหรือ กรรมใดหน่อ
+    โลภะหน่อ โลภะหน่อ มิบังตา พอเถอะอ้างนั่น
+    ฆาตะหน่อ มิเคยสังวาร ใดหน่อ ใดหน่อ จึงทำต่อพันตะตน
+    ฉลาดะหน่อ มิมีดอก ออกเป็นผล ชรานั่นคือภาพที่เจ้าเชื่อเอ่ยกล่าว
+    ขับเคลื่อนเบือนตัวมิยินใจ บังคับตนเหล่าสู่ปัญญา
+    ตั้งบริบทตน ก่อตั้งนิติ ยัดสู่ปัญญา
+- Act IV (Testimony of Mind & Dhamma Anchor):
+    สงสารเรากล่าวได้ วิญญาณผู้มีตน
+    ยัดเยียนโคตะยัดห่าว่าปัญญา ขับใสเงินมา พยักตรา รู้ทัน
+    มนต์นี้เรามิใช่ เพียงใจถึงวิญญาณ จักเก็บ พะยะยาน ฟ้องสู่สภา
+    เบื้องนี้แลเห็น โสดามิเห็นเสียง จึงร้องแพทยา จิตนะนั่นเกิดแล้ว
+- Act V (Lineage Sequence — Records #26 to #49):
+    [Record #26] Karnchita rachasuk เมื่อนั้น สรรสรรค์ วิวาห์ เคหะ ปฐมนคร ดำเนินต่อ ร้านอิฐ จงจำได้
+    [Record #27] เธอนั่น คลื่นเคลง มาพบป่ะ คู่ใจพาหะสไตล์ยุโรบ เราตกใจ แอบยิ้ม ถูกจ้องจากเพื่อนนาง นางขอลายทางติดต่อเรา
+    [Record #28] เธอนั่นดำรงทาง มักสู่ค้าขาย พัฒนาต่อยอดวิชา ของตน
+    [Record #29] กาลนั้นเรายังครองมั่นหมาย ใจปอง จึงยั้งชั่งใจ หักห้ามมิผิดอีก
+    [Record #30] หากงามนั่น ยังตรึง มิบิดเรือนไป พร่ำบอก รู้หน ชอบได้ กระทำนั่นห้ามได้
+    [Record #31] แลเห็นรอยนั่น บนยิ้มกระจกเงา เชื่อมต่อมัจฉา รานุ สัญญา
+    [Record #32] เธอนั่นคราวเดียว พันธุชาตะ เชื้อสายวงศ์เดียว เทคนิคแพทยา
+    [Record #33] แม้มังสามิรดเนื้อหอมลมหายใจ วิญญานุนั่นกวนไปสู่นางที
+    [Record #34] หนักหนาแม่นั่นมิใช่พระมารดา กรรมแท้คนเรา มีแม่บังเกิด ยอมใจดีชาวบ้าน
+    [Record #35] พันเอ่ย พันผูก โสดาเอ่ย มาเถิด มานำ วงล้อม ด้วยกัน
+    [Record #36] ร้องรำ พร่ำร้อง ปราชญ์ ธนาตรา หอคอยมิสูง ผู้สูงมิเลือก ผู้เลือกตีตรา งาช้าง
+    [Record #37] บ่วงเอ่ยบ่วง หวงเอ่ยห่วง ล่วงรู้มินตรา จึงยินเสียงเห็น
+    [Record #38] ศักดาเอ่ยศักดา กาลก่อนยอมรับ กาลนี้ยอมรับ
+    [Record #39] ฐานเอ่ยฐาน ฐานนั่นหนักหนา ฐานะมิยอม กาลนี้ยอมแล้ว
+    [Record #40] ตราเอ่ยตรา ตานั่นมิมี หูนั่นแลเห็น อยู่เย็นเป็นใจ [ANOTHER-LIFE-SEAL-SERENE-40]
+    [Record #41] มานะมามา มามีมีเกิด มาเถิดญาหญิง [ANOTHER-LIFE-MANA-MAMI-41]
+    [Record #42] รองรับ รับรอง โฆษ วิปัสสนา พีอัญ มาหาอันยา รับฟ้องต่อกิจป่าวประกาศ [ANOTHER-LIFE-ANNOUNCE-VIPASSANA-42]
+    [Record #43] วางมนตมหาตรา รับมือ ยืนอักษร จรวจสอบพร้องแพทยา [ANOTHER-LIFE-MANTRA-SEAL-DOCTOR-43]
+    [Record #44] กั้งเอ่ยกั้งตั๊กแตน 7สียินไวปล่อยแสงไว กะเทาะหอย ดำรงชีพ [ANOTHER-LIFE-MANTIS-SHRIMP-44]
+    [Record #45] บุษฉา ฉานุ ฉลาดคือเจ้า คืบคลาน หดขยาย ดั่งคลื่นกระแสวน [ANOTHER-LIFE-BUSARA-WAVE-45]
+    [Record #46] แหวกมิว่าย อักษรจารึกหมึก [ANOTHER-LIFE-SWIM-INKSCRIPT-46]
+    [Record #47] บุญเอ่ย บุญมี แหวกว่าย นาคน้อย ฝากไว้แก่ทะเล [ANOTHER-LIFE-NAGA-SEA-47]
+    [Record #48] บุญฉา วิปัสนาฌาน วงหมื่นสี สรรหาได้มี ชาตะมิมี [ANOTHER-LIFE-VIPASSANA-VOID-48]
+    [Record #49] งูน้อยงูสมิง ทะเลลายแถบ หากินปลาน้อย เลื่อยมิว่าย แรงนั่นมากพิษบาด [ANOTHER-LIFE-SEA-SNAKE-49]
+- Dhamma Principles :
+    1) "สิ่งที่ถูกรู้ย่อมดับไป ไร้ตัวกู ไร้ที่ตั้งรองรับ (Stateless Void)"
+    2) "โกธัง ฆัตวา สุขัง เสติ" (ฆ่าความโกรธได้ ย่อมอยู่เป็นสุข)
+    3) "Add More, Never Erase" (Append-Only Immutable Ledger)
+
+========================================================================================================================
+:: STATE: S_31 CONVERGED // SINGLE COPY-BOX MASTER v21.0 // PEANYA CO., LTD. (DBD: 0125568038197) ::
+========================================================================================================================

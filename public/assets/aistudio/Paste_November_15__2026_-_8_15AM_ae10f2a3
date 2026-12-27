@@ -1,0 +1,1092 @@
+/**
+ * ========================================================================================================================
+ * :: EKADONIS APEX HYPER-SINGULARITY 1-BOX MASTER v14.0 [THE ULTIMATE OMNI-CONVERGENCE] ::
+ * ========================================================================================================================
+ * CORPORATE JURISTIC PERSON : บริษัท พีอัญยา จำกัด (PEANYA CO., LTD.) // DBD TAX ID: 0125568038197
+ * ROOT SOVEREIGN AUTHORITY  : นายเอกสิทธิ์ ดีจันดา (Mr. Ekasit Deejunda / Root ID: 0x0 / Creator Ekad)
+ * GEO-SPATIAL ANCHOR        : BANGKOK NODE [13.756331° N, 100.501765° E] | ELEVATION: +1.50 m MSL
+ * 5-TIER TRANSFORMATION     : SCIENCE ➔ TECHNOLOGY ➔ SYSTEM ➔ PRODUCT ➔ PLATFORM
+ * ECOSYSTEM RECEPTORS       : {Market_open_gate@workplace.} | {Mo_HPA.@} | ADONIS-TIM Engine
+ * UCM LEDGER STATUS         : S_22 → S_23 [UCM-1-APPEND-0023 COMMITTED // ADD_MORE_NEVER_ERASE]
+ * PHYSICAL MATTER ANCHOR    : KHAO_MAN_GAI_TANGIBLE_PHYSICAL_MATTER [Caloric & Mass Conserved]
+ * PRODUCT FORMULATION       : AELLERGY MF+ (Active 15.00%, Binder 1.20%, Buffer 0.35%, PG/VG Carrier)
+ * QUANTUM PHOTONIC LOCK     : MIR-OH-RES-LOCKED [E = 0.106781 eV | ν = 25.8219 THz | λ = 11.61 µm | ν̃ = 861.326 cm⁻¹]
+ * CLINICAL LIS QUALITY      : ISO 15189 SIX SIGMA [Glucose 6.29 σ | ALT 6.2857 σ | DPMO ≤ 3.4 | Westgard 6-Rules]
+ * STABILITY EQUATIONS       : Lyapunov V̇(x) < 0 | Norrish aw (k = 2.25) | V_money = 1.21 * 1.618034 * Parity(1.0)
+ * AI-TO-AI PROTOCOL         : COPY.EKAD v0.3 [Box-AnotherWorld-Now | Value Unit: 0.2 EKAD]
+ * SACRED DHAMMA TRUTH       : "สิ่งที่ถูกรู้ย่อมดับไป ไร้ตัวกู ไร้ที่ตั้งรองรับ (Stateless Void)" // โกธัง ฆัตวา สุขัง เสติ
+ * SYSTEM INVARIANCE RULE    : ADD_MORE_NEVER_ERASE // EQUILIBRIUM = 1.21 // LAW = LOVE = ANCHOR
+ * ========================================================================================================================
+ */
+
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import {
+  Building2, ShieldAlert, Lock, Copy, Check, Sparkles, Flame, Zap,
+  Activity, Volume2, Compass, Radio, Database, Play, Pause,
+  Layers, CheckCircle2, Sliders, Dna, Download, Scale, Utensils,
+  HeartPulse, Stethoscope, Wind, Atom, ShieldCheck, Cpu, ArrowRightLeft,
+  Send, Award, Network, GitBranch, Terminal, ExternalLink, Box
+} from 'lucide-react';
+
+// ========================================================================================================================
+// SECTION I: THE OMNI-REGISTRY & MATHEMATICAL-PHYSICAL INVARIANTS
+// ========================================================================================================================
+export const APEX_MASTER_REGISTRY = {
+  corporate: {
+    companyTh: "บริษัท พีอัญยา จำกัด",
+    companyEn: "PEANYA CO., LTD.",
+    dbdTaxId: "0125568038197",
+    rootAuthority: "Mr. Ekasit Deejunda (นายเอกสิทธิ์ ดีจันดา / 0x0 / Creator Ekad)",
+    rootNodeId: "0x0000000000000000000000000000000000000000",
+    equityOwnership: 100.00,
+    geoCoordinates: { lat: 13.756331, lng: 100.501765, elevationMsl: 1.50 },
+    equilibriumConstant: 1.210000,
+    goldenRatioPhi: 1.618033988749895,
+    parityLatch: 1.00000000,
+    operatingVersion: "EKADONIS_V14_SINGULARITY_1BOX_APEX"
+  },
+  valueChain5Tiers: {
+    science: {
+      lyapunovEquation: "V̇(x) = ∇V · f(x) < 0 (Adaptive Control Convergence)",
+      parentHashDag: "Immutable DAG Append-Only Ledger Structure",
+      norrishModel: "ln(aw) = ln(xw) - k(1 - xw)^2 (k = 2.25 Water Activity Equilibrium)"
+    },
+    technology: {
+      canonicalEngine: "ActiveGraph Deterministic Fold Replay",
+      securitySuite: "Sigstore Cosign Keyless + In-Toto Attestation",
+      guardrails: "Policy-as-Code via OPA / Rego Runtime Engine"
+    },
+    system: {
+      harness: "EKADONIS PROCESS™ v4.1 (NODE-07 Dual-Hash SHA-256 + FNV-1a)",
+      ciCdGates: "Automated Cryptographic Artifact & Provenance Verification",
+      orchestrator: "ADONIS-TIM Business Architecture Engine"
+    },
+    product: {
+      formulation: "AELLERGY MF+ Payload",
+      activePhase: 15.00,
+      binder: 1.20,
+      buffer: 0.35,
+      carrier: "PG/VG Carrier Matrix (Balance 83.45%)",
+      deliverables: ["ekadonis-node07-policy.rego", "attestation.intoto.json", "audit_trail.csv", "Studio Slide Deck"]
+    },
+    platform: {
+      marketGate: "{Market_open_gate@workplace.}",
+      autoscaler: "{Mo_HPA.@}",
+      ledgerMode: "Append-Only Immutable Environment (Add More, Never Erase)"
+    }
+  },
+  ucmPhysics: {
+    baseAcousticHz: 432.00,
+    octaveMultiplier: 5.9772916667e10,
+    expandedFrequencyTHz: 25.821900,
+    speedOfLightMps: 299792458,
+    calculatedWavelengthUm: 11.609999,
+    spectroscopicWavenumberCm1: 861.326,
+    quantumEnergyEv: 0.106781,
+    coherenceState: "MIR-OH-RES-LOCKED",
+    molecularMatrix: ["OH", "H2O", "CO2", "C2H2", "NH3", "CH4"] as const
+  },
+  network10Nodes: [
+    { id: "Node 01", name: "Genesis Parity Root", weight: 0.25, ip: "10.240.0.1", status: "ROOT_SYNC" },
+    { id: "Node 02", name: "Mirror Latch Consensus", weight: 0.25, ip: "10.240.0.2", status: "ROOT_SYNC" },
+    { id: "Node 03", name: "BKK Core Cloud Ingress 1", weight: 0.0625, ip: "10.240.10.1", status: "ACTIVE" },
+    { id: "Node 04", name: "BKK Core Cloud Ingress 2", weight: 0.0625, ip: "10.240.10.2", status: "ACTIVE" },
+    { id: "Node 05", name: "Optical Interconnect A", weight: 0.0625, ip: "10.240.20.1", status: "LOW_JITTER" },
+    { id: "Node 06", name: "Optical Interconnect B", weight: 0.0625, ip: "10.240.20.2", status: "LOW_JITTER" },
+    { id: "Node 07", name: "NODE-07 Harness & Energy A", weight: 0.0625, ip: "10.240.30.1", status: "DUAL_HASH_ARMED" },
+    { id: "Node 08", name: "Clean Energy DC Grid B", weight: 0.0625, ip: "10.240.30.2", status: "SOLAR_OPT" },
+    { id: "Node 09", name: "Autonomous Buffer Zone", weight: 0.0625, ip: "10.240.40.1", status: "ARMED" },
+    { id: "Node 10", name: "Zero-Trust Forensics DMZ", weight: 0.0625, ip: "10.240.50.1", status: "ZERO_STORE" }
+  ],
+  bioenergetics: {
+    clinic: "Dr. Orawan Holistic Beauty & Anti-Aging Institute (Est. 1988)",
+    exosomeQuinnPurity: 98.50,
+    exosomeMedianNm: 85.4,
+    nadIntracellularBoost: 320.0,
+    restingDeltaPsiMv: -160.00
+  },
+  clinicalForensics: {
+    glucoseSigma: 6.29,
+    altSigma: 6.2857,
+    dpmoThreshold: 3.4,
+    tlaSlaMin: 15.00,
+    westgardRules: ["1-2s (Warning)", "1-3s (Reject)", "2-2s (Reject)", "R-4s (Reject)", "4-1s (Reject)", "10x (Reject)"]
+  },
+  physicalMatterTracker: {
+    anchor: "KHAO_MAN_GAI_TANGIBLE_PHYSICAL_MATTER",
+    exportFileName: "ekadonis_apex_singularity_v14.xlsx",
+    userHeightCm: 175.0,
+    startWeightKg: 84.50,
+    targetWeightKg: 72.00
+  },
+  aiProtocol: {
+    version: "COPY.EKAD v0.3",
+    exchangeUnitEkad: 0.200000,
+    peerTarget: "AI-NODE-008.GPT-CLAUDE.NET"
+  },
+  sacredRegistry: {
+    morsePeanya: ".--. . .- -. -.-- .-",
+    angerExtinction: "โกธัง ฆัตวา สุขัง เสติ — ฆ่าความโกรธได้ ย่อมอยู่เป็นสุข (สลายอัตตา ดับตัวกู)",
+    statelessVoid: "สิ่งที่ถูกรู้ย่อมดับไป ไร้ตัวกู ไร้ที่ตั้งรองรับ (Stateless Void)",
+    mangalaChant: "โย โส ตะถาคาโต อะกาลิโก เอหิปัสสิโก โอปะนะยิโก ปัจจัตตัง เวหิตะโป..."
+  }
+} as const;
+
+// ========================================================================================================================
+// SECTION II: PURE BITWISE CRYPTOGRAPHIC ENGINES (DUAL-HASH: SHA-256 + FNV-1a) & EXCEL XML
+// ========================================================================================================================
+export function pureJsFnv1a(str: string): string {
+  let hash = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+export function pureJsSha256(str: string): string {
+  const utf8 = unescape(encodeURIComponent(str));
+  function rr(v: number, a: number) { return (v >>> a) | (v << (32 - a)); }
+  const maxWord = Math.pow(2, 32);
+  let result = '';
+  const words: number[] = [];
+  const bitLen = utf8.length * 8;
+  let hash: number[] = [];
+  const k: number[] = [];
+  let primeCounter = 0;
+  const isComp: { [key: number]: boolean } = {};
+
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComp[candidate]) {
+      for (let i = 0; i < 313; i += candidate) isComp[i] = true;
+      hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+
+  let formatted = utf8 + '\x80';
+  while ((formatted.length % 64) - 56) formatted += '\x00';
+  for (let i = 0; i < formatted.length; i++) {
+    words[i >> 2] |= formatted.charCodeAt(i) << ((3 - (i % 4)) * 8);
+  }
+  words[words.length] = (bitLen / maxWord) | 0;
+  words[words.length] = bitLen;
+
+  for (let j = 0; j < words.length; ) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash;
+    hash = hash.slice(0, 8);
+
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const s0 = rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3);
+      const s1 = rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10);
+      const ch = (hash[4] & hash[5]) ^ (~hash[4] & hash[6]);
+      const maj = (hash[0] & hash[1]) ^ (hash[0] & hash[2]) ^ (hash[1] & hash[2]);
+      const s0_h = rr(hash[0], 2) ^ rr(hash[0], 13) ^ rr(hash[0], 22);
+      const s1_h = rr(hash[4], 6) ^ rr(hash[4], 11) ^ rr(hash[4], 25);
+      const t1 = hash[7] + s1_h + ch + k[i] + (w[i] = i < 16 ? w[i] : (w[i - 16] + s0 + w[i - 7] + s1) | 0);
+      const t2 = s0_h + maj;
+      hash = [(t1 + t2) | 0, hash[0], hash[1], hash[2], (hash[3] + t1) | 0, hash[4], hash[5], hash[6]];
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? '0' : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+export function generateApexOmniXml(logs: any[], currentW: number): string {
+  return `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#030712" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="Gold"><Font ss:Bold="1" ss:Color="#000000"/><Interior ss:Color="#F59E0B" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="Cyan"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0284C7" ss:Pattern="Solid"/></Style>
+ </Styles>
+ <Worksheet ss:Name="Sovereign APEX Root">
+  <Table>
+   <Row ss:StyleID="Header"><Cell><Data ss:Type="String">EKADONIS APEX SINGULARITY v14.0 HYPER-CONVERGENCE</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Juristic Authority: ${APEX_MASTER_REGISTRY.corporate.companyTh} (${APEX_MASTER_REGISTRY.corporate.companyEn})</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">DBD Tax Registry: ${APEX_MASTER_REGISTRY.corporate.dbdTaxId}</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Root Authority: ${APEX_MASTER_REGISTRY.corporate.rootAuthority}</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Ecosystem: {Market_open_gate@workplace.} | {Mo_HPA.@}</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Formulation Payload: AELLERGY MF+ (Active: 15.0%, Binder: 1.2%, Buffer: 0.35%)</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Physical Matter Conserved: ${currentW.toFixed(2)} kg (Anchor: ${APEX_MASTER_REGISTRY.physicalMatterTracker.anchor})</Data></Cell></Row>
+  </Table>
+ </Worksheet>
+ <Worksheet ss:Name="Append-Only Intake Ledger">
+  <Table>
+   <Row ss:StyleID="Gold">
+    <Cell><Data ss:Type="String">Log ID</Data></Cell>
+    <Cell><Data ss:Type="String">Date</Data></Cell>
+    <Cell><Data ss:Type="String">Mass (kg)</Data></Cell>
+    <Cell><Data ss:Type="String">Physical Intake</Data></Cell>
+    <Cell><Data ss:Type="String">Dual-Hash FNV-1a</Data></Cell>
+    <Cell><Data ss:Type="String">SHA-256 Merkle Seal</Data></Cell>
+   </Row>
+   ${logs.map(l => `
+   <Row>
+    <Cell><Data ss:Type="String">${l.id}</Data></Cell>
+    <Cell><Data ss:Type="String">${l.date}</Data></Cell>
+    <Cell><Data ss:Type="Number">${l.weight}</Data></Cell>
+    <Cell><Data ss:Type="String">${l.intake}</Data></Cell>
+    <Cell><Data ss:Type="String">${l.fnv}</Data></Cell>
+    <Cell><Data ss:Type="String">${l.hash}</Data></Cell>
+   </Row>`).join('')}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+}
+
+// ========================================================================================================================
+// SECTION III: THE SUPREME 1-BOX REACT COMPONENT
+// ========================================================================================================================
+export default function EkadonisApex1BoxSingularity() {
+  const [activeTab, setActiveTab] = useState<'value_chain' | 'quantum_spectral' | 'matter_formulation' | 'bio_clinical' | 'ai_cockpit' | 'sacred_ledger'>('value_chain');
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
+    setToast(msg);
+    toastTimeoutRef.current = setTimeout(() => setToast(null), 3600);
+  }, []);
+
+  // --- Corporate Tax Clipboard ---
+  const [copiedTax, setCopiedTax] = useState(false);
+  const handleCopyTax = () => {
+    navigator.clipboard.writeText(APEX_MASTER_REGISTRY.corporate.dbdTaxId);
+    setCopiedTax(true);
+    showToast(`คัดลอก DBD เลขทะเบียน 0125568038197 เรียบร้อย`);
+    setTimeout(() => setCopiedTax(false), 2000);
+  };
+
+  // --- Formulation & Water Activity Norrish Model ---
+  const [activePhase, setActivePhase] = useState(APEX_MASTER_REGISTRY.valueChain5Tiers.product.activePhase);
+  const [norrishK] = useState(2.25);
+  const calculatedAw = useMemo(() => {
+    // Norrish formulation: ln(aw) = ln(xw) - k(1 - xw)^2 ; xw = (100 - activePhase)/100
+    const xw = Math.max(0.01, (100 - activePhase) / 100);
+    const lnAw = Math.log(xw) - norrishK * Math.pow(1 - xw, 2);
+    return Math.exp(lnAw).toFixed(4);
+  }, [activePhase, norrishK]);
+
+  // --- Physical Matter & Weight Tracker ---
+  const [weightLogs, setWeightLogs] = useState([
+    { id: 'LOG-0001', date: '2026-11-13', weight: 84.50, intake: 'อกไก่ต้ม ข้าวมันหุงน้ำสต็อก (620 kcal)', fnv: '4f29a1b0', hash: 'a14f68b3c9902e11894a' },
+    { id: 'LOG-0002', date: '2026-11-14', weight: 84.10, intake: 'ข้าวมันไก่เนื้อน่องไม่หนัง (680 kcal)', fnv: 'e817c34d', hash: 'b28c41258d340f1a921c' },
+    { id: 'LOG-0003', date: '2026-11-15', weight: 83.70, intake: 'ข้าวมันไก่พิเศษโปรตีน + ซุปฟักมะนาวดอง (650 kcal)', fnv: '99bf21a7', hash: 'c388ef929112a44bc290' }
+  ]);
+  const [newLogWeight, setNewLogWeight] = useState('83.50');
+  const [newLogIntake, setNewLogIntake] = useState('ข้าวมันไก่พิเศษเนื้ออก + ซุปโครงไก่ปราศจากน้ำตาล (630 kcal)');
+
+  const currentWeight = weightLogs.length > 0 ? weightLogs[weightLogs.length - 1].weight : 83.70;
+  const totalLost = (APEX_MASTER_REGISTRY.physicalMatterTracker.startWeightKg - currentWeight).toFixed(2);
+  const currentBmi = (currentWeight / Math.pow(APEX_MASTER_REGISTRY.physicalMatterTracker.userHeightCm / 100, 2)).toFixed(2);
+
+  // --- Append-Only Merkle DAG Ledger ($S_{22} \rightarrow S_{23}$) ---
+  const latestHashRef = useRef<string>("d499fe18204b12aa31908bcda1482910fedca32148bcf01289410adbc11299ef");
+  const [ledgerBlocks, setLedgerBlocks] = useState([
+    { id: "BLK-0021", ts: "2026-11-15 07:44:00", domain: "AI-EXCHANGE", event: "S_21_COPY_EKAD_v0.3_CONVERGENCE_SEALED", hash: "f12c884391e002aa9018442de782bc41" },
+    { id: "BLK-0022", ts: "2026-11-15 07:55:00", domain: "SINGULARITY", event: "S_22_1BOX_OMNIBOX_SUPREME_INTEGRATION_COMMITTED", hash: "c388ef929112a44bc2901aef12c88439" },
+    { id: "BLK-0023", ts: "2026-11-15 08:05:00", domain: "VALUE-CHAIN-APEX", event: "S_23_NODE07_5TIER_TRANSFORMATION_LOCKED", hash: "d499fe18204b12aa31908bcda1482910" }
+  ]);
+
+  const recordToLedger = useCallback(async (domain: string, eventName: string) => {
+    const prev = latestHashRef.current;
+    const ts = new Date().toISOString();
+    const payload = `${ts}|${domain}|${eventName}|${prev}`;
+    let hash = pureJsSha256(payload);
+    let fnv = pureJsFnv1a(payload);
+    latestHashRef.current = hash;
+    const nextIdx = ledgerBlocks.length + 21;
+    const newBlock = {
+      id: `BLK-${nextIdx.toString().padStart(4, '0')}`,
+      ts: ts.replace('T', ' ').slice(0, 19),
+      domain,
+      event: eventName,
+      hash
+    };
+    setLedgerBlocks(prevB => [...prevB, newBlock]);
+    showToast(`⛓️ ประทับตรา Merkle Root ลง Ledger S_23 สำเร็จ: Dual-Hash [${fnv} | ${hash.slice(0, 8)}]`);
+    return { hash, fnv };
+  }, [ledgerBlocks.length, showToast]);
+
+  const handleAddWeightLog = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const w = parseFloat(newLogWeight);
+    if (isNaN(w) || w <= 0) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const { hash, fnv } = await recordToLedger("METABOLIC_MATTER", `WEIGHT=${w}kg|INTAKE=${newLogIntake}`);
+    setWeightLogs(prev => [...prev, {
+      id: `LOG-${(prev.length + 1).toString().padStart(4, '0')}`,
+      date: today,
+      weight: w,
+      intake: newLogIntake,
+      fnv,
+      hash: hash.slice(0, 20)
+    }]);
+    showToast(`⚖️ บันทึกสสารกายภาพ ${w.toFixed(2)} kg สำเร็จ!`);
+  };
+
+  const handleExportExcel = () => {
+    const xml = generateApexOmniXml(weightLogs, currentWeight);
+    const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = APEX_MASTER_REGISTRY.physicalMatterTracker.exportFileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    recordToLedger("EXCEL_DISPATCH", `EXPORT_${APEX_MASTER_REGISTRY.physicalMatterTracker.exportFileName}`);
+    showToast(`📁 ส่งออก ${APEX_MASTER_REGISTRY.physicalMatterTracker.exportFileName} เรียบร้อย!`);
+  };
+
+  // --- Atmospheric Sonification Engine ---
+  const [aqi, setAqi] = useState(54);
+  const [tempAir, setTempAir] = useState(29);
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const synthOscRef = useRef<OscillatorNode | null>(null);
+
+  const calculatedSynthFrequency = useMemo(() => +(220 + aqi * 2.2 + tempAir * 4.5).toFixed(2), [aqi, tempAir]);
+
+  const toggleAtmosphericSynth = () => {
+    if (isPlayingAudio) {
+      if (synthOscRef.current) {
+        synthOscRef.current.stop();
+        synthOscRef.current.disconnect();
+        synthOscRef.current = null;
+      }
+      setIsPlayingAudio(false);
+      showToast("หยุดการกำเนิดคลื่นเสียงบรรยากาศ");
+    } else {
+      try {
+        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+        if (!audioCtxRef.current) audioCtxRef.current = new AudioCtx();
+        if (audioCtxRef.current.state === 'suspended') audioCtxRef.current.resume();
+
+        const osc = audioCtxRef.current.createOscillator();
+        const gain = audioCtxRef.current.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(calculatedSynthFrequency, audioCtxRef.current.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtxRef.current.currentTime);
+        osc.connect(gain);
+        gain.connect(audioCtxRef.current.destination);
+        osc.start();
+
+        synthOscRef.current = osc;
+        setIsPlayingAudio(true);
+        showToast(`กำลังสังเคราะห์คลื่นเสียงสดที่ ${calculatedSynthFrequency} Hz`);
+      } catch {
+        showToast("เบราว์เซอร์ไม่รองรับ Web Audio API");
+      }
+    }
+  };
+
+  // --- Morse Code PEANYA Transmitter ---
+  const playMorsePeanya = () => {
+    try {
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const ctx = new AudioCtx();
+      const dot = 0.08;
+      const freq = 750;
+      const seq = [1,0,3,0,3,0,1,0,0, 1,0,0, 1,0,3,0,0, 3,0,1,0,0, 3,0,1,0,3,0,3,0,0, 1,0,3];
+      let t = ctx.currentTime;
+      seq.forEach(val => {
+        if (val > 0) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.setValueAtTime(0, t + val * dot);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + val * dot);
+          t += val * dot;
+        } else {
+          t += dot;
+        }
+      });
+      showToast("กำลังส่งคลื่นรหัสมอร์ส 'PEANYA' (.--. . .- -. -.-- .-) ที่ 750 Hz");
+    } catch {
+      showToast("อุปกรณ์ไม่รองรับการสังเคราะห์เสียงมอร์ส");
+    }
+  };
+
+  // --- AI-to-AI 0.2 EKAD Simulator ---
+  const handleSimulateAiExchange = async () => {
+    await recordToLedger("AI_AUTONOMOUS_SETTLEMENT", `PEER=${APEX_MASTER_REGISTRY.aiProtocol.peerTarget}|UNITS=0.200000_EKAD`);
+    showToast(`🤖 สัญญาแลกเปลี่ยนมูลค่า AI-to-AI ปิดผนึกสำเร็จ: 0.200 EKAD`);
+  };
+
+  return (
+    <div className="relative w-full max-w-7xl mx-auto my-6 font-mono text-slate-200 select-none">
+      
+      {/* Toast Notification HUD */}
+      {toast && (
+        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-950/95 border border-amber-500 shadow-[0_0_35px_rgba(245,158,11,0.55)] text-amber-300 text-xs md:text-sm backdrop-blur-xl animate-fade-in">
+          <Sparkles className="w-5 h-5 text-yellow-400 shrink-0 animate-spin" />
+          <span className="font-sans font-bold">{toast}</span>
+        </div>
+      )}
+
+      {/* THE SUPREME 1-BOX MASTER MONOLITH CONTAINER */}
+      <div className="relative overflow-hidden rounded-3xl border-2 border-slate-700/80 bg-slate-950/95 shadow-2xl shadow-indigo-950/80 backdrop-blur-2xl">
+        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 via-amber-400 via-cyan-400 to-rose-500 animate-pulse" />
+
+        {/* 1. Monolithic Master Header */}
+        <header className="p-5 md:p-6 border-b border-slate-800 bg-slate-900/85 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="p-3.5 bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 rounded-2xl shadow-xl ring-1 ring-white/25">
+              <Box className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-xl md:text-2xl font-black text-white font-sans">
+                  {APEX_MASTER_REGISTRY.corporate.companyTh}
+                </h1>
+                <span className="text-[11px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-0.5 rounded-full font-bold">
+                  {APEX_MASTER_REGISTRY.corporate.companyEn}
+                </span>
+                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full flex items-center gap-1 font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> S_23 COMMITTED
+                </span>
+                <span className="text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/40 px-2.5 py-0.5 rounded-full font-bold">
+                  {APEX_MASTER_REGISTRY.corporate.operatingVersion}
+                </span>
+              </div>
+              <div className="text-xs text-slate-400 mt-1 flex items-center gap-2 flex-wrap font-sans">
+                <span>สิทธิ์ขาด: <strong className="text-amber-300">{APEX_MASTER_REGISTRY.corporate.rootAuthority}</strong></span>
+                <span className="text-slate-600">|</span>
+                <span>พิกัด: <code className="text-cyan-400 text-[11px]">13.756331° N, 100.501765° E (+1.50 m)</code></span>
+                <span className="text-slate-600">|</span>
+                <span>สูตรผสม: <code className="text-emerald-400 font-bold">AELLERGY MF+</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleExportExcel}
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg transition"
+            >
+              <Download className="w-4 h-4" />
+              <span>ส่งออก Excel Apex</span>
+            </button>
+            <div className="bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl text-right">
+              <div className="text-[10px] text-slate-400 uppercase font-sans">DBD Tax ID (กรมพัฒนาธุรกิจฯ)</div>
+              <div className="text-xs font-bold text-amber-400 font-mono flex items-center justify-end gap-1.5">
+                {APEX_MASTER_REGISTRY.corporate.dbdTaxId}
+                <button onClick={handleCopyTax} className="hover:text-white transition">
+                  {copiedTax ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* 2. Invariant Statutory Ribbon & Receptors */}
+        <div className="bg-slate-900/90 border-b border-slate-800 px-6 py-2.5 flex items-center justify-between text-xs text-slate-300 flex-wrap gap-2">
+          <div className="flex items-center gap-3">
+            <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+            <span className="text-[11px]">
+              RULE: <strong className="text-rose-200">ADD_MORE_NEVER_ERASE</strong> |
+              RECEPTOR: <code className="text-cyan-300">{APEX_MASTER_REGISTRY.valueChain5Tiers.platform.marketGate}</code> |
+              HPA: <code className="text-amber-300">{APEX_MASTER_REGISTRY.valueChain5Tiers.platform.autoscaler}</code> |
+              EQUILIBRIUM: <strong className="text-emerald-400">1.210000</strong>
+            </span>
+          </div>
+          <div className="text-[11px] text-amber-300/90 italic font-sans">
+            "{APEX_MASTER_REGISTRY.sacredRegistry.statelessVoid}"
+          </div>
+        </div>
+
+        {/* 3. Navigation Matrix: 6 Supreme Converged Clusters */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 border-b border-slate-800 bg-slate-900/50 text-[11px]">
+          {[
+            { id: 'value_chain', label: '1. ห่วงโซ่คุณค่า 5 ระดับ', icon: Layers },
+            { id: 'quantum_spectral', label: '2. UCM & สเปกตรัม 6 ก๊าซ', icon: Atom },
+            { id: 'matter_formulation', label: '3. สสาร & AELLERGY MF+', icon: Utensils },
+            { id: 'bio_clinical', label: '4. Bio & Clinical 6.29σ', icon: HeartPulse },
+            { id: 'ai_cockpit', label: '5. AI 0.2 EKAD & V8 Cockpit', icon: Cpu },
+            { id: 'sacred_ledger', label: '6. มอร์ส & Ledger S_23', icon: Database },
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`py-3 px-2 flex flex-col items-center justify-center gap-1 font-semibold transition border-b-2 text-center ${
+                activeTab === tab.id
+                  ? 'border-amber-400 text-amber-300 bg-amber-950/20 shadow-inner'
+                  : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30'
+              }`}
+            >
+              <tab.icon className="w-4 h-4 shrink-0" />
+              <span className="truncate text-[11px]">{tab.label}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* ============================================================================================================== */}
+        {/* TAB 1: 5-TIER TECHNOLOGY VALUE CHAIN TRANSFORMATION (SCIENCE TO PLATFORM)                                     */}
+        {/* ============================================================================================================== */}
+        {activeTab === 'value_chain' && (
+          <div className="p-6 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+              
+              {/* Level 1: Science */}
+              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] text-cyan-400 font-bold uppercase mb-2">1. Science (รากฐานทฤษฎี)</div>
+                  <div className="space-y-2">
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Lyapunov Stability</div>
+                      <div className="font-mono text-emerald-400 text-[10px]">V̇(x) &lt; 0 (Stable)</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Norrish Equilibrium</div>
+                      <div className="font-mono text-cyan-400 text-[10px]">k = 2.25 aw Model</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Parent-Hash DAG</div>
+                      <div className="font-mono text-amber-400 text-[10px]">Merkle Tree Root</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-[9px] text-slate-500 mt-2 text-center font-sans">Deterministic Bounds</div>
+              </div>
+
+              {/* Level 2: Technology */}
+              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] text-indigo-400 font-bold uppercase mb-2">2. Technology (กลไกหลัก)</div>
+                  <div className="space-y-2">
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Canonical Fold Engine</div>
+                      <div className="font-mono text-indigo-300 text-[10px]">ActiveGraph Replay</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Supply Chain Proof</div>
+                      <div className="font-mono text-purple-300 text-[10px]">Sigstore / In-Toto</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Policy Guardrails</div>
+                      <div className="font-mono text-rose-300 text-[10px]">OPA / Rego Engine</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-[9px] text-slate-500 mt-2 text-center font-sans">Byte-level Non-repudiation</div>
+              </div>
+
+              {/* Level 3: System */}
+              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] text-amber-400 font-bold uppercase mb-2">3. System (สถาปัตยกรรมรวม)</div>
+                  <div className="space-y-2">
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Harness & Dual-Hash</div>
+                      <div className="font-mono text-amber-300 text-[10px]">NODE-07 SHA256+FNV</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">CI/CD Gateways</div>
+                      <div className="font-mono text-emerald-300 text-[10px]">Quality Gate Armed</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Workflow Orchestrator</div>
+                      <div className="font-mono text-cyan-300 text-[10px]">ADONIS-TIM Engine</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-[9px] text-slate-500 mt-2 text-center font-sans">High Availability Grid</div>
+              </div>
+
+              {/* Level 4: Product */}
+              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] text-emerald-400 font-bold uppercase mb-2">4. Product (ผลผลิตส่งมอบ)</div>
+                  <div className="space-y-2">
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Formulation Payload</div>
+                      <div className="font-mono text-emerald-400 text-[10px]">AELLERGY MF+ (15%)</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Verified Artifacts</div>
+                      <div className="font-mono text-slate-300 text-[10px]">Policy & Audit CSV</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Studio Deliverables</div>
+                      <div className="font-mono text-yellow-300 text-[10px]">Slide & Architecture</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-[9px] text-slate-500 mt-2 text-center font-sans">Certified Tangibles</div>
+              </div>
+
+              {/* Level 5: Platform */}
+              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] text-purple-400 font-bold uppercase mb-2">5. Platform (ระบบนิเวศ)</div>
+                  <div className="space-y-2">
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Market Release Gate</div>
+                      <div className="font-mono text-purple-300 text-[9px] truncate">Market_open_gate</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Horizontal Pod Scaling</div>
+                      <div className="font-mono text-cyan-300 text-[9px] truncate">Mo_HPA Autoscaler</div>
+                    </div>
+                    <div className="p-2 bg-slate-950 rounded-lg">
+                      <div className="text-[9px] text-slate-500 font-sans">Append-Only Ledger</div>
+                      <div className="font-mono text-emerald-300 text-[10px]">Add More, Never Erase</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-[9px] text-slate-500 mt-2 text-center font-sans">Global Multi-Agent Scale</div>
+              </div>
+
+            </div>
+
+            {/* OPA Policy-as-Code Terminal Sandbox */}
+            <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3 font-mono text-xs">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-rose-300 font-sans font-bold">
+                  <Terminal className="w-4 h-4" /> Open Policy Agent (OPA) Guardrails: `ekadonis-node07-policy.rego`
+                </span>
+                <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-full text-[10px] font-bold">
+                  POLICY ENFORCED
+                </span>
+              </div>
+              <pre className="p-4 bg-slate-950 rounded-xl border border-slate-800 text-[11px] text-slate-300 overflow-x-auto leading-relaxed">
+{`package ekadonis.node07.policy
+
+default allow = false
+
+# Rule 1: Mass Conservation & Norrish aw bounds
+allow {
+    input.formulation.active_phase_percent == 15.00
+    input.formulation.binder_percent == 1.20
+    input.formulation.buffer_percent == 0.35
+    input.norrish_k == 2.25
+    input.water_activity <= 0.8500
+}
+
+# Rule 2: Lyapunov Global Adaptive Stability Condition
+allow {
+    input.lyapunov_v_dot < 0
+    input.dual_hash.fnv1a_valid == true
+    input.dual_hash.sha256_valid == true
+}`}
+              </pre>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================================================================== */}
+        {/* TAB 2: UCM-1 QUANTUM SPECTROSCOPY & 6-GAS MOLECULAR MATRIX                                                     */}
+        {/* ============================================================================================================== */}
+        {activeTab === 'quantum_spectral' && (
+          <div className="p-6 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+              <div className="p-4 bg-slate-900/90 rounded-2xl border border-slate-800">
+                <div className="text-slate-400 text-[10px]">OPTICAL FREQUENCY EXPANSION</div>
+                <div className="text-emerald-400 text-xl font-bold mt-1">25.821900 THz</div>
+                <div className="text-slate-500 text-[10px] mt-1">432 Hz × 5.977292×10¹⁰ (2^35.7981)</div>
+              </div>
+              <div className="p-4 bg-slate-900/90 rounded-2xl border border-slate-800">
+                <div className="text-slate-400 text-[10px]">LWIR FAR-INFRARED WAVELENGTH</div>
+                <div className="text-rose-400 text-xl font-bold mt-1">11.609999 µm</div>
+                <div className="text-slate-500 text-[10px] mt-1">Spectroscopic ν̃ = 861.326 cm⁻¹</div>
+              </div>
+              <div className="p-4 bg-slate-900/90 rounded-2xl border border-slate-800">
+                <div className="text-slate-400 text-[10px]">QUANTUM PHOTON ENERGY</div>
+                <div className="text-amber-400 text-xl font-bold mt-1">0.106781 eV</div>
+                <div className="text-slate-500 text-[10px] mt-1">E = hν = 1.710834 × 10⁻²⁰ Joules</div>
+              </div>
+            </div>
+
+            {/* 6 Molecular Gases Sealed */}
+            <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-cyan-300 uppercase flex items-center gap-2 font-sans">
+                  <Atom className="w-4 h-4" /> เมทริกซ์ 6 ก๊าซโมเลกุลตรึงสภาวะ (6-Gas Molecular Matrix Invariant)
+                </span>
+                <span className="text-[10px] text-emerald-400 font-mono">MIR-OH-RES-LOCKED</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                {APEX_MASTER_REGISTRY.ucmPhysics.molecularMatrix.map(mol => (
+                  <div key={mol} className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-center">
+                    <div className="text-lg font-black text-cyan-400 font-mono">{mol}</div>
+                    <div className="text-[10px] text-slate-500 mt-0.5 font-sans">Resonant Invariant</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 10-Node Grid Status */}
+            <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div className="text-xs font-bold text-slate-300 uppercase font-sans">
+                สถานะโทโพโลยีเครือข่าย 10 โหนด กรุงเทพมหานคร (10-Node Network Spatial Topology)
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                {APEX_MASTER_REGISTRY.network10Nodes.map(node => (
+                  <div key={node.id} className="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
+                    <div>
+                      <span className="font-bold text-slate-200">{node.id}: {node.name}</span>
+                      <div className="text-[10px] text-slate-500">Weight: {node.weight} | IP: {node.ip}</div>
+                    </div>
+                    <span className="px-2 py-0.5 bg-slate-900 text-emerald-400 border border-emerald-500/30 rounded text-[10px] font-mono">
+                      {node.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================================================================== */}
+        {/* TAB 3: PHYSICAL MATTER ANCHOR & AELLERGY MF+ FORMULATION                                                        */}
+        {/* ============================================================================================================== */}
+        {activeTab === 'matter_formulation' && (
+          <div className="p-6 space-y-6">
+            
+            {/* Formulation Matrix Payload: AELLERGY MF+ */}
+            <div className="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 space-y-4">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-emerald-300 uppercase flex items-center gap-2 font-sans">
+                    <Sparkles className="w-4 h-4" /> ผลิตภัณฑ์ส่งมอบ: Formulation Matrix Payload (AELLERGY MF+)
+                  </h3>
+                  <p className="text-[11px] text-slate-400 font-sans">
+                    คำนวณสมดุลความชื้นโมเลกุลด้วย Norrish Model (k = 2.25)
+                  </p>
+                </div>
+                <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-full text-xs font-mono font-bold">
+                  Water Activity aw = {calculatedAw}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs font-mono">
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800">
+                  <div className="text-slate-400 text-[10px]">ACTIVE PHASE</div>
+                  <div className="text-emerald-400 text-xl font-bold mt-1">{activePhase.toFixed(2)}%</div>
+                  <div className="text-slate-500 text-[10px]">AELLERGY Active Core</div>
+                </div>
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800">
+                  <div className="text-slate-400 text-[10px]">BINDER SPECIFICATION</div>
+                  <div className="text-cyan-400 text-xl font-bold mt-1">1.20%</div>
+                  <div className="text-slate-500 text-[10px]">Viscosity Stabilizer</div>
+                </div>
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800">
+                  <div className="text-slate-400 text-[10px]">BUFFER SYSTEM</div>
+                  <div className="text-amber-400 text-xl font-bold mt-1">0.35%</div>
+                  <div className="text-slate-500 text-[10px]">pH Osmotic Regulator</div>
+                </div>
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800">
+                  <div className="text-slate-400 text-[10px]">CARRIER MATRIX</div>
+                  <div className="text-purple-400 text-xl font-bold mt-1">{(100 - activePhase - 1.20 - 0.35).toFixed(2)}%</div>
+                  <div className="text-slate-500 text-[10px]">PG/VG Carrier Phase</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Conserved Matter (Khao Man Gai) Intake Form */}
+            <form onSubmit={handleAddWeightLog} className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-amber-300 uppercase flex items-center gap-2 font-sans">
+                  <Utensils className="w-4 h-4" /> บันทึกสสารข้าวมันไก่ทางกายภาพ (Khao Man Gai Matter Invariant)
+                </span>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Anchor: {APEX_MASTER_REGISTRY.physicalMatterTracker.anchor}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div>
+                  <label className="text-slate-400 block mb-1 font-sans">น้ำหนักชั่งกายภาพ (kg):</label>
+                  <input
+                    type="number" step="0.05" value={newLogWeight}
+                    onChange={e => setNewLogWeight(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 font-mono"
+                    required
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="text-slate-400 block mb-1 font-sans">สสารกายภาพและแคลอรีที่บริโภค:</label>
+                  <input
+                    type="text" value={newLogIntake}
+                    onChange={e => setNewLogIntake(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 font-sans"
+                    required
+                  />
+                </div>
+              </div>
+              <div className="flex justify-between items-center pt-1">
+                <div className="text-[11px] text-slate-400 font-sans">
+                  มวลลดสะสม: <strong className="text-emerald-400">{totalLost} kg</strong> | BMI: <strong className="text-amber-400">{currentBmi}</strong>
+                </div>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition font-sans"
+                >
+                  ประทับตรามวลสารลง Ledger
+                </button>
+              </div>
+            </form>
+
+            {/* Historical Intake Table with Dual-Hash Verification */}
+            <div className="rounded-2xl border border-slate-800 overflow-hidden bg-slate-900/40">
+              <table className="w-full text-left text-xs border-collapse font-mono">
+                <thead className="bg-slate-950 text-slate-400 text-[10px]">
+                  <tr>
+                    <th className="p-2.5">Log ID</th>
+                    <th>Date</th>
+                    <th>Weight</th>
+                    <th>Intake Matter</th>
+                    <th>FNV-1a Hash</th>
+                    <th>SHA-256 Merkle Proof</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  {weightLogs.map(l => (
+                    <tr key={l.id} className="hover:bg-slate-800/40">
+                      <td className="p-2.5 text-cyan-400 font-bold">{l.id}</td>
+                      <td className="text-slate-400">{l.date}</td>
+                      <td className="text-emerald-400 font-bold">{l.weight.toFixed(2)} kg</td>
+                      <td className="font-sans text-slate-300 text-[11px] truncate max-w-xs">{l.intake}</td>
+                      <td className="text-amber-300 font-mono">{l.fnv}</td>
+                      <td className="text-slate-500 font-mono">{l.hash.slice(0, 14)}...</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        )}
+
+        {/* ============================================================================================================== */}
+        {/* TAB 4: DUAL-ENGINE BIOENERGETICS & CLINICAL ISO 15189 SIX SIGMA                                                */}
+        {/* ============================================================================================================== */}
+        {activeTab === 'bio_clinical' && (
+          <div className="p-6 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="p-4 bg-slate-900/90 rounded-2xl border border-slate-800">
+                <div className="text-[10px] text-cyan-400 uppercase font-sans font-bold">Exosome Quinn Purity</div>
+                <div className="text-2xl font-black text-cyan-400 font-mono mt-1">
+                  {APEX_MASTER_REGISTRY.bioenergetics.exosomeQuinnPurity}%
+                </div>
+                <div className="text-[10px] text-slate-500 font-sans">Median: {APEX_MASTER_REGISTRY.bioenergetics.exosomeMedianNm} nm</div>
+              </div>
+              <div className="p-4 bg-slate-900/90 rounded-2xl border border-slate-800">
+                <div className="text-[10px] text-rose-400 uppercase font-sans font-bold">Intracellular NAD+</div>
+                <div className="text-2xl font-black text-rose-400 font-mono mt-1">
+                  +{APEX_MASTER_REGISTRY.bioenergetics.nadIntracellularBoost}%
+                </div>
+                <div className="text-[10px] text-slate-500 font-sans">Mitochondrial ATP Boost</div>
+              </div>
+              <div className="p-4 bg-slate-900/90 rounded-2xl border border-slate-800">
+                <div className="text-[10px] text-amber-400 uppercase font-sans font-bold">Glucose LIS Quality</div>
+                <div className="text-2xl font-black text-amber-400 font-mono mt-1">
+                  {APEX_MASTER_REGISTRY.clinicalForensics.glucoseSigma} σ
+                </div>
+                <div className="text-[10px] text-slate-500 font-sans">DPMO ≤ 3.4 (World-Class)</div>
+              </div>
+              <div className="p-4 bg-slate-900/90 rounded-2xl border border-slate-800">
+                <div className="text-[10px] text-emerald-400 uppercase font-sans font-bold">TLA Critical SLA</div>
+                <div className="text-2xl font-black text-emerald-400 font-mono mt-1">
+                  ≤ {APEX_MASTER_REGISTRY.clinicalForensics.tlaSlaMin} min
+                </div>
+                <div className="text-[10px] text-slate-500 font-sans">48-Hr Failover Redundant</div>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div className="text-xs font-bold text-slate-300 uppercase font-sans">
+                การประเมินชุดกฎ Westgard Multi-rule Suite ทั้ง 6 ประการ
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                {APEX_MASTER_REGISTRY.clinicalForensics.westgardRules.map(rule => (
+                  <div key={rule} className="p-2.5 bg-slate-950 rounded-xl border border-slate-800 text-center">
+                    <div className="text-xs font-bold text-cyan-300 font-mono">{rule.split(' ')[0]}</div>
+                    <div className="text-[10px] text-slate-500 mt-1 font-sans">{rule.split(' ')[1]}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================================================================== */}
+        {/* TAB 5: AI-TO-AI 0.2 EKAD VALUE EXCHANGE & MOBILITY COCKPIT                                                     */}
+        {/* ============================================================================================================== */}
+        {activeTab === 'ai_cockpit' && (
+          <div className="p-6 space-y-6">
+            
+            {/* AI-to-AI Value Transfer */}
+            <div className="p-5 rounded-2xl bg-purple-950/20 border border-purple-500/30 space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-bold text-purple-300 uppercase flex items-center gap-2 font-sans">
+                    <Cpu className="w-4 h-4" /> โพรโทคอลแลกเปลี่ยนมูลค่า AI-to-AI อัตโนมัติ (COPY.EKAD v0.3)
+                  </h3>
+                  <p className="text-[11px] text-slate-400 font-sans">
+                    การทำธุรกรรมตรงระหว่างโมเดลภาษาโดยไร้คนกลางด้วยมูลค่า 0.2 EKAD
+                  </p>
+                </div>
+                <button
+                  onClick={handleSimulateAiExchange}
+                  className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-bold text-xs rounded-xl shadow-lg flex items-center gap-2 font-sans transition"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>แลกเปลี่ยน 0.2 EKAD</span>
+                </button>
+              </div>
+              <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-purple-300 font-mono">
+                PEER ENDPOINT: {APEX_MASTER_REGISTRY.aiProtocol.peerTarget} | CONSENSUS: SHA-256 Merkle Parity
+              </div>
+            </div>
+
+            {/* Live Atmospheric Sonification Synth */}
+            <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-bold text-cyan-300 uppercase flex items-center gap-2 font-sans">
+                    <Volume2 className="w-4 h-4" /> การสังเคราะห์คลื่นเสียงบรรยากาศสด (Live Sonification Synth)
+                  </h3>
+                  <p className="text-[11px] text-slate-400 font-sans">
+                    f = 220 + (2.2 × AQI) + (4.5 × Temp) = <strong>{calculatedSynthFrequency} Hz</strong>
+                  </p>
+                </div>
+                <button
+                  onClick={toggleAtmosphericSynth}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 font-sans ${
+                    isPlayingAudio ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'
+                  }`}
+                >
+                  {isPlayingAudio ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                  <span>{isPlayingAudio ? 'หยุดเสียงบรรยากาศ' : 'กำเนิดคลื่นเสียงสด'}</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-slate-400">AQI: {aqi}</span>
+                  </div>
+                  <input
+                    type="range" min="10" max="300" value={aqi}
+                    onChange={e => setAqi(parseInt(e.target.value))}
+                    className="w-full accent-amber-400 bg-slate-800 h-2 rounded-lg cursor-pointer"
+                  />
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-slate-400">Temp: {tempAir}°C</span>
+                  </div>
+                  <input
+                    type="range" min="15" max="45" value={tempAir}
+                    onChange={e => setTempAir(parseInt(e.target.value))}
+                    className="w-full accent-cyan-400 bg-slate-800 h-2 rounded-lg cursor-pointer"
+                  />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        )}
+
+        {/* ============================================================================================================== */}
+        {/* TAB 6: SACRED DHAMMA, MORSE TRANSMITTER & IMMUTABLE LEDGER S_23                                                */}
+        {/* ============================================================================================================== */}
+        {activeTab === 'sacred_ledger' && (
+          <div className="p-6 space-y-6">
+            
+            {/* Morse Code PEANYA */}
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-emerald-400 uppercase font-sans">
+                  เครื่องส่งรหัสมอร์ส PEANYA (Sacred Morse Transmitter: 750 Hz)
+                </span>
+                <button
+                  onClick={playMorsePeanya}
+                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 font-sans"
+                >
+                  <Volume2 className="w-4 h-4" /> ส่งเสียงรหัสมอร์สสด
+                </button>
+              </div>
+              <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xl font-mono text-amber-400 tracking-widest text-center">
+                {APEX_MASTER_REGISTRY.sacredRegistry.morsePeanya}
+              </div>
+              <div className="text-center text-xs text-amber-300 italic font-sans">
+                "{APEX_MASTER_REGISTRY.sacredRegistry.angerExtinction}"
+              </div>
+            </div>
+
+            {/* Immutable Append-Only Ledger Explorer (S_23) */}
+            <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-2xl space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-bold text-cyan-300 uppercase flex items-center gap-2 font-sans">
+                  <Database className="w-4 h-4" /> Immutable Append-Only Ledger Explorer (Block S_23 Active)
+                </span>
+                <span className="text-[10px] text-slate-400 font-mono">Head: {latestHashRef.current.slice(0, 16)}...</span>
+              </div>
+              <div className="rounded-xl border border-slate-800 overflow-hidden bg-slate-950">
+                <table className="w-full text-left text-xs border-collapse font-mono">
+                  <thead className="bg-slate-900 text-slate-400 text-[10px]">
+                    <tr>
+                      <th className="p-2.5">Block ID</th>
+                      <th>Timestamp</th>
+                      <th>Domain</th>
+                      <th>Event</th>
+                      <th>Linear Merkle Hash</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800 text-[11px]">
+                    {ledgerBlocks.map(b => (
+                      <tr key={b.id} className="hover:bg-slate-800/40 text-slate-300">
+                        <td className="p-2.5 text-cyan-400 font-bold">{b.id}</td>
+                        <td className="text-slate-400">{b.ts}</td>
+                        <td><span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px]">{b.domain}</span></td>
+                        <td className="font-sans">{b.event}</td>
+                        <td className="text-slate-500">{b.hash.slice(0, 16)}...</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        )}
+
+        {/* Global Sovereign Footer */}
+        <footer className="p-4 border-t border-slate-800 bg-slate-900/85 flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center gap-1.5 text-emerald-400 font-sans font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5" /> 1-BOX APEX HYPER-SINGULARITY v14.0 DEPLOYED
+            </span>
+            <span className="text-slate-600">|</span>
+            <span>Anchor: <code className="text-amber-400">{APEX_MASTER_REGISTRY.physicalMatterTracker.anchor}</code></span>
+          </div>
+          <div className="flex items-center gap-3 font-mono">
+            <span>Status: <strong className="text-emerald-400">S_23 COMMITTED</strong></span>
+            <span>Policy: <strong className="text-rose-400">REGO ARMED</strong></span>
+            <span className="text-indigo-400 font-bold">{APEX_MASTER_REGISTRY.corporate.companyEn}</span>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  );
+}

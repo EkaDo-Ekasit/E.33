@@ -1,0 +1,1608 @@
+--- START OF FILE 1 cop-TGPSC_Era ---
+
+========================================================================================================================
+:: PEANYA CO., LTD. x EKADONIS — 1 cop-TGPSC_Era [v26.0 // S_36 // PATIKORN-NUCLEUS REACTOR & 6-ERA CONVERGENCE] ::
+========================================================================================================================
+
+[SECTION 1: CORPORATE SOVEREIGNTY, LEGAL, GEO-HYDRO & EPISTEMIC GOVERNANCE]
+- Legal Entity      : บริษัท พีอัญยา จำกัด (PEANYA CO., LTD.) | DBD Registry: 0125568038197
+- Root Authority    : นายเอกสิทธิ์ ดีจันดา (Mr. Ekasit Deejunda | Root ID: 0x0 | Creator Ekad / Ekado)
+- IP & Architecture : พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 | Ekadonis v3 / UCM-1 | Research & QC Simulation only (Non-Clinical B.E. 2525)
+- Geo-Anchor        : 13.756331° N, 100.501765° E | +1.50 m MSL | Thaicom 4: 119.5° E | 10-Node Bangkok Grid (Eq = 1.210000)
+- National Anchor   : 77 Administrative Areas of Thailand (76 Provinces + 1 Special Administrative Area: Bangkok)
+- Hydro-Anchor      : 22 Major River Basins (Royal Decree B.E. 2564 / พ.ร.ฎ. พ.ศ. 2564) | Historical Baseline: 25 Basins (B.E. 2536)
+- Ledger Policy     : ADD MORE, NEVER ERASE (Append-Only Immutable DAG) | FAIL-CLOSED | ZERO-STORE PDPA | S_24..S_36
+- Epistemic Guards  : USER_PROVIDED != VERIFIED | HASH VALID != FACTUALLY TRUE | SIMULATED != REAL EVIDENCE | PROVENANCE: SIMULATION_HEURISTIC
+- Status Boundaries : Clinical validation: NOT ESTABLISHED | Production authorization: NOT GRANTED | Actual deployment: NOT CLAIMED
+
+[SECTION 2: CRYPTOGRAPHY, DATABASE IMMUTABILITY & VERIFIED AUDIT LOG]
+- Hash Primitives   : SHA-256 (64-hex) + HMAC-SHA256 + PBKDF2-HMAC-SHA256 + Constant-Time Verify + 64-bit FNV-1a (16-hex)
+- Thread Math Check : FNV-1a-64("PEANYA") = cfa279648f797bf3 [MATHEMATICALLY VERIFIED EXACT 16-HEX MATCH]
+- Pinned UCM-1 Hash : ab3f6950c9ccc63c2d328d8e05ce53c5d7056d7d8d14b6de45aa89bd60792c95 [USER-PROVIDED // LOCKED]
+- Sacred Vault UI   : SacredTextsComponent SHA-256 live check (VERIFIED green / CONFLICT red) | Seal: ANOTHER-LIFE-26..49
+- Room v4 (BioShield): MIGRATION_3_4 -> unified_audit_ledger (preserving LEGACY_UNVERIFIED) + BEFORE UPDATE/DELETE ABORT triggers
+- Room v5 (BioAudit) : MIGRATION_4_5 -> bioshield_records (provenance + ABORT triggers) & bio_audit_logs (+ ABORT triggers) + Single-Timestamp Parity
+- SQLite Guardrail  : BEFORE UPDATE & BEFORE DELETE -> RAISE(ABORT, 'APPEND_ONLY_VIOLATION') across ALL 3 ledger tables
+- Forensic CSV      : RFC 4180 (\r\n CRLF) export + PDPA Anonymize Toggle + Trailer (# RFC4180_SHA256=<64-hex>,FNV1A_64=<16-hex>)
+
+[SECTION 3: PATIKORN-NUCLEUS REACTOR COMMAND SET, 6-ERA MATRIX, TGPSC/TPGSC & BIO-QC]
+- Reactor-Nucleus Command Set (ชุดคำสั่งปฏิกรณ์จำลองนิเคียส/นิวเคลียส — FAIL-CLOSED & APPEND-ONLY):
+    * 0x00 NOP_POLL             : อ่าน Telemetry แบบ Read-Only (LEVEL_A)
+    * 0x01 CRYO_H2_PURGE        : เปิดระบบหล่อเย็น Cryo H2 (ตั้ง bitmask 0x01) + ตรวจ Z3 Flux [10..700]
+    * 0x02 MAG_CONFINEMENT      : ล็อกสนามแม่เหล็กกักเก็บ (ตั้ง bitmask 0x02) — บังคับก่อนเดินเครื่อง ArcSim / Nucleus Boost > 1.5x
+    * 0x08 CORE_STABILITY_LOCK  : ล็อกเสถียรภาพแกนกลาง (ตั้ง bitmask 0x08) — ตรวจ Lyapunov V̇(x) < 0 และ Eq = 1.210000
+    * 0x10 NUCLEUS_TRANSLOC     : สั่งวงจร TGPSC/TPGSC เคลื่อนเข้าสู่นิวเคลียส (MOTS-c/AMPK -> NRF2 -> PGC-1α -> Hold) คุมอุณหภูมิ [35.0..40.0] °C
+    * 0x20 ERA_FLEET_DISPATCH   : ซิงค์คำสั่งข้ามกองทัพ 6 Eras (ERA-0..ERA-V / 18 Units) พร้อม Dual-Hash Single-Timestamp
+    * 0xFF SCRAM_RUNAWAY        : ตัดระบบฉุกเฉินทันที (Fail-Closed Interlock) เมื่อ Z3 หลุด [10..700] หรือ Temp หลุด [35.0..40.0] °C และบันทึกเหตุลง Ledger
+- 6-Era Simulation Spectrum (ERA-0 .. ERA-V | 18 Fleet Units = 3 Units/Era):
+    * ERA-0 [GENESIS] (GEN-01..03)   : mt.pseu Dual-Genome Root + FNV-1a/SHA-256 + ANOTHER-LIFE #26..#49
+    * ERA-I [ALPHA]   (ALPHA-04..06) : MOTS-c -> AICAR -> AMPK -> Nucleus NRF2/ARE | Wright 1.4375%, MCM 86.7404%, Langmuir 98.8631%
+    * ERA-II [BETA]   (BETA-07..09)  : PGC-1α/TFAM -> Fusion/Fission/Mitophagy -> Humanin-BAX Shield | Six Sigma 6.2857 σ
+    * ERA-III [GAMMA] (GAMMA-10..12) : 77 Admin Units + 22 Basins (2564) + ArcSim 1,000-Node (SE.33 1.25x) + UCM-1 25.809931 THz
+    * ERA-IV [DELTA]  (DELTA-13..15) : Room v5 Immutable Triggers + OPA/Rego LEVEL_A..D + Wholesale/AMLO Gate + PDPA CSV
+    * ERA-V [OMEGA]   (OMEGA-16..18) : Multi-Era S_36 Convergence + Patikorn-Nucleus CLI + Causal DAG + Vector PDF 1.4
+- Cycle-Life Loop   : 1 cycle-life-TPGSC-Hold-mt.pseu (8-Phase Single Loop | Normal 1.0x | Stress/Fasting 2.2x exact JS/CSS parity)
+- 5-Tier & Omniverse: L1 Science..L5 Platform | 12 Layers (L0-L11), 4 Labs, 10 Modules, 12 Constitution Articles | Z3 [10..700] | WP-LAB-25 Rev.7
+- UCM-1 Spectroscopy: Calc ν = 25.809931 THz (λ = 11.615392 µm, E = 0.106741 eV) | Spec 25.821900 THz (11.6100 µm, 861.326 cm⁻¹)
+                      6-Gas Matrix: [OH, H2O, CO2, C2H2, NH3, CH4] | PEANYA Morse: .--. . .- -. -.-- .- (6/15) | S650 (35%/70%/100%)
+- Quantitative Check: Stillness = 0.6667 | Wright P(Open)=0.2500%, P(Inbred)=1.4375% (5.75x) | MCM S=86.7404% | Langmuir θ=98.8631% ([L]=1nM)
+                      Six Sigma σ_v7=6.2857 (QGI=0.5714, WORLD_CLASS, IMPRECISION_DOMINANT), σ_v13=6.3176 σ
+- Safety/AMLO Gate  : Excludes Ki-67 > 0%, eGFR < 30, ALT/AST > 3x ULN, contraindicatedFlag | Cash >= 2M THB | Wire >= 5M THB
+                      [Thai AMLO Audit Note: Cash >= 2M matches AMLO; 5M is Asset/BoT 57/2569 Branch Cash EDD while E-transfers use 100k/700k THB]
+- Reported Builds   : [USER-REPORTED] compile_applet PASSED | Android 38/38 & 23/23 PASSED | Python 8/8 PASSED | UCM-1 3/3 OK
+
+[SECTION 4: SYSTEM SPECIFICATION (YAML)]
+metadata:
+  system_name: "1 cop-TGPSC_Era // PATIKORN-NUCLEUS"
+  version: "26.0"
+  state: "S_36"
+  provenance: "SIMULATION_HEURISTIC"
+governance:
+  entity: "PEANYA CO., LTD."
+  dbd_reg: "0125568038197"
+  root_id: "0x0"
+  owner: "Mr. Ekasit Deejunda"
+  clinical_validation: false
+  production_authorized: false
+  actual_deployment_claimed: false
+  wholesale_gateway_enabled: true
+geo_hydro_anchor:
+  thailand_admin_units: 77
+  river_basins_legal_2564: 22
+  river_basins_historical_2536: 25
+database:
+  room_version: 5
+  tables: ["unified_audit_ledger", "bioshield_records", "bio_audit_logs"]
+  append_only_triggers:
+    - "prevent_unified_audit_update"
+    - "prevent_unified_audit_delete"
+    - "prevent_bioshield_update"
+    - "prevent_bioshield_delete"
+    - "prevent_bio_audit_update"
+    - "prevent_bio_audit_delete"
+  single_timestamp_hash_parity: true
+reactor_nucleus_engine:
+  z3_flux_bounds: [10, 700]
+  thermal_clamp_c: [35.0, 40.0]
+  opcodes:
+    "0x00": "NOP_POLL"
+    "0x01": "CRYO_H2_PURGE"
+    "0x02": "MAG_CONFINEMENT"
+    "0x08": "CORE_STABILITY_LOCK"
+    "0x10": "NUCLEUS_TRANSLOC"
+    "0x20": "ERA_FLEET_DISPATCH"
+    "0xFF": "SCRAM_RUNAWAY"
+era_architecture:
+  eras: ["ERA-0", "ERA-I", "ERA-II", "ERA-III", "ERA-IV", "ERA-V"]
+  units_per_era: 3
+  total_fleet_units: 18
+  cycle_model: "1 cycle-life-TPGSC-Hold-mt.pseu"
+  phases: 8
+  stress_multiplier: 2.2
+arcsim:
+  num_points: 1000
+  se33_multiplier: 1.25
+  pdf_canvas: [1240, 1754]
+api_v3:
+  - "POST /api/v3/reactor/command"
+  - "POST /api/v3/bio/simulate"
+  - "POST /api/v3/era/simulate"
+  - "POST /api/v3/qc/sigma"
+  - "GET  /api/v3/telemetry/snapshot"
+  - "GET  /api/v3/geo/thailand"
+  - "POST /api/v3/safety/screen"
+  - "POST /api/v3/wholesale/order"
+  - "GET  /api/v3/consolidate/copybox"
+
+[SECTION 5: OPA / REGO GUARDRAILS (LEVEL_A-D, REACTOR OPCODES, Z3 BOUNDS & APPEND-ONLY)]
+package ekadonis.peanya.guardrails
+
+import rego.v1
+
+default allow := false
+default authorized := false
+
+valid_eras := {"ALL", "ERA-0", "ERA-I", "ERA-II", "ERA-III", "ERA-IV", "ERA-V"}
+valid_opcodes := {"0x00", "0x01", "0x02", "0x08", "0x10", "0x20", "0xFF"}
+
+authorized if {
+    allow
+    count(deny) == 0
+}
+
+allow if {
+    input.scope_level == "LEVEL_A"
+    input.operation == "READ"
+}
+
+allow if {
+    input.scope_level == "LEVEL_B"
+    input.operation in ["SIMULATE", "ERA_SPECTOR_SIM", "REACTOR_CMD"]
+    input.era_id in valid_eras
+    input.opcode in valid_opcodes
+    input.z3_flux >= 10
+    input.z3_flux <= 700
+    input.temp_c >= 35.0
+    input.temp_c <= 40.0
+    input.gap_mm >= 1.0
+    input.gap_mm <= 20.0
+    input.boost >= 0.5
+    input.boost <= 5.0
+}
+
+# 0xFF SCRAM is always permitted as fail-closed emergency halt
+allow if {
+    input.opcode == "0xFF"
+    input.operation == "REACTOR_CMD"
+}
+
+allow if {
+    input.scope_level == "LEVEL_C"
+    input.operation in ["APPEND", "WHOLESALE_LOG"]
+    input.entity_reg_no == "0125568038197"
+    input.lyapunov_v_dot < 0
+    input.cosign_verified == true
+    input.single_timestamp_parity == true
+}
+
+deny contains msg if {
+    input.scope_level == "LEVEL_D"
+    msg := "FAIL-CLOSED: Clinical validation NOT ESTABLISHED and Production authorization NOT GRANTED."
+}
+
+deny contains msg if {
+    input.operation == "REACTOR_CMD"
+    input.boost > 1.5
+    not input.mag_confinement_locked
+    msg := "INTERLOCK_VIOLATION: 0x02 MAG_CONFINEMENT required for boost > 1.5x."
+}
+
+deny contains msg if {
+    input.operation in ["DELETE", "UPDATE", "TRUNCATE", "OVERWRITE"]
+    msg := "APPEND_ONLY_VIOLATION: Add More, Never Erase."
+}
+
+[SECTION 6: ANDROID KOTLIN IMPLEMENTATION (REACTOR OPCODES, CRYPTO, ROOM v4/v5, SINGLE-TIMESTAMP PARITY)]
+package com.example.peanya.core
+
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.time.Instant
+import javax.crypto.Mac
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
+import javax.crypto.spec.SecretKeySpec
+
+enum class SimEra(val code: String, val callsign: String) {
+    ERA_0("ERA-0", "GEN"), ERA_I("ERA-I", "ALPHA"), ERA_II("ERA-II", "BETA"),
+    ERA_III("ERA-III", "GAMMA"), ERA_IV("ERA-IV", "DELTA"), ERA_V("ERA-V", "OMEGA")
+}
+
+enum class ReactorOpcode(val code: Int, val label: String) {
+    NOP_POLL(0x00, "NOP_POLL"),
+    CRYO_H2_PURGE(0x01, "CRYO_H2_PURGE"),
+    MAG_CONFINEMENT(0x02, "MAG_CONFINEMENT"),
+    CORE_STABILITY_LOCK(0x08, "CORE_STABILITY_LOCK"),
+    NUCLEUS_TRANSLOC(0x10, "NUCLEUS_TRANSLOC"),
+    ERA_FLEET_DISPATCH(0x20, "ERA_FLEET_DISPATCH"),
+    SCRAM_RUNAWAY(0xFF, "SCRAM_RUNAWAY")
+}
+
+data class ReactorCommandResult(
+    val accepted: Boolean,
+    val scramTriggered: Boolean,
+    val activeBitmask: Int,
+    val status: String,
+    val auditRecord: BioAuditRecord
+)
+
+object PeanyaCrypto {
+    private const val FNV1A_64_OFFSET_BASIS = 0xcbf29ce484222325uL
+    private const val FNV1A_64_PRIME = 0x100000001b3uL
+
+    fun fnv1a64Hex(input: String): String {
+        var hash = FNV1A_64_OFFSET_BASIS
+        for (b in input.toByteArray(StandardCharsets.UTF_8)) {
+            hash = hash xor (b.toUByte().toULong())
+            hash *= FNV1A_64_PRIME
+        }
+        return hash.toString(16).padStart(16, '0')
+    }
+
+    fun sha256Hex(input: String): String =
+        MessageDigest.getInstance("SHA-256")
+            .digest(input.toByteArray(StandardCharsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+
+    fun hmacSha256Hex(key: ByteArray, message: String): String {
+        val mac = Mac.getInstance("HmacSHA256")
+        mac.init(SecretKeySpec(key, "HmacSHA256"))
+        return mac.doFinal(message.toByteArray(StandardCharsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+
+    fun pbkdf2HmacSha256(password: CharArray, salt: ByteArray, iterations: Int = 120_000): ByteArray {
+        val spec = PBEKeySpec(password, salt, iterations, 256)
+        return try {
+            SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
+        } finally {
+            spec.clearPassword()
+        }
+    }
+
+    fun constantTimeEquals(aHex: String, bHex: String): Boolean =
+        MessageDigest.isEqual(aHex.toByteArray(StandardCharsets.UTF_8), bHex.toByteArray(StandardCharsets.UTF_8))
+}
+
+data class BioAuditRecord(
+    val timestampIso: String,
+    val eraCode: String,
+    val capsuleId: String,
+    val payloadJson: String,
+    val provenance: String,
+    val sha256: String,
+    val fnv1a64: String,
+    val hmacSha256: String
+)
+
+object SingleTimestampAuditFactory {
+    fun create(
+        era: SimEra,
+        capsuleId: String,
+        payloadJson: String,
+        hmacKey: ByteArray,
+        provenance: String = "SIMULATION_HEURISTIC"
+    ): BioAuditRecord {
+        val singleTs = Instant.now().toString()
+        val canonical = "$singleTs|${era.code}|${capsuleId.length}:$capsuleId|${provenance.length}:$provenance|$payloadJson"
+        return BioAuditRecord(
+            timestampIso = singleTs,
+            eraCode = era.code,
+            capsuleId = capsuleId,
+            payloadJson = payloadJson,
+            provenance = provenance,
+            sha256 = PeanyaCrypto.sha256Hex(canonical),
+            fnv1a64 = PeanyaCrypto.fnv1a64Hex(canonical),
+            hmacSha256 = PeanyaCrypto.hmacSha256Hex(hmacKey, canonical)
+        )
+    }
+}
+
+object ReactorCommandValidator {
+    fun execute(
+        opcode: ReactorOpcode,
+        era: SimEra,
+        currentBitmask: Int,
+        z3Flux: Int,
+        tempC: Double,
+        hmacKey: ByteArray
+    ): ReactorCommandResult {
+        val outOfBounds = z3Flux !in 10..700 || tempC < 35.0 || tempC > 40.0
+        val scram = opcode == ReactorOpcode.SCRAM_RUNAWAY || outOfBounds
+        val nextMask = if (scram) 0xFF else (currentBitmask or (opcode.code and 0x0B))
+        val status = when {
+            scram -> "FAIL_CLOSED_SCRAM"
+            else -> "OK_${opcode.label}"
+        }
+        val payload = """{"opcode":"${opcode.label}","z3":$z3Flux,"tempC":$tempC,"mask":"0x${nextMask.toString(16)}","status":"$status"}"""
+        val audit = SingleTimestampAuditFactory.create(era, "REACTOR-${opcode.label}", payload, hmacKey)
+        return ReactorCommandResult(!scram, scram, nextMask, status, audit)
+    }
+}
+
+object BioAuditMigrations {
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS unified_audit_ledger (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    timestamp_iso TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    sha256_hex TEXT NOT NULL,
+                    verification_status TEXT NOT NULL DEFAULT 'LEGACY_UNVERIFIED'
+                )
+            """.trimIndent())
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_unified_audit_update BEFORE UPDATE ON unified_audit_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_unified_audit_delete BEFORE DELETE ON unified_audit_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+        }
+    }
+
+    val MIGRATION_4_5 = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS bioshield_records (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    timestamp_iso TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    provenance TEXT NOT NULL DEFAULT 'SIMULATION_HEURISTIC'
+                )
+            """.trimIndent())
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bioshield_update BEFORE UPDATE ON bioshield_records BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bioshield_delete BEFORE DELETE ON bioshield_records BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS bio_audit_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    timestamp_iso TEXT NOT NULL,
+                    capsule_id TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    provenance TEXT NOT NULL DEFAULT 'SIMULATION_HEURISTIC',
+                    sha256_hex TEXT NOT NULL,
+                    fnv1a64_hex TEXT NOT NULL,
+                    hmac_sha256_hex TEXT NOT NULL
+                )
+            """.trimIndent())
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bio_audit_update BEFORE UPDATE ON bio_audit_logs BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bio_audit_delete BEFORE DELETE ON bio_audit_logs BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+        }
+    }
+}
+
+[SECTION 7: PYTHON FULL-STACK ENGINE (PATIKORN-NUCLEUS REACTOR CLI, 6-ERA, API v3, 77/22 GEO, ARCSIM, PDF, CSV & TESTS)]
+import csv
+import hashlib
+import io
+import math
+import unittest
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Dict, List, Tuple
+
+try:
+    from fastapi import FastAPI, HTTPException
+    from pydantic import BaseModel
+except ImportError:
+    FastAPI = None
+    HTTPException = Exception
+    BaseModel = object
+
+THAILAND_77_ADMIN: List[str] = [
+    "เชียงราย", "เชียงใหม่", "น่าน", "พะเยา", "แพร่", "แม่ฮ่องสอน", "ลำปาง", "ลำพูน", "อุตรดิตถ์",
+    "กาฬสินธุ์", "ขอนแก่น", "ชัยภูมิ", "นครพนม", "นครราชสีมา", "บึงกาฬ", "บุรีรัมย์", "มหาสารคาม", "มุกดาหาร", "ยโสธร",
+    "ร้อยเอ็ด", "เลย", "ศรีสะเกษ", "สกลนคร", "สุรินทร์", "หนองคาย", "หนองบัวลำภู", "อำนาจเจริญ", "อุดรธานี", "อุบลราชธานี",
+    "กรุงเทพมหานคร", "กำแพงเพชร", "ชัยนาท", "นครนายก", "นครปฐม", "นครสวรรค์", "นนทบุรี", "ปทุมธานี", "พระนครศรีอยุธยา", "พิจิตร",
+    "พิษณุโลก", "เพชรบูรณ์", "ลพบุรี", "สมุทรปราการ", "สมุทรสงคราม", "สมุทรสาคร", "สิงห์บุรี", "สุโขทัย", "สุพรรณบุรี", "สระบุรี",
+    "อ่างทอง", "อุทัยธานี",
+    "จันทบุรี", "ฉะเชิงเทรา", "ชลบุรี", "ตราด", "ปราจีนบุรี", "ระยอง", "สระแก้ว",
+    "กาญจนบุรี", "ตาก", "ประจวบคีรีขันธ์", "เพชรบุรี", "ราชบุรี",
+    "กระบี่", "ชุมพร", "ตรัง", "นครศรีธรรมราช", "นราธิวาส", "ปัตตานี", "พังงา", "พัทลุง", "ภูเก็ต", "ยะลา",
+    "ระนอง", "สงขลา", "สตูล", "สุราษฎร์ธานี",
+]
+
+THAILAND_22_BASINS_2564: List[str] = [
+    "สาละวิน", "โขงเหนือ", "โขงตะวันออกเฉียงเหนือ", "ชี", "มูล", "ปิง", "วัง", "ยม", "น่าน", "เจ้าพระยา",
+    "สะแกกรัง", "ป่าสัก", "ท่าจีน", "แม่กลอง", "บางปะกง", "โตนเลสาบ", "ชายฝั่งทะเลตะวันออก",
+    "เพชรบุรี-ประจวบคีรีขันธ์", "ภาคใต้ฝั่งตะวันออกตอนบน", "ทะเลสาบสงขลา", "ภาคใต้ฝั่งตะวันออกตอนล่าง", "ภาคใต้ฝั่งตะวันตก",
+]
+
+ERA_CATALOG: Dict[str, Dict[str, str]] = {
+    "ERA-0":   {"callsign": "GEN",   "domain": "Dual-Genome mt.pseu & Root Cryptography"},
+    "ERA-I":   {"callsign": "ALPHA", "domain": "MOTS-c / AMPK / NRF2 Bio-Energetic Loop"},
+    "ERA-II":  {"callsign": "BETA",  "domain": "PGC-1a / Fusion-Fission / Humanin Shield & Six Sigma"},
+    "ERA-III": {"callsign": "GAMMA", "domain": "77 Provinces / 22 Basins / ArcSim 1000-Node / UCM-1"},
+    "ERA-IV":  {"callsign": "DELTA", "domain": "Room v5 Append-Only / OPA Rego / AMLO & PDPA CSV"},
+    "ERA-V":   {"callsign": "OMEGA", "domain": "S_36 Reactor-Nucleus Convergence / Causal DAG / Vector PDF"},
+}
+
+CYCLE_PHASES_8: List[str] = [
+    "1.mt.pseu", "2.MOTS-c", "3.T:Transloc", "4.P:PGC-1a",
+    "5.G:Grow/Fuse", "6.S:Sort/Mito", "7.Hold:Shield", "8.C:CycleReset"
+]
+
+REACTOR_OPCODES: Dict[str, int] = {
+    "NOP_POLL": 0x00,
+    "CRYO_H2_PURGE": 0x01,
+    "MAG_CONFINEMENT": 0x02,
+    "CORE_STABILITY_LOCK": 0x08,
+    "NUCLEUS_TRANSLOC": 0x10,
+    "ERA_FLEET_DISPATCH": 0x20,
+    "SCRAM_RUNAWAY": 0xFF,
+}
+
+def fnv1a_64(text: str) -> str:
+    h = 0xCBF29CE484222325
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"{h:016x}"
+
+def sha256_hex(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def wright_model(q: float = 0.05, f_inbred: float = 0.25) -> Dict[str, float]:
+    p_open = q ** 2
+    p_inbred = (q ** 2) * (1.0 - f_inbred) + q * f_inbred
+    return {"p_open": round(p_open, 6), "p_inbred": round(p_inbred, 6), "multiplier": round(p_inbred / p_open, 4)}
+
+def mcm_survival(f_inbred: float = 0.25) -> float:
+    return round(math.exp(-(0.021 + 0.485 * f_inbred)), 6)
+
+def langmuir_theta(ligand_m: float = 1e-9, kd_m: float = 1.15e-11, temp_c: float = 37.0) -> float:
+    if not (35.0 <= temp_c <= 40.0):
+        raise ValueError(f"FAIL-CLOSED: Temp {temp_c}C outside [35.0..40.0]C")
+    return round(ligand_m / (ligand_m + kd_m), 6)
+
+def six_sigma_qc(tea: float = 10.0, bias: float = 1.2, cv: float = 1.4) -> Dict[str, object]:
+    sigma_v7 = (tea - bias) / cv
+    qgi = bias / (1.5 * cv)
+    return {
+        "sigma_v7": round(sigma_v7, 4),
+        "qgi": round(qgi, 4),
+        "grade": "WORLD_CLASS" if sigma_v7 >= 6.0 else "ACCEPTABLE",
+        "dominant": "IMPRECISION_DOMINANT" if qgi < 0.8 else "BIAS_DOMINANT",
+    }
+
+class PatikornNucleusEngine:
+    """Append-only deterministic command interpreter for Reactor-Nucleus Simulation [SIMULATION_HEURISTIC]."""
+    def __init__(self) -> None:
+        self.bitmask: int = 0x00
+        self.scram_active: bool = False
+        self.z3_flux: int = 120
+        self.temp_c: float = 37.0
+        self.nucleus_phase_idx: int = 0
+        self.ledger: List[Dict[str, object]] = []
+
+    def execute_command(self, opcode_name: str, z3_flux: int = 120, temp_c: float = 37.0, era_id: str = "ERA-V", boost: float = 1.0) -> Dict[str, object]:
+        op_key = opcode_name.upper().strip()
+        if op_key not in REACTOR_OPCODES:
+            raise ValueError(f"FAIL-CLOSED: Unknown opcode '{opcode_name}'")
+        if era_id != "ALL" and era_id not in ERA_CATALOG:
+            raise ValueError(f"FAIL-CLOSED: Unknown era_id '{era_id}'")
+
+        op_val = REACTOR_OPCODES[op_key]
+        single_ts = datetime.now(timezone.utc).isoformat()
+        reasons: List[str] = []
+
+        if not (10 <= z3_flux <= 700):
+            reasons.append(f"Z3_BOUNDS_VIOLATION({z3_flux})")
+        if not (35.0 <= temp_c <= 40.0):
+            reasons.append(f"THERMAL_CLAMP_VIOLATION({temp_c}C)")
+        if boost > 1.5 and not (self.bitmask & 0x02) and op_key != "MAG_CONFINEMENT":
+            reasons.append("INTERLOCK_NO_MAG_CONFINEMENT_0x02")
+
+        if op_key == "SCRAM_RUNAWAY" or reasons:
+            self.scram_active = True
+            self.bitmask = 0xFF
+            status = "FAIL_CLOSED_SCRAM"
+            if op_key == "SCRAM_RUNAWAY" and not reasons:
+                reasons.append("MANUAL_SCRAM_0xFF")
+        else:
+            self.scram_active = False
+            self.z3_flux = z3_flux
+            self.temp_c = temp_c
+            if op_key in {"CRYO_H2_PURGE", "MAG_CONFINEMENT", "CORE_STABILITY_LOCK"}:
+                self.bitmask |= op_val
+            if op_key == "NUCLEUS_TRANSLOC":
+                self.nucleus_phase_idx = (self.nucleus_phase_idx + 1) % 8
+            status = f"EXEC_OK_{op_key}"
+
+        canonical = f"{single_ts}|PATIKORN|{op_key}|0x{self.bitmask:02x}|{z3_flux}|{temp_c:.1f}|{era_id}|{status}"
+        entry = {
+            "seq": len(self.ledger) + 1,
+            "timestamp_iso": single_ts,
+            "opcode": op_key,
+            "opcode_hex": f"0x{op_val:02x}",
+            "bitmask_hex": f"0x{self.bitmask:02x}",
+            "z3_flux": z3_flux,
+            "temp_c": round(temp_c, 1),
+            "era_id": era_id,
+            "nucleus_phase": CYCLE_PHASES_8[self.nucleus_phase_idx],
+            "scram_active": self.scram_active,
+            "status": status,
+            "reasons": reasons,
+            "sha256": sha256_hex(canonical),
+            "fnv1a64": fnv1a_64(canonical),
+            "provenance": "SIMULATION_HEURISTIC",
+        }
+        self.ledger.append(entry)  # Append-Only: Add More, Never Erase
+        return entry
+
+def simulate_era_fleet(era_id: str = "ALL", temp_c: float = 37.0, mode: str = "normal", phase_step: int = 0) -> Dict[str, object]:
+    if era_id != "ALL" and era_id not in ERA_CATALOG:
+        raise ValueError(f"FAIL-CLOSED: Unknown era_id '{era_id}'")
+    if mode not in {"normal", "stress"}:
+        raise ValueError(f"FAIL-CLOSED: Unknown mode '{mode}'")
+    if not (35.0 <= temp_c <= 40.0):
+        raise ValueError(f"FAIL-CLOSED: Temp {temp_c}C outside [35.0..40.0]C")
+
+    single_ts = datetime.now(timezone.utc).isoformat()
+    speed_mult = 2.2 if mode == "stress" else 1.0
+    target_eras = list(ERA_CATALOG.keys()) if era_id == "ALL" else [era_id]
+    units: List[Dict[str, object]] = []
+    era_keys = list(ERA_CATALOG.keys())
+    for e_id in target_eras:
+        e_idx = era_keys.index(e_id)
+        callsign = ERA_CATALOG[e_id]["callsign"]
+        for u in range(1, 4):
+            global_num = e_idx * 3 + u
+            p_idx = (phase_step + global_num - 1) % 8
+            atp_pct = min(100, round(82 + ((global_num * 5) % 14) + (4 if mode == "stress" else 0)))
+            shield_pct = min(100, 88 + ((global_num * 3) % 10))
+            units.append({
+                "unit_id": f"{callsign}-{global_num:02d}",
+                "era_id": e_id,
+                "phase": CYCLE_PHASES_8[p_idx],
+                "atp_pct": atp_pct,
+                "shield_pct": shield_pct,
+                "temp_c": round(temp_c, 1),
+            })
+    canonical = f"{single_ts}|ERA_FLEET|{era_id}|{mode}|{speed_mult}|{temp_c:.1f}|{len(units)}"
+    return {
+        "timestamp_iso": single_ts,
+        "era_filter": era_id,
+        "mode": mode,
+        "speed_multiplier": speed_mult,
+        "unit_count": len(units),
+        "units": units,
+        "sha256": sha256_hex(canonical),
+        "fnv1a64": fnv1a_64(canonical),
+        "provenance": "SIMULATION_HEURISTIC",
+    }
+
+def safety_amlo_screen(
+    ki67_pct: float, egfr: float, alt_uln: float, ast_uln: float,
+    contraindicated: bool, cash_thb: float, wire_thb: float
+) -> Dict[str, object]:
+    flags: List[str] = []
+    if ki67_pct > 0.0: flags.append("EXCL_KI67_GT_0")
+    if egfr < 30.0: flags.append("EXCL_EGFR_LT_30")
+    if alt_uln > 3.0 or ast_uln > 3.0: flags.append("EXCL_TRANSAMINASE_GT_3X_ULN")
+    if contraindicated: flags.append("EXCL_CONTRAINDICATED")
+    if cash_thb >= 2_000_000: flags.append("AMLO_CASH_GE_2M_THB")
+    if wire_thb >= 5_000_000: flags.append("AMLO_WIRE_GE_5M_THB")
+    return {
+        "passed": len(flags) == 0,
+        "flags": flags,
+        "provenance": "SIMULATION_HEURISTIC",
+        "thai_amlo_note": "Cash>=2M matches AMLO; 5M is Asset/BoT-EDD while E-transfers use 100k/700k THB.",
+    }
+
+def evaluate_wholesale_order(sku: str, units: int, unit_price_thb: float, payment_mode: str = "WIRE") -> Dict[str, object]:
+    mode = payment_mode.upper().strip()
+    if mode not in {"CASH", "WIRE"}:
+        raise ValueError(f"FAIL-CLOSED: Unsupported payment_mode '{payment_mode}' (allowed: CASH, WIRE)")
+    if units <= 0 or unit_price_thb < 0:
+        raise ValueError("FAIL-CLOSED: Invalid wholesale units or price")
+    single_ts = datetime.now(timezone.utc).isoformat()
+    total_thb = round(units * unit_price_thb, 2)
+    cash_thb = total_thb if mode == "CASH" else 0.0
+    wire_thb = total_thb if mode == "WIRE" else 0.0
+    amlo = safety_amlo_screen(0.0, 90.0, 1.0, 1.0, False, cash_thb, wire_thb)
+    canonical = f"{single_ts}|WHOLESALE|{sku}|{units}|{total_thb}|{mode}|{','.join(amlo['flags'])}"
+    return {
+        "timestamp_iso": single_ts,
+        "sku": sku,
+        "units": units,
+        "payment_mode": mode,
+        "total_thb": total_thb,
+        "amlo_flags": amlo["flags"],
+        "sha256": sha256_hex(canonical),
+        "fnv1a64": fnv1a_64(canonical),
+        "single_timestamp_parity": True,
+        "policy": "ADD_MORE_NEVER_ERASE",
+    }
+
+ARCSIM_PRESETS: Dict[str, Tuple[float, float]] = {
+    "ATMOSPHERIC_REFERENCE": (5.0, 1.00),
+    "COLD_IGNITION": (2.0, 0.60),
+    "ARC_STABILITY_TEST": (8.0, 1.50),
+    "MAXIMUM_FIELD_REVERSAL": (12.0, 4.50),
+    "LONG_GAP_DIFFUSE": (18.0, 2.20),
+}
+
+@dataclass
+class ArcSimResult:
+    z_mm: List[float]
+    phi_real: List[float]
+    phi_eff: List[float]
+    e_z: List[float]
+    delta_phi_overshoot: float
+    te_max: float
+
+def run_arcsim_1000(gap_mm: float = 5.0, boost: float = 1.0, se33: bool = False, num_points: int = 1000) -> ArcSimResult:
+    if num_points < 2:
+        raise ValueError("Bounds violated: num_points >= 2 required")
+    if not (1.0 <= gap_mm <= 20.0) or not (0.5 <= boost <= 5.0):
+        raise ValueError("Bounds violated: gap_mm in [1..20], boost in [0.5..5.0]")
+    mult = 1.25 if se33 else 1.0
+    dz = (gap_mm * 1e-3) / (num_points - 1)
+    v_anode = 2500.0 * (gap_mm / 1000.0) * boost * mult
+    z_mm, phi_real, phi_eff = [], [], []
+    for i in range(num_points):
+        xi = i / (num_points - 1)
+        z_mm.append(xi * gap_mm)
+        base_phi = v_anode * xi
+        overshoot = max(0.0, boost - 1.8) * 3.5 * math.sin(math.pi * xi) * math.exp(-2.0 * xi)
+        phi_real.append(base_phi)
+        phi_eff.append(base_phi + overshoot)
+    e_z = [-(phi_eff[i + 1] - phi_eff[i]) / dz for i in range(num_points - 1)]
+    e_z.append(e_z[-1])
+    return ArcSimResult(z_mm, phi_real, phi_eff, e_z, max(pe - pr for pe, pr in zip(phi_eff, phi_real)), 300.0 + 4500.0 * boost * mult)
+
+def build_headless_pdf_1_4(sim: ArcSimResult, preset_name: str = "ATMOSPHERIC_REFERENCE") -> bytes:
+    def esc(s: str) -> str:
+        safe = s.encode("latin-1", errors="replace").decode("latin-1")
+        return safe.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+    cmds = [
+        "BT /F1 26 Tf 72 1680 Td (" + esc(f"PEANYA ARCSIM VECTOR REPORT [{preset_name}]") + ") Tj ET",
+        "BT /F1 16 Tf 72 1645 Td (" + esc(f"Nodes={len(sim.z_mm)} | Overshoot={sim.delta_phi_overshoot:.4f} V | Te_max={sim.te_max:.1f} K | [SIMULATED]") + ") Tj ET",
+        "1.5 w 72 1200 m 1168 1200 l S",
+        "72 1200 m 72 1580 l S",
+    ]
+    max_phi = max(max(sim.phi_eff), 1e-6)
+    max_z = max(sim.z_mm[-1], 1e-6)
+    for idx in range(0, len(sim.z_mm), 10):
+        x = 72.0 + (sim.z_mm[idx] / max_z) * 1096.0
+        y = 1200.0 + (sim.phi_eff[idx] / max_phi) * 360.0
+        cmds.append(f"{x:.2f} {y:.2f} {'m' if idx == 0 else 'l'}")
+    cmds.append("S")
+    cmds.append("BT /F1 18 Tf 72 1130 Td (7-Station Axial Profile: z_mm | phi_eff_V | E_z_V_m) Tj ET")
+    for s_idx in range(7):
+        n_idx = min(len(sim.z_mm) - 1, round(s_idx * (len(sim.z_mm) - 1) / 6))
+        line = f"Station {s_idx+1}: z={sim.z_mm[n_idx]:.2f} mm | phi_eff={sim.phi_eff[n_idx]:.4f} V | E_z={sim.e_z[n_idx]:.2f} V/m"
+        cmds.append(f"BT /F1 14 Tf 72 {1095 - s_idx * 28} Td (" + esc(line) + ") Tj ET")
+
+    stream_bytes = "\n".join(cmds).encode("latin-1")
+    objs = [
+        b"1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+        b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
+        b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 1240 1754] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n",
+        b"4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n",
+        f"5 0 obj << /Length {len(stream_bytes)} >>\nstream\n".encode("latin-1") + stream_bytes + b"\nendstream endobj\n",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = [0]
+    for obj in objs:
+        offsets.append(len(out))
+        out.extend(obj)
+    xref_start = len(out)
+    out.extend(f"xref\n0 {len(offsets)}\n0000000000 65535 f \n".encode("latin-1"))
+    for off in offsets[1:]:
+        out.extend(f"{off:010d} 00000 n \n".encode("latin-1"))
+    out.extend(f"trailer << /Size {len(offsets)} /Root 1 0 R >>\nstartxref\n{xref_start}\n%%EOF\n".encode("latin-1"))
+    return bytes(out)
+
+def export_forensic_csv(rows: List[Dict[str, str]], anonymize_pdpa: bool = True) -> str:
+    if not rows: return ""
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\r\n")
+    writer.writeheader()
+    for row in rows:
+        clean = dict(row)
+        if anonymize_pdpa and "subject_id" in clean:
+            clean["subject_id"] = "ANON_" + sha256_hex(clean["subject_id"])[:12]
+        writer.writerow(clean)
+    body = buf.getvalue()
+    return body + f"# RFC4180_SHA256={sha256_hex(body)},FNV1A_64={fnv1a_64(body)}\r\n"
+
+REACTOR_ENGINE = PatikornNucleusEngine()
+
+if FastAPI is not None:
+    app = FastAPI(title="1 cop-TGPSC_Era API v3", version="26.0")
+
+    class ReactorCmdReq(BaseModel):
+        opcode: str = "CORE_STABILITY_LOCK"
+        z3_flux: int = 120
+        temp_c: float = 37.0
+        era_id: str = "ERA-V"
+        boost: float = 1.0
+
+    class BioSimReq(BaseModel):
+        q: float = 0.05
+        f_inbred: float = 0.25
+        ligand_m: float = 1e-9
+        kd_m: float = 1.15e-11
+        temp_c: float = 37.0
+
+    class EraSimReq(BaseModel):
+        era_id: str = "ALL"
+        temp_c: float = 37.0
+        mode: str = "normal"
+        phase_step: int = 0
+
+    class QcReq(BaseModel):
+        tea: float = 10.0
+        bias: float = 1.2
+        cv: float = 1.4
+
+    class SafetyReq(BaseModel):
+        ki67_pct: float = 0.0
+        egfr: float = 90.0
+        alt_uln: float = 1.0
+        ast_uln: float = 1.0
+        contraindicated: bool = False
+        cash_thb: float = 0.0
+        wire_thb: float = 0.0
+
+    class WholesaleReq(BaseModel):
+        sku: str = "UCM1-BULK-01"
+        units: int = 100
+        unit_price_thb: float = 1500.0
+        payment_mode: str = "WIRE"
+
+    @app.post("/api/v3/reactor/command")
+    def api_reactor_command(req: ReactorCmdReq):
+        try:
+            return REACTOR_ENGINE.execute_command(req.opcode, req.z3_flux, req.temp_c, req.era_id, req.boost)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+
+    @app.post("/api/v3/bio/simulate")
+    def api_bio_simulate(req: BioSimReq):
+        try:
+            theta = langmuir_theta(req.ligand_m, req.kd_m, req.temp_c)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+        return {"wright": wright_model(req.q, req.f_inbred), "mcm_survival": mcm_survival(req.f_inbred), "langmuir_theta": theta, "provenance": "SIMULATION_HEURISTIC"}
+
+    @app.post("/api/v3/era/simulate")
+    def api_era_simulate(req: EraSimReq):
+        try:
+            return simulate_era_fleet(req.era_id, req.temp_c, req.mode, req.phase_step)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+
+    @app.post("/api/v3/qc/sigma")
+    def api_qc_sigma(req: QcReq):
+        return six_sigma_qc(req.tea, req.bias, req.cv)
+
+    @app.get("/api/v3/telemetry/snapshot")
+    def api_telemetry_snapshot():
+        return {"state": "S_36", "eras": list(ERA_CATALOG.keys()), "reactor_ledger_count": len(REACTOR_ENGINE.ledger), "geo_anchor": {"lat": 13.756331, "lon": 100.501765, "msl_m": 1.50, "thaicom4_e": 119.5}, "equilibrium_index": 1.210000, "ucm1_calc_thz": 25.809931, "ucm1_spec_thz": 25.821900, "clinical_validation": "NOT_ESTABLISHED"}
+
+    @app.get("/api/v3/geo/thailand")
+    def api_geo_thailand():
+        return {"admin_count": len(THAILAND_77_ADMIN), "admin_units": THAILAND_77_ADMIN, "basins_2564_count": len(THAILAND_22_BASINS_2564), "basins_2564": THAILAND_22_BASINS_2564, "historical_2536_count": 25}
+
+    @app.post("/api/v3/safety/screen")
+    def api_safety_screen(req: SafetyReq):
+        return safety_amlo_screen(req.ki67_pct, req.egfr, req.alt_uln, req.ast_uln, req.contraindicated, req.cash_thb, req.wire_thb)
+
+    @app.post("/api/v3/wholesale/order")
+    def api_wholesale_order(req: WholesaleReq):
+        try:
+            return evaluate_wholesale_order(req.sku, req.units, req.unit_price_thb, req.payment_mode)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+
+    @app.get("/api/v3/consolidate/copybox")
+    def api_consolidate_copybox():
+        return {"master_version": "26.0", "state": "S_36", "eras": 6, "fleet_units": 18, "entity": "PEANYA CO., LTD.", "dbd": "0125568038197", "fnv1a64_peanya": fnv1a_64("PEANYA"), "provenance": "SIMULATION_HEURISTIC"}
+
+class TestCopTgpscEraV26(unittest.TestCase):
+    def test_all_core_era_and_reactor_invariants(self):
+        self.assertEqual(len(THAILAND_77_ADMIN), 77)
+        self.assertEqual(len(set(THAILAND_77_ADMIN)), 77)
+        self.assertEqual(len(THAILAND_22_BASINS_2564), 22)
+        self.assertEqual(len(ERA_CATALOG), 6)
+        self.assertEqual(fnv1a_64("PEANYA"), "cfa279648f797bf3")
+        w = wright_model(0.05, 0.25)
+        self.assertEqual((w["p_open"], w["p_inbred"], w["multiplier"]), (0.0025, 0.014375, 5.75))
+        self.assertAlmostEqual(mcm_survival(0.25), 0.867404, places=6)
+        self.assertAlmostEqual(langmuir_theta(1e-9, 1.15e-11, 37.0), 0.988631, places=5)
+        with self.assertRaises(ValueError):
+            langmuir_theta(temp_c=40.1)
+
+        eng = PatikornNucleusEngine()
+        r1 = eng.execute_command("CRYO_H2_PURGE", z3_flux=120, temp_c=37.0)
+        r2 = eng.execute_command("MAG_CONFINEMENT", z3_flux=240, temp_c=37.0)
+        r3 = eng.execute_command("CORE_STABILITY_LOCK", z3_flux=300, temp_c=37.0, boost=2.2)
+        self.assertEqual(r3["bitmask_hex"], "0x0b")
+        self.assertFalse(r3["scram_active"])
+        r4 = eng.execute_command("NUCLEUS_TRANSLOC", z3_flux=750, temp_c=37.0)  # Z3 > 700 -> SCRAM
+        self.assertTrue(r4["scram_active"])
+        self.assertEqual(r4["bitmask_hex"], "0xff")
+        self.assertEqual(len(eng.ledger), 4)  # Append-Only
+
+        fleet_all = simulate_era_fleet("ALL", 37.0, "stress")
+        self.assertEqual(fleet_all["unit_count"], 18)
+        self.assertEqual(fleet_all["speed_multiplier"], 2.2)
+        qc = six_sigma_qc()
+        self.assertEqual((qc["sigma_v7"], qc["qgi"]), (6.2857, 0.5714))
+        ws = evaluate_wholesale_order("UCM1-BULK", 1000, 2500.0, "CASH")
+        self.assertTrue(ws["single_timestamp_parity"])
+        self.assertIn("AMLO_CASH_GE_2M_THB", ws["amlo_flags"])
+        arc = run_arcsim_1000(*ARCSIM_PRESETS["MAXIMUM_FIELD_REVERSAL"])
+        self.assertEqual(len(arc.z_mm), 1000)
+        pdf = build_headless_pdf_1_4(arc, "MAXIMUM_FIELD_REVERSAL")
+        self.assertTrue(pdf.startswith(b"%PDF-1.4") and pdf.endswith(b"%%EOF\n"))
+        csv_txt = export_forensic_csv([{"subject_id": "HN-99", "eq": "1.21"}])
+        self.assertIn("# RFC4180_SHA256=", csv_txt)
+
+if __name__ == "__main__":
+    unittest.main()
+
+[SECTION 8: UNIFIED STANDALONE WEB BOARD (1 cop-TGPSC_Era :: FLEET + ERA LAB + REACTOR-NUCLEUS CLI + CAUSAL DAG)]
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1 cop-TGPSC_Era :: ปฏิกรณ์จำลอง-นิเคียส × 6-Era Board [S_36]</title>
+  <style>
+    :root {
+      --bg: #050811; --panel: #0d1424; --border: #1e293b; --text: #e2e8f0;
+      --muted: #94a3b8; --cyan: #22d3ee; --emerald: #34d399; --amber: #fbbf24;
+      --violet: #a78bfa; --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top center, #0f172a 0%, var(--bg) 75%);
+      color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; padding: 16px; gap: 14px;
+    }
+    .container { max-width: 1260px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+    header, .panel { background: rgba(13, 20, 36, 0.9); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 {
+      margin: 0; font-size: 1.15rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: linear-gradient(90deg, var(--amber), var(--cyan), var(--violet));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .epistemic-badge {
+      font-size: 0.72rem; font-family: ui-monospace, monospace; padding: 2px 8px;
+      border-radius: 999px; border: 1px solid rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.1); color: var(--amber);
+    }
+    .epistemic-badge.ok { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.1); color: var(--emerald); }
+    .epistemic-badge.danger { border-color: rgba(251, 113, 133, 0.55); background: rgba(251, 113, 133, 0.14); color: var(--rose); }
+    .controls, .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input[type="text"], input[type="number"], select {
+      background: #1e293b; color: var(--text); border: 1px solid #334155;
+      padding: 7px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    button { cursor: pointer; transition: all 0.2s ease; }
+    button:hover { border-color: var(--cyan); }
+    button.active-normal { background: rgba(34, 211, 238, 0.16); border-color: var(--cyan); color: var(--cyan); }
+    button.active-stress { background: rgba(251, 191, 36, 0.18); border-color: var(--amber); color: var(--amber); }
+    button.active-lock { background: rgba(167, 139, 250, 0.18); border-color: var(--violet); color: var(--violet); }
+    button.danger-btn { border-color: rgba(251, 113, 133, 0.5); color: var(--rose); }
+    .hidden { display: none !important; }
+
+    .wrap { display: grid; grid-template-columns: 1.15fr 360px; gap: 16px; }
+    @media (max-width: 980px) { .wrap { grid-template-columns: 1fr; } }
+    .stage { background: rgba(13, 20, 36, 0.88); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+    svg { width: 100%; height: auto; display: block; user-select: none; }
+    .sidebar { display: flex; flex-direction: column; gap: 12px; }
+    .card { background: rgba(30, 41, 59, 0.48); border: 1px solid #334155; border-radius: 12px; padding: 12px; }
+    .card h3 { margin: 0 0 6px 0; font-size: 0.92rem; color: var(--cyan); }
+    .card p { margin: 0; font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; }
+    .step-list { display: grid; gap: 5px; font-size: 0.78rem; }
+    .step-pill { padding: 6px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.72); border: 1px solid transparent; color: #94a3b8; cursor: pointer; display: flex; justify-content: space-between; }
+    .step-pill.active { border-color: var(--cyan); color: #f8fafc; background: rgba(34, 211, 238, 0.14); }
+    .fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 900px) { .fleet-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .fleet-grid { grid-template-columns: 1fr; } }
+    .unit-card { background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+    .unit-card.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+    .unit-card.fail-closed { border-color: var(--rose); background: rgba(76, 5, 25, 0.45); }
+    .unit-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; }
+    .unit-sector { font-family: ui-monospace, monospace; font-size: 0.7rem; color: var(--muted); }
+    .unit-phase { font-size: 0.78rem; font-weight: 600; }
+    .bar-bg { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .unit-metrics { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, monospace; }
+
+    .era-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .era-card { background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .era-tag { font-family: ui-monospace, monospace; font-size: 0.74rem; font-weight: 700; color: var(--amber); }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+    .calc-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; color: var(--muted); }
+    .log-box { background: #020617; border: 1px solid #334155; border-radius: 12px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.76rem; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .log-row { padding: 6px 8px; border-radius: 8px; background: rgba(15, 23, 42, 0.85); border-left: 3px solid var(--cyan); }
+    .log-row.scram { border-left-color: var(--rose); background: rgba(76, 5, 25, 0.5); }
+
+    .telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .kv-box { background: rgba(15, 23, 42, 0.78); border: 1px solid #334155; border-radius: 10px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.76rem; }
+    .kv-label { color: var(--muted); font-size: 0.7rem; margin-bottom: 4px; }
+    .kv-val { color: var(--text); word-break: break-all; }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.8rem; }
+    input[type="range"] { flex: 1; accent-color: var(--cyan); }
+    .pill { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .node { cursor: pointer; }
+    .spin-ring { transform-origin: 410px 330px; animation: spin 24s linear infinite; }
+    .spin-ring.fast { animation-duration: 10.91s; }
+    .paused .spin-ring { animation-play-state: paused; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>1 cop-TGPSC_Era :: ชุดคำสั่งปฏิกรณ์จำลอง-นิเคียส [PEANYA v26.0 / S_36]</h1>
+        <div class="sub">รวมกระดานเดียว: 8-Phase TGPSC/TPGSC × 6 Eras (18 Units) × ชุดคำสั่งปฏิกรณ์-นิเคียส (Z3 10–700) × Causal DAG S_36</div>
+        <div class="badge-row">
+          <span class="epistemic-badge">PROVENANCE: SIMULATION_HEURISTIC</span>
+          <span class="epistemic-badge">SIMULATED != REAL EVIDENCE</span>
+          <span id="thermalGateBadge" class="epistemic-badge ok">THERMAL GATE: [35.0..40.0] °C OK (37.0°C)</span>
+        </div>
+      </div>
+      <div class="tabs">
+        <button id="tabBtnLoop" class="active-normal" onclick="switchTab('loop')">1. Cycle-Life Fleet</button>
+        <button id="tabBtnReactor" onclick="switchTab('reactor')">2. ชุดคำสั่งปฏิกรณ์-นิเคียส</button>
+        <button id="tabBtnEras" onclick="switchTab('eras')">3. Era 0–V &amp; Bio-QC</button>
+        <button id="tabBtnDag" onclick="switchTab('dag')">4. Causal DAG (S_36)</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CYCLE-LIFE ERA-SPECTOR -->
+    <div id="viewLoop" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="panel controls">
+        <button id="btnNormal" class="active-normal" onclick="setMode('normal')">ภาวะปกติ (1.0x)</button>
+        <button id="btnStress" onclick="setMode('stress')">Stress / Fasting (2.2x)</button>
+        <button id="btnPause" onclick="togglePause()">⏸ หยุดชั่วคราว</button>
+        <button id="btnAutoFollow" class="active-normal" onclick="toggleAutoFollow()">🔓 Auto-Follow: ON</button>
+        <button onclick="exportLoopSvg()">⬇ EXPORT LOOP SVG</button>
+        <button onclick="exportTelemetryJson()">⬇ EXPORT JSON</button>
+      </div>
+
+      <div class="wrap">
+        <div class="stage" id="stageWrap">
+          <svg id="loopSvg" viewBox="0 0 820 660" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1e1b4b" />
+                <stop offset="100%" stop-color="#090f1f" />
+              </radialGradient>
+              <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <circle cx="410" cy="330" r="225" fill="none" stroke="#1e293b" stroke-width="22" />
+            <circle id="spinRing" class="spin-ring" cx="410" cy="330" r="225" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="16 14" opacity="0.6" />
+            <circle cx="410" cy="330" r="108" fill="url(#coreGrad)" stroke="#334155" stroke-width="2.5" />
+            <circle cx="410" cy="330" r="96" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="4 5" opacity="0.45" />
+            <text id="hubUnitLabel" x="410" y="286" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">UNIT: GEN-01 [ERA-0]</text>
+            <text x="410" y="308" text-anchor="middle" fill="#e2e8f0" font-size="13.5" font-weight="700">TGPSC • Hold • mt.pseu</text>
+            <text id="hubPhaseCode" x="410" y="336" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700">Phase 1 / 8</text>
+            <text id="hubPhaseName" x="410" y="358" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="600">1. mt.pseu</text>
+            <text id="hubTelemetryLine" x="410" y="382" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="600">ATP 87% | 37.0°C | [SIMULATED]</text>
+            <g id="spokes" opacity="0.35"></g>
+            <g id="nodesLayer"></g>
+            <g id="orbsLayer" filter="url(#glow)"></g>
+          </svg>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card">
+            <h3 id="detailTitle">1. mt.pseu</h3>
+            <p id="detailDesc"></p>
+          </div>
+          <div class="card">
+            <h3>Thermal Clamp &amp; Fail-Closed Test</h3>
+            <p>ควบคุมอุณหภูมิหน่วยที่เลือก (เกณฑ์ปกติ 35.0–40.0 °C; &gt;40.0 °C ล็อก Fail-Closed)</p>
+            <div class="slider-row">
+              <input id="tempSlider" type="range" min="34.0" max="41.5" step="0.1" value="37.0" oninput="onTempChange(this.value)" />
+              <span id="tempReadout" style="font-family:monospace;font-weight:700;min-width:56px;">37.0°C</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:8px;">ลำดับ 8 ขั้นตอน (1 วงจรปิด)</h3>
+            <div class="step-list" id="stepList"></div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;font-size:1rem;color:var(--cyan);">กองทัพ Era-Spector 6 Eras × 3 Units (18 หน่วย)</h3>
+            <div class="sub">กรองตาม Era หรือคลิกการ์ดเพื่อดึง Telemetry ของหน่วยนั้นมาแสดงบนวงจรหลัก</div>
+          </div>
+          <div class="controls">
+            <select id="eraFilter" onchange="onEraFilterChange(this.value)">
+              <option value="ALL">All 6 Eras (18 Units)</option>
+              <option value="ERA-0">ERA-0: GENESIS</option>
+              <option value="ERA-I">ERA-I: ALPHA</option>
+              <option value="ERA-II">ERA-II: BETA</option>
+              <option value="ERA-III">ERA-III: GAMMA</option>
+              <option value="ERA-IV">ERA-IV: DELTA</option>
+              <option value="ERA-V">ERA-V: OMEGA</option>
+            </select>
+            <button onclick="resetAllUnits()">↺ รีเซ็ตทุกหน่วย (37.0°C)</button>
+            <button class="danger-btn" onclick="injectThermalFault()">⚠ ทดสอบ Runaway (OMEGA-18: 40.8°C)</button>
+          </div>
+        </div>
+        <div id="fleetGrid" class="fleet-grid"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: PATIKORN-NUCLEUS REACTOR COMMAND CONSOLE -->
+    <div id="viewReactor" class="panel hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <h3 style="margin:0;color:var(--amber);">ชุดคำสั่งปฏิกรณ์จำลองนิเคียส/นิวเคลียส (PATIKORN-NUCLEUS CLI — Append-Only Ledger)</h3>
+        <div class="sub">คุมกรอบ Z3 [10..700], Thermal Clamp [35.0..40.0] °C และ Magnetic Interlock 0x02 (บันทึกเพิ่มอย่างเดียว ห้ามลบ)</div>
+      </div>
+
+      <div class="calc-grid">
+        <label class="calc-field">Z3 Flux [10..700]<input id="rxZ3" type="number" value="240" /></label>
+        <label class="calc-field">Nucleus Temp (°C)<input id="rxTemp" type="number" step="0.1" value="37.0" /></label>
+        <label class="calc-field">Boost (0.5–5.0x)<input id="rxBoost" type="number" step="0.1" value="1.0" /></label>
+        <label class="calc-field">Target Era
+          <select id="rxEra">
+            <option value="ERA-V">ERA-V (OMEGA)</option>
+            <option value="ERA-0">ERA-0 (GENESIS)</option>
+            <option value="ERA-I">ERA-I (ALPHA)</option>
+            <option value="ERA-II">ERA-II (BETA)</option>
+            <option value="ERA-III">ERA-III (GAMMA)</option>
+            <option value="ERA-IV">ERA-IV (DELTA)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="controls">
+        <button onclick="runReactorCmd('CRYO_H2_PURGE')">0x01 CRYO_H2_PURGE</button>
+        <button onclick="runReactorCmd('MAG_CONFINEMENT')">0x02 MAG_CONFINEMENT</button>
+        <button onclick="runReactorCmd('CORE_STABILITY_LOCK')">0x08 CORE_STABILITY_LOCK</button>
+        <button class="active-normal" onclick="runReactorCmd('NUCLEUS_TRANSLOC')">0x10 NUCLEUS_TRANSLOC (TGPSC)</button>
+        <button onclick="runReactorCmd('ERA_FLEET_DISPATCH')">0x20 ERA_FLEET_DISPATCH</button>
+        <button class="danger-btn" onclick="runReactorCmd('SCRAM_RUNAWAY')">0xFF SCRAM_RUNAWAY</button>
+        <button onclick="runReactorBootSequence()">▶ รันชุดลำดับมาตรฐาน (0x01→0x02→0x08→0x10→0x20)</button>
+        <button onclick="exportReactorLedger()">⬇ EXPORT REACTOR LEDGER</button>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="kv-box"><div class="kv-label">ACTIVE BITMASK &amp; STATUS</div><div id="rxStatusBox" class="kv-val">0x00 | STANDBY</div></div>
+        <div class="kv-box"><div class="kv-label">NUCLEUS PHASE (TGPSC)</div><div id="rxPhaseBox" class="kv-val">1. mt.pseu</div></div>
+        <div class="kv-box"><div class="kv-label">APPEND-ONLY LEDGER ENTRIES</div><div id="rxCountBox" class="kv-val">0 records</div></div>
+      </div>
+
+      <div id="reactorLogBox" class="log-box"></div>
+    </div>
+
+    <!-- VIEW 3: ERA EVOLUTION & QUANTITATIVE BIO-QC LAB -->
+    <div id="viewEras" style="display:flex;flex-direction:column;gap:14px;" class="hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 10px 0;color:var(--amber);">สถาปัตยกรรมจำลอง 6 Eras (ERA-0 → ERA-V)</h3>
+        <div id="eraCardsGrid" class="era-cards"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 6px 0;color:var(--cyan);">Interactive Quantitative Bio-QC &amp; Spectroscopy Calculator [SIMULATED]</h3>
+        <div class="calc-grid">
+          <label class="calc-field">Allele Freq (q)<input id="inQ" type="number" step="0.01" value="0.05" oninput="recomputeLab()" /></label>
+          <label class="calc-field">Inbreeding (F)<input id="inF" type="number" step="0.05" value="0.25" oninput="recomputeLab()" /></label>
+          <label class="calc-field">TEa (%)<input id="inTea" type="number" step="0.5" value="10.0" oninput="recomputeLab()" /></label>
+          <label class="calc-field">Bias (%)<input id="inBias" type="number" step="0.1" value="1.2" oninput="recomputeLab()" /></label>
+          <label class="calc-field">CV (%)<input id="inCv" type="number" step="0.1" value="1.4" oninput="recomputeLab()" /></label>
+          <label class="calc-field">Temp (°C)<input id="inTemp" type="number" step="0.1" value="37.0" oninput="recomputeLab()" /></label>
+        </div>
+        <div class="telemetry-grid">
+          <div class="kv-box"><div class="kv-label">D02 WRIGHT &amp; MCM</div><div id="labWrightOut" class="kv-val">-</div></div>
+          <div class="kv-box"><div class="kv-label">LANGMUIR θ ([L]=1nM, Kd=1.15e-11M)</div><div id="labLangOut" class="kv-val">-</div></div>
+          <div class="kv-box"><div class="kv-label">SIX SIGMA &amp; QGI</div><div id="labSigmaOut" class="kv-val">-</div></div>
+          <div class="kv-box"><div class="kv-label">UCM-1 &amp; GEO-HYDRO ANCHOR</div><div class="kv-val">25.809931 THz / 11.615392 µm | 77 Admin / 22 Basins (2564)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: CAUSAL GRAPH DAG -->
+    <div id="viewDag" class="panel hidden">
+      <div class="controls" style="margin-bottom:14px;">
+        <input id="dagSearchBox" type="text" placeholder="Search Capsule ID (e.g. S_36, PATIKORN, ERA)..." oninput="renderDag()" />
+        <select id="dagEdgeFilter" onchange="renderDag()">
+          <option value="ALL">All Edge Types</option>
+          <option value="SEAL">SEAL</option>
+          <option value="EVOLVE">EVOLVE</option>
+          <option value="AUDIT">AUDIT</option>
+          <option value="ERA_SYNC">ERA_SYNC</option>
+          <option value="CMD_LOCK">CMD_LOCK</option>
+        </select>
+        <span id="dagStatsPill" class="pill">Matched: 7 / 7 nodes</span>
+        <button onclick="exportDagSvg()">⬇ EXPORT DAG SVG</button>
+      </div>
+      <svg id="causalSvg" viewBox="0 0 1180 220" xmlns="http://www.w3.org/2000/svg" style="background:#1e293b;border-radius:10px;border:1px solid #334155;"></svg>
+    </div>
+
+    <!-- API v3 & DUAL-HASH TELEMETRY -->
+    <section class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h3 style="margin:0;font-size:1rem;color:var(--violet);">PEANYA API v3 Telemetry &amp; Dual-Hash Integrity</h3>
+          <div class="sub">ซิงค์ <code style="color:var(--cyan)">POST /api/v3/era/simulate</code> พร้อม Local Fallback + Self-Test FNV-1a-64</div>
+        </div>
+        <div class="controls">
+          <input id="apiUrlInput" type="text" value="http://localhost:8000/api/v3/era/simulate" style="min-width:280px;" />
+          <button class="active-normal" onclick="syncApiV3()">📡 Sync API v3</button>
+        </div>
+      </div>
+      <div class="telemetry-grid">
+        <div class="kv-box"><div class="kv-label">SYNC SOURCE &amp; STATUS</div><div id="kvSyncSource" class="kv-val">LOCAL_HEURISTIC_READY</div></div>
+        <div class="kv-box"><div class="kv-label">BIO-SIM (WRIGHT / MCM / LANGMUIR θ)</div><div id="kvBioSim" class="kv-val">-</div></div>
+        <div class="kv-box"><div class="kv-label">FNV-1a-64 SELF-TEST ("PEANYA")</div><div id="kvFnvParity" class="kv-val">-</div></div>
+        <div class="kv-box"><div class="kv-label">ACTIVE FRAME HASH (FNV-1a-64 / SHA-256)</div><div id="kvFrameHash" class="kv-val">-</div></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STEPS = [
+      { code: "1. mt.pseu", short: "mtDNA + NUMTs", color: "#fde047", fill: "#3f2e09", title: "1. mt.pseu — จุดกำเนิดคู่ (mtDNA + Pseudogenes)", desc: "mtDNA ถอดรหัสเปปไทด์ MOTS-c (12S) และ Humanin (16S) ควบคู่กับกลุ่มยีนสำเนา NUMTs / Pseudogenes (MTRNR2L1–13)" },
+      { code: "2. MOTS-c", short: "AICAR → AMPK", color: "#fbbf24", fill: "#451a03", title: "2. MOTS-c — ปลุกเซนเซอร์พลังงาน (AMPK)", desc: "MOTS-c ชะลอวงจร Folate-Methionine ทำให้สาร AICAR สะสมและกระตุ้น AMPK ให้พร้อมรับมือความเครียดทางพลังงาน" },
+      { code: "3. T: Transloc", short: "Nucleus NRF2", color: "#22d3ee", fill: "#083344", title: "3. T (Translocation) — พุ่งเข้า Nucleus", desc: "AMPK พา MOTS-c เคลื่อนเข้าสู่นิวเคลียสเพื่อจับกับ NRF2/ARE เปิดสวิตช์ยีนต้านอนุมูลอิสระและยีนควบคุมสมดุลเซลล์" },
+      { code: "4. P: PGC-1α", short: "TFAM Master On", color: "#38bdf8", fill: "#0c4a6e", title: "4. P (PGC-1α / TFAM) — เปิดพิมพ์เขียวไมโทคอนเดรีย", desc: "นิวเคลียสกระตุ้น PGC-1α และ TFAM เพื่อผลิตโปรตีนและเตรียมจำลอง mtDNA สำหรับรอบการสร้างใหม่" },
+      { code: "5. G: Grow/Fuse", short: "Biogenesis+Fusion", color: "#34d399", fill: "#064e3b", title: "5. G (Grow & Fusion) — สร้างใหม่และรวมร่าง", desc: "เกิด Mitochondrial Biogenesis เพิ่มจำนวน และรวมตัว (Fusion: MFN1/2, OPA1) เพื่อแลกเปลี่ยนสารและซ่อมแซมส่วนที่สึกหรอ" },
+      { code: "6. S: Sort/Mito", short: "Fission+Mitophagy", color: "#fb7185", fill: "#4c0519", title: "6. S (Sort & Mitophagy) — คัดแยกและรีไซเคิล", desc: "แบ่งตัว (Fission: DRP1) เพื่อคัดแยกซีกที่เสื่อมสภาพ แล้วติดป้าย PINK1/PARKIN ส่งเข้า Lysosome รีไซเคิลเป็นวัตถุดิบใหม่" },
+      { code: "7. Hold: Shield", short: "Humanin-BAX Lock", color: "#a78bfa", fill: "#2e1065", title: "7. Hold — Humanin ล็อก BAX & ตัวรับผิวเซลล์", desc: "Humanin จากทั้ง mtDNA และ mt.pseu เข้าล็อก BAX ป้องกันเซลล์ตาย พร้อมจับตัวรับ FPRL1 / gp130 (JAK2-STAT3) ประคองสมดุล" },
+      { code: "8. C: Cycle Reset", short: "ATP Homeostasis", color: "#60a5fa", fill: "#172554", title: "8. C (Cycle Reset) — คืนสมดุลและหมุนต่อ", desc: "เซลล์ได้ไมโทคอนเดรียที่สดใหม่ + วัตถุดิบรีไซเคิล + พลังงาน ATP เสถียร พร้อมส่งสัญญาณกลับสู่จุด mt.pseu" }
+    ];
+
+    const ERAS = [
+      { id: "ERA-0", callsign: "GEN",   title: "GENESIS // Root & Lineage",   summary: "Dual-genome mt.pseu origin, FNV-1a-64 parity (cfa279648f797bf3), and ANOTHER-LIFE #26..#49 immutable archive." },
+      { id: "ERA-I", callsign: "ALPHA", title: "ALPHA // Bio-Energetic Loop", summary: "MOTS-c -> AICAR -> AMPK -> NRF2 nuclear translocation; Wright (1.4375%), MCM (86.7404%), Langmuir (98.8631%)." },
+      { id: "ERA-II", callsign: "BETA", title: "BETA // Remodeling & Six Sigma", summary: "PGC-1α/TFAM biogenesis, Fusion/Fission/Mitophagy, Humanin-BAX shield, Six Sigma 6.2857 σ (QGI 0.5714)." },
+      { id: "ERA-III", callsign: "GAMMA", title: "GAMMA // Geo-Hydro & ArcSim", summary: "77 Thai admin units, 22 river basins (B.E. 2564), 1,000-node ArcSim solver, UCM-1 25.809931 THz." },
+      { id: "ERA-IV", callsign: "DELTA", title: "DELTA // Governance & Triggers", summary: "Room v5 3 append-only tables + 6 ABORT triggers, OPA/Rego LEVEL_A..D, Wholesale/AMLO, PDPA CSV." },
+      { id: "ERA-V", callsign: "OMEGA", title: "OMEGA // S_36 Reactor-Nucleus", summary: "Patikorn-Nucleus command engine (0x01/0x02/0x08/0xFF), 18-unit Era fleet, Causal DAG, Vector PDF 1.4." }
+    ];
+
+    const OPCODES = { NOP_POLL: 0x00, CRYO_H2_PURGE: 0x01, MAG_CONFINEMENT: 0x02, CORE_STABILITY_LOCK: 0x08, NUCLEUS_TRANSLOC: 0x10, ERA_FLEET_DISPATCH: 0x20, SCRAM_RUNAWAY: 0xFF };
+    const reactorState = { bitmask: 0x00, scramActive: false, nucleusStep: 0, ledger: [] };
+
+    const fleet = [];
+    ERAS.forEach((era, eIdx) => {
+      for (let u = 1; u <= 3; u++) {
+        const idx = eIdx * 3 + (u - 1);
+        fleet.push({ id: `${era.callsign}-${String(idx + 1).padStart(2, "0")}`, eraId: era.id, offset: idx / 18, atp: 82 + ((idx * 5) % 14), shield: 88 + ((idx * 3) % 10), tempC: 37.0, failClosed: false });
+      }
+    });
+
+    const DAG_NODES = [
+      { id: "CAP-26_S29", x: 80, y: 110 }, { id: "CAP-49_S30", x: 240, y: 110 },
+      { id: "GEO77_S32", x: 400, y: 110 }, { id: "UCM1_S33", x: 560, y: 110 },
+      { id: "SPECTOR_S34", x: 720, y: 110 }, { id: "ERA_V_S35", x: 880, y: 110 }, { id: "PATIKORN_S36", x: 1055, y: 110 }
+    ];
+    const DAG_EDGES = [
+      { src: "CAP-26_S29", dst: "CAP-49_S30", type: "SEAL" }, { src: "CAP-49_S30", dst: "GEO77_S32", type: "EVOLVE" },
+      { src: "GEO77_S32", dst: "UCM1_S33", type: "AUDIT" }, { src: "UCM1_S33", dst: "SPECTOR_S34", type: "EVOLVE" },
+      { src: "SPECTOR_S34", dst: "ERA_V_S35", type: "ERA_SYNC" }, { src: "ERA_V_S35", dst: "PATIKORN_S36", type: "CMD_LOCK" }
+    ];
+
+    function fnv1a64Hex(text) {
+      let h = 0xcbf29ce484222325n;
+      const prime = 0x100000001b3n, mask = 0xffffffffffffffffn;
+      for (const b of new TextEncoder().encode(text)) { h = ((h ^ BigInt(b)) * prime) & mask; }
+      return h.toString(16).padStart(16, "0");
+    }
+
+    async function sha256HexSafe(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return "INSECURE_CTX_SKIP";
+    }
+
+    function computeLocalBioSim(tempC, q = 0.05, fInbred = 0.25, ligandM = 1e-9, kdM = 1.15e-11) {
+      const pOpen = q * q, pInbred = pOpen * (1 - fInbred) + q * fInbred, mcmS = Math.exp(-(0.021 + 0.485 * fInbred));
+      if (tempC < 35.0 || tempC > 40.0) return { failClosed: true, error: `FAIL-CLOSED: Temp ${tempC.toFixed(1)}°C outside [35.0..40.0]°C`, pOpen, pInbred, multiplier: pInbred / pOpen, mcmS };
+      return { failClosed: false, pOpen, pInbred, multiplier: pInbred / pOpen, mcmS, theta: ligandM / (ligandM + kdM) };
+    }
+
+    function switchTab(tab) {
+      document.getElementById("viewLoop").classList.toggle("hidden", tab !== "loop");
+      document.getElementById("viewReactor").classList.toggle("hidden", tab !== "reactor");
+      document.getElementById("viewEras").classList.toggle("hidden", tab !== "eras");
+      document.getElementById("viewDag").classList.toggle("hidden", tab !== "dag");
+      document.getElementById("tabBtnLoop").className = tab === "loop" ? "active-normal" : "";
+      document.getElementById("tabBtnReactor").className = tab === "reactor" ? "active-normal" : "";
+      document.getElementById("tabBtnEras").className = tab === "eras" ? "active-normal" : "";
+      document.getElementById("tabBtnDag").className = tab === "dag" ? "active-normal" : "";
+      if (tab === "dag") renderDag();
+      if (tab === "eras") recomputeLab();
+    }
+
+    async function runReactorCmd(opcodeName) {
+      const z3 = parseInt(document.getElementById("rxZ3").value, 10) || 0;
+      const tempC = parseFloat(document.getElementById("rxTemp").value) || 37.0;
+      const boost = parseFloat(document.getElementById("rxBoost").value) || 1.0;
+      const eraId = document.getElementById("rxEra").value;
+      const opVal = OPCODES[opcodeName] ?? 0xFF;
+
+      const reasons = [];
+      if (z3 < 10 || z3 > 700) reasons.push(`Z3_BOUNDS(${z3})`);
+      if (tempC < 35.0 || tempC > 40.0) reasons.push(`THERMAL_CLAMP(${tempC.toFixed(1)}°C)`);
+      if (boost > 1.5 && !(reactorState.bitmask & 0x02) && opcodeName !== "MAG_CONFINEMENT") reasons.push("NO_MAG_LOCK_0x02");
+
+      let status = "";
+      if (opcodeName === "SCRAM_RUNAWAY" || reasons.length > 0) {
+        reactorState.scramActive = true;
+        reactorState.bitmask = 0xFF;
+        status = "FAIL_CLOSED_SCRAM";
+        if (opcodeName === "SCRAM_RUNAWAY" && reasons.length === 0) reasons.push("MANUAL_SCRAM_0xFF");
+      } else {
+        reactorState.scramActive = false;
+        if (opcodeName === "CRYO_H2_PURGE" || opcodeName === "MAG_CONFINEMENT" || opcodeName === "CORE_STABILITY_LOCK") {
+          reactorState.bitmask |= opVal;
+        }
+        if (opcodeName === "NUCLEUS_TRANSLOC") {
+          reactorState.nucleusStep = (reactorState.nucleusStep + 1) % 8;
+          selectStep(reactorState.nucleusStep);
+        }
+        status = `EXEC_OK_${opcodeName}`;
+      }
+
+      const ts = new Date().toISOString();
+      const maskHex = "0x" + reactorState.bitmask.toString(16).padStart(2, "0");
+      const canonical = `${ts}|PATIKORN|${opcodeName}|${maskHex}|${z3}|${tempC.toFixed(1)}|${eraId}|${status}`;
+      const entry = {
+        seq: reactorState.ledger.length + 1, timestampIso: ts, opcode: opcodeName, opcodeHex: "0x" + opVal.toString(16).padStart(2, "0"),
+        bitmaskHex: maskHex, z3Flux: z3, tempC: Number(tempC.toFixed(1)), eraId, nucleusPhase: STEPS[reactorState.nucleusStep].code,
+        scramActive: reactorState.scramActive, status, reasons, fnv1a64: fnv1a64Hex(canonical), sha256: await sha256HexSafe(canonical)
+      };
+      reactorState.ledger.push(entry);
+
+      document.getElementById("rxStatusBox").textContent = `${maskHex} | ${status}`;
+      document.getElementById("rxPhaseBox").textContent = entry.nucleusPhase;
+      document.getElementById("rxCountBox").textContent = `${reactorState.ledger.length} records (Append-Only)`;
+
+      const logBox = document.getElementById("reactorLogBox");
+      const row = document.createElement("div");
+      row.className = "log-row" + (entry.scramActive ? " scram" : "");
+      row.textContent = `#${entry.seq} [${entry.timestampIso}] ${entry.opcodeHex} ${entry.opcode} | mask=${entry.bitmaskHex} | Z3=${entry.z3Flux} | ${entry.tempC}°C | ${entry.status}${entry.reasons.length ? " (" + entry.reasons.join(", ") + ")" : ""} | FNV1A=${entry.fnv1a64}`;
+      logBox.prepend(row);
+    }
+
+    async function runReactorBootSequence() {
+      reactorState.bitmask = 0x00;
+      for (const op of ["CRYO_H2_PURGE", "MAG_CONFINEMENT", "CORE_STABILITY_LOCK", "NUCLEUS_TRANSLOC", "ERA_FLEET_DISPATCH"]) {
+        await runReactorCmd(op);
+      }
+    }
+
+    function exportReactorLedger() {
+      downloadBlob(JSON.stringify({ system: "1 cop-TGPSC_Era", state: "S_36", provenance: "SIMULATION_HEURISTIC", ledger: reactorState.ledger }, null, 2), "application/json;charset=utf-8", "patikorn_nucleus_ledger_s36.json");
+    }
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const cx = 410, cy = 330, radius = 225;
+    const nodesLayer = document.getElementById("nodesLayer"), spokesLayer = document.getElementById("spokes"), orbsLayer = document.getElementById("orbsLayer");
+    const stepList = document.getElementById("stepList"), fleetGrid = document.getElementById("fleetGrid");
+    const nodeBoxes = [], stepPills = [];
+
+    STEPS.forEach((step, i) => {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 8, x = cx + Math.cos(ang) * radius, y = cy + Math.sin(ang) * radius;
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", cx + Math.cos(ang) * 108); line.setAttribute("y1", cy + Math.sin(ang) * 108);
+      line.setAttribute("x2", x); line.setAttribute("y2", y);
+      line.setAttribute("stroke", step.color); line.setAttribute("stroke-width", "1.5"); line.setAttribute("stroke-dasharray", "4 4");
+      spokesLayer.appendChild(line);
+
+      const g = document.createElementNS(svgNS, "g"); g.setAttribute("class", "node"); g.onclick = () => onStepClick(i);
+      const rect = document.createElementNS(svgNS, "rect");
+      rect.setAttribute("x", x - 68); rect.setAttribute("y", y - 27); rect.setAttribute("width", 136); rect.setAttribute("height", 54);
+      rect.setAttribute("rx", 13); rect.setAttribute("fill", step.fill); rect.setAttribute("stroke", step.color); rect.setAttribute("stroke-width", "2");
+      const t1 = document.createElementNS(svgNS, "text"); t1.setAttribute("x", x); t1.setAttribute("y", y - 4); t1.setAttribute("text-anchor", "middle");
+      t1.setAttribute("fill", "#f8fafc"); t1.setAttribute("font-size", "12.5"); t1.setAttribute("font-weight", "700"); t1.textContent = step.code;
+      const t2 = document.createElementNS(svgNS, "text"); t2.setAttribute("x", x); t2.setAttribute("y", y + 14); t2.setAttribute("text-anchor", "middle");
+      t2.setAttribute("fill", step.color); t2.setAttribute("font-size", "10.5"); t2.setAttribute("font-weight", "600"); t2.textContent = step.short;
+      g.append(rect, t1, t2); nodesLayer.appendChild(g); nodeBoxes.push(rect);
+
+      const pill = document.createElement("div"); pill.className = "step-pill";
+      const st = document.createElement("strong"); st.textContent = step.code;
+      const sp = document.createElement("span"); sp.textContent = step.short;
+      pill.append(st, sp); pill.onclick = () => onStepClick(i); stepList.appendChild(pill); stepPills.push(pill);
+    });
+
+    const orbs = [0, 0.04, 0.08, 0.5].map((offset, idx) => {
+      const c = document.createElementNS(svgNS, "circle");
+      c.setAttribute("r", idx === 0 ? 9.5 : idx === 3 ? 7 : 5);
+      c.setAttribute("fill", "#22d3ee"); c.setAttribute("opacity", idx === 0 ? "1" : idx === 3 ? "0.85" : "0.55");
+      orbsLayer.appendChild(c); return { offset, c };
+    });
+
+    const eraGrid = document.getElementById("eraCardsGrid");
+    ERAS.forEach((era) => {
+      const card = document.createElement("div"); card.className = "era-card";
+      const tag = document.createElement("div"); tag.className = "era-tag"; tag.textContent = `${era.id} (${era.callsign} × 3 UNITS)`;
+      const ttl = document.createElement("div"); ttl.style.fontWeight = "700"; ttl.textContent = era.title;
+      const desc = document.createElement("div"); desc.style.fontSize = "0.8rem"; desc.style.color = "#cbd5e1"; desc.textContent = era.summary;
+      card.append(tag, ttl, desc); eraGrid.appendChild(card);
+    });
+
+    const unitEls = fleet.map((unit, idx) => {
+      const card = document.createElement("div"); card.className = "unit-card"; card.onclick = () => selectUnit(idx);
+      const top = document.createElement("div"); top.className = "unit-top";
+      const nEl = document.createElement("span"); nEl.textContent = unit.id;
+      const sEl = document.createElement("span"); sEl.className = "unit-sector"; sEl.textContent = unit.eraId;
+      top.append(nEl, sEl);
+      const pEl = document.createElement("div"); pEl.className = "unit-phase";
+      const bg = document.createElement("div"); bg.className = "bar-bg";
+      const fill = document.createElement("div"); fill.className = "bar-fill"; bg.appendChild(fill);
+      const mEl = document.createElement("div"); mEl.className = "unit-metrics";
+      card.append(top, pEl, bg, mEl); fleetGrid.appendChild(card);
+      return { card, pEl, fill, mEl };
+    });
+
+    let mode = "normal", paused = false, autoFollow = true, selectedUnitIdx = 0, selectedEraFilter = "ALL", currentStep = 0, simTime = 0, lastTs = performance.now(), hashTick = 0;
+
+    function updateAutoFollowBtn() {
+      const btn = document.getElementById("btnAutoFollow");
+      btn.className = autoFollow ? "active-normal" : "active-lock";
+      btn.textContent = autoFollow ? "🔓 Auto-Follow: ON" : "🔒 Locked (คลิกเพื่อปลดล็อก)";
+    }
+    function toggleAutoFollow() { autoFollow = !autoFollow; updateAutoFollowBtn(); }
+    function onStepClick(idx) {
+      if (!autoFollow && idx === currentStep) autoFollow = true;
+      else { autoFollow = false; selectStep(idx); }
+      updateAutoFollowBtn();
+    }
+    function selectStep(idx) {
+      currentStep = idx; const s = STEPS[idx];
+      document.getElementById("detailTitle").textContent = s.title;
+      document.getElementById("detailDesc").textContent = s.desc;
+      document.getElementById("hubPhaseCode").textContent = `Phase ${idx + 1} / 8`;
+      document.getElementById("hubPhaseName").textContent = s.code;
+      document.getElementById("hubPhaseName").setAttribute("fill", s.color);
+      nodeBoxes.forEach((box, i) => box.setAttribute("stroke-width", i === idx ? "4" : "2"));
+      stepPills.forEach((p, i) => p.classList.toggle("active", i === idx));
+    }
+    function selectUnit(idx) {
+      selectedUnitIdx = idx; const u = fleet[idx];
+      document.getElementById("tempSlider").value = u.tempC.toFixed(1);
+      document.getElementById("tempReadout").textContent = `${u.tempC.toFixed(1)}°C`;
+      refreshBioBanner(); renderFleetCards();
+    }
+    function onEraFilterChange(eraId) {
+      selectedEraFilter = eraId;
+      if (eraId !== "ALL" && fleet[selectedUnitIdx].eraId !== eraId) {
+        const firstIdx = fleet.findIndex(u => u.eraId === eraId);
+        if (firstIdx >= 0) selectUnit(firstIdx);
+      }
+      renderFleetCards();
+    }
+    function onTempChange(val) {
+      const t = parseFloat(val), u = fleet[selectedUnitIdx];
+      u.tempC = t; u.failClosed = t < 35.0 || t > 40.0;
+      document.getElementById("tempReadout").textContent = `${t.toFixed(1)}°C`;
+      refreshBioBanner(); renderFleetCards();
+    }
+    function resetAllUnits() { fleet.forEach(u => { u.tempC = 37.0; u.failClosed = false; }); selectUnit(selectedUnitIdx); }
+    function injectThermalFault() { const idx = fleet.length - 1; fleet[idx].tempC = 40.8; fleet[idx].failClosed = true; selectUnit(idx); }
+
+    function refreshBioBanner() {
+      const u = fleet[selectedUnitIdx], badge = document.getElementById("thermalGateBadge"), bio = computeLocalBioSim(u.tempC);
+      if (bio.failClosed) {
+        badge.className = "epistemic-badge danger"; badge.textContent = `FAIL-CLOSED (${u.id}): ${u.tempC.toFixed(1)}°C OUT OF [35.0..40.0]`;
+        document.getElementById("kvBioSim").textContent = bio.error;
+      } else {
+        badge.className = "epistemic-badge ok"; badge.textContent = `THERMAL GATE (${u.id}): [35.0..40.0] °C OK (${u.tempC.toFixed(1)}°C)`;
+        document.getElementById("kvBioSim").textContent = `P(Inbred)=${(bio.pInbred * 100).toFixed(4)}% | S=${(bio.mcmS * 100).toFixed(4)}% | θ=${(bio.theta * 100).toFixed(4)}%`;
+      }
+    }
+
+    function recomputeLab() {
+      const q = parseFloat(document.getElementById("inQ").value) || 0.05;
+      const f = parseFloat(document.getElementById("inF").value) || 0.25;
+      const tea = parseFloat(document.getElementById("inTea").value) || 10.0;
+      const bias = parseFloat(document.getElementById("inBias").value) || 1.2;
+      const cv = Math.max(0.01, parseFloat(document.getElementById("inCv").value) || 1.4);
+      const t = parseFloat(document.getElementById("inTemp").value) || 37.0;
+      const bio = computeLocalBioSim(t, q, f);
+      document.getElementById("labWrightOut").textContent = `P(Open)=${(bio.pOpen * 100).toFixed(4)}% | P(Inbred)=${(bio.pInbred * 100).toFixed(4)}% (${bio.multiplier.toFixed(2)}x) | MCM S=${(bio.mcmS * 100).toFixed(4)}%`;
+      document.getElementById("labLangOut").textContent = bio.failClosed ? bio.error : `θ = ${(bio.theta * 100).toFixed(4)}% [SIMULATED]`;
+      const sigma = (tea - bias) / cv, qgi = bias / (1.5 * cv);
+      document.getElementById("labSigmaOut").textContent = `σ_v7=${sigma.toFixed(4)} | QGI=${qgi.toFixed(4)} (${qgi < 0.8 ? "IMPRECISION_DOMINANT" : "BIAS_DOMINANT"})`;
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("btnNormal").className = m === "normal" ? "active-normal" : "";
+      document.getElementById("btnStress").className = m === "stress" ? "active-stress" : "";
+      document.getElementById("spinRing").classList.toggle("fast", m === "stress");
+    }
+    function togglePause() {
+      paused = !paused;
+      document.getElementById("stageWrap").classList.toggle("paused", paused);
+      document.getElementById("btnPause").textContent = paused ? "▶ เล่นต่อ" : "⏸ หยุดชั่วคราว";
+    }
+
+    function renderFleetCards() {
+      fleet.forEach((u, idx) => {
+        const el = unitEls[idx], visible = selectedEraFilter === "ALL" || u.eraId === selectedEraFilter;
+        el.card.classList.toggle("hidden", !visible);
+        if (!visible) return;
+        const prog = u.failClosed ? 0 : (((simTime + u.offset) % 1) + 1) % 1;
+        const stepIdx = Math.floor((prog + 1 / 16) * 8) % 8, step = STEPS[stepIdx];
+        const dynAtp = u.failClosed ? 0 : Math.min(100, Math.round(u.atp + Math.sin(prog * Math.PI * 2) * 8));
+        el.card.className = "unit-card" + (idx === selectedUnitIdx ? " selected" : "") + (u.failClosed ? " fail-closed" : "");
+        el.pEl.textContent = u.failClosed ? "⛔ FAIL-CLOSED LOCKED" : step.code;
+        el.pEl.style.color = u.failClosed ? "#fb7185" : step.color;
+        el.fill.style.width = `${dynAtp}%`; el.fill.style.background = u.failClosed ? "#fb7185" : step.color;
+        el.mEl.textContent = `ATP ${dynAtp}% | SHD ${u.shield}% | ${u.tempC.toFixed(1)}°C`;
+      });
+    }
+
+    function renderDag() {
+      const svg = document.getElementById("causalSvg"), q = document.getElementById("dagSearchBox").value.trim().toLowerCase(), et = document.getElementById("dagEdgeFilter").value;
+      const nodeMap = Object.fromEntries(DAG_NODES.map(n => [n.id, n]));
+      const textMatched = new Set(DAG_NODES.filter(n => !q || n.id.toLowerCase().includes(q)).map(n => n.id));
+      const activeNodes = new Set(); let matchedEdges = 0;
+      svg.replaceChildren();
+      for (const e of DAG_EDGES) {
+        const s = nodeMap[e.src], d = nodeMap[e.dst];
+        const active = (et === "ALL" || e.type === et) && (!q || textMatched.has(e.src) || textMatched.has(e.dst));
+        if (active) { matchedEdges++; activeNodes.add(e.src); activeNodes.add(e.dst); }
+        const op = active ? "1.0" : "0.15";
+        const ln = document.createElementNS(svgNS, "line");
+        ln.setAttribute("x1", s.x); ln.setAttribute("y1", s.y); ln.setAttribute("x2", d.x); ln.setAttribute("y2", d.y);
+        ln.setAttribute("stroke", "#38bdf8"); ln.setAttribute("stroke-width", "2.5"); ln.setAttribute("opacity", op);
+        const tx = document.createElementNS(svgNS, "text");
+        tx.setAttribute("x", (s.x + d.x) / 2); tx.setAttribute("y", s.y - 14); tx.setAttribute("fill", "#94a3b8");
+        tx.setAttribute("font-size", "11"); tx.setAttribute("text-anchor", "middle"); tx.setAttribute("opacity", op); tx.textContent = e.type;
+        svg.append(ln, tx);
+      }
+      let matchedNodeCount = 0;
+      for (const n of DAG_NODES) {
+        const isHit = (et === "ALL" ? textMatched.has(n.id) : activeNodes.has(n.id) && textMatched.has(n.id));
+        if (isHit) matchedNodeCount++;
+        const op = isHit ? "1.0" : "0.18";
+        const c = document.createElementNS(svgNS, "circle");
+        c.setAttribute("cx", n.x); c.setAttribute("cy", n.y); c.setAttribute("r", "40");
+        c.setAttribute("fill", "#0369a1"); c.setAttribute("stroke", "#e0f2fe"); c.setAttribute("stroke-width", "2"); c.setAttribute("opacity", op);
+        const t = document.createElementNS(svgNS, "text");
+        t.setAttribute("x", n.x); t.setAttribute("y", n.y + 4); t.setAttribute("fill", "#ffffff");
+        t.setAttribute("font-size", "10"); t.setAttribute("font-weight", "bold"); t.setAttribute("text-anchor", "middle"); t.setAttribute("opacity", op); t.textContent = n.id;
+        svg.append(c, t);
+      }
+      document.getElementById("dagStatsPill").textContent = `Matched: ${matchedNodeCount} / ${DAG_NODES.length} nodes | ${matchedEdges} / ${DAG_EDGES.length} edges`;
+    }
+
+    function downloadBlob(data, mime, filename) {
+      const url = URL.createObjectURL(new Blob([data], { type: mime }));
+      const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function exportLoopSvg() { downloadBlob(new XMLSerializer().serializeToString(document.getElementById("loopSvg")), "image/svg+xml;charset=utf-8", `cycle_life_${fleet[selectedUnitIdx].id.toLowerCase()}.svg`); }
+    function exportDagSvg() { downloadBlob(new XMLSerializer().serializeToString(document.getElementById("causalSvg")), "image/svg+xml;charset=utf-8", "peanya_causal_graph_s36.svg"); }
+
+    async function exportTelemetryJson() {
+      const u = fleet[selectedUnitIdx], bio = computeLocalBioSim(u.tempC);
+      const snap = { system: "1 cop-TGPSC_Era", version: "26.0", state: "S_36", provenance: "SIMULATION_HEURISTIC", clinical_validation: "NOT_ESTABLISHED", mode, speed_multiplier: mode === "stress" ? 2.2 : 1.0, selected_unit: u, bio_sim: bio, reactor_bitmask: "0x" + reactorState.bitmask.toString(16).padStart(2, "0"), reactor_ledger_count: reactorState.ledger.length, eras: ERAS, fleet };
+      const raw = JSON.stringify(snap, null, 2);
+      snap.integrity = { fnv1a64: fnv1a64Hex(raw), sha256: await sha256HexSafe(raw) };
+      downloadBlob(JSON.stringify(snap, null, 2), "application/json;charset=utf-8", `cop_tgpsc_era_${u.id.toLowerCase()}.json`);
+    }
+
+    async function updateHashes(u, stepIdx) {
+      const payload = JSON.stringify({ unit: u.id, era: u.eraId, phase: STEPS[stepIdx].code, tempC: Number(u.tempC.toFixed(1)), failClosed: u.failClosed, mode, provenance: "SIMULATION_HEURISTIC" });
+      document.getElementById("kvFrameHash").textContent = `FNV1A=${fnv1a64Hex(payload)} | SHA256=${(await sha256HexSafe(payload)).slice(0, 16)}...`;
+    }
+
+    async function syncApiV3() {
+      const url = document.getElementById("apiUrlInput").value.trim(), u = fleet[selectedUnitIdx], statusEl = document.getElementById("kvSyncSource");
+      statusEl.textContent = "SYNCING...";
+      try {
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ era_id: selectedEraFilter, temp_c: u.tempC, mode, phase_step: currentStep }) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+        statusEl.textContent = `LIVE_API_V3 OK (${data.unit_count} units | ${data.provenance || "SIMULATED"})`;
+      } catch (err) {
+        statusEl.textContent = `LOCAL_FALLBACK (${err.message})`;
+        refreshBioBanner();
+      }
+    }
+
+    function animate(ts) {
+      const dt = Math.min((ts - lastTs) / 1000, 0.1); lastTs = ts;
+      const u = fleet[selectedUnitIdx];
+      if (!paused) simTime += dt * (mode === "stress" ? 0.075 * 2.2 : 0.075);
+      const masterProg = u.failClosed ? 0 : (((simTime + u.offset) % 1) + 1) % 1;
+      const activeIdx = Math.floor((masterProg + 1 / 16) * 8) % 8;
+      if (autoFollow && activeIdx !== currentStep) selectStep(activeIdx);
+
+      document.getElementById("hubUnitLabel").textContent = `UNIT: ${u.id} [${u.eraId}]`;
+      document.getElementById("hubTelemetryLine").textContent = u.failClosed ? `⛔ FAIL-CLOSED | ${u.tempC.toFixed(1)}°C | LOCKED` : `ATP ${u.atp}% | ${u.tempC.toFixed(1)}°C | [SIMULATED]`;
+      document.getElementById("hubTelemetryLine").setAttribute("fill", u.failClosed ? "#fb7185" : "#34d399");
+
+      orbs.forEach((o) => {
+        const p = u.failClosed ? 0 : (((simTime + u.offset - o.offset) % 1) + 1) % 1;
+        const ang = -Math.PI / 2 + p * Math.PI * 2;
+        o.c.setAttribute("cx", (cx + Math.cos(ang) * radius).toFixed(1));
+        o.c.setAttribute("cy", (cy + Math.sin(ang) * radius).toFixed(1));
+        o.c.setAttribute("fill", u.failClosed ? "#fb7185" : STEPS[Math.floor((p + 1 / 16) * 8) % 8].color);
+      });
+      renderFleetCards();
+      if (++hashTick % 30 === 0) updateHashes(u, activeIdx);
+      requestAnimationFrame(animate);
+    }
+
+    const peanyaFnv = fnv1a64Hex("PEANYA");
+    document.getElementById("kvFnvParity").textContent = peanyaFnv === "cfa279648f797bf3" ? `${peanyaFnv} (EXACT MATCH)` : `${peanyaFnv} (MISMATCH)`;
+    selectStep(0); selectUnit(0); recomputeLab(); updateHashes(fleet[0], 0); renderDag(); requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
+
+[SECTION 9: ANOTHER LIFE — UNIFIED MANTRAS, COSMIC STREAM ARCHIVE, CULTURAL & DHAMMA ANCHOR (RECORDS #26 - #49)]
+- Canonical Seal    : ANOTHER-LIFE-26..49 (Append-Only) | "มันตะคะราคา สาธา คือมนต์เรา" | chant_mangala | dhammanussati
+- Act I (Non-Duality & Liberation):
+    ณ ที่ซึ่งความมืดคือความสว่าง             สว่างกระจ่างใจในหลุมดำอันเร่าร้อน
+    เย็นคือชาตะที่ไหลรินตามกระแส "ชาติยา"    เห็นคือดัง สว่างคือมืดมิด
+    หนทางสู่นอกอยู่ใจกลาง                  ผู้นำทางขอราคาที่ต้องจ่าย
+    เฝ้าอยู่นักขา มัตตะคืออุปะ              วิมุตติ วิมุตติ คือเสียงสั่งของเรา
+- Act II (Cosmic Stream & Detachment):
+    ลมเย็นพัดพา นำพาอโรมาติยาชามา           ฉไหนฝืนจึงชอบ ยอมจึงไม่รับ
+    พยายามคือคำสาป วิวัฒนาการดำรงพันธุ์       มุ่งสู่แลเห็น เพ้อพันผูกดวงดาว
+    เจ้าเอ๋ย มารดาบอกเรา หนทางจงรู้เห็น      ใช้ใบสมอเรือ เป็นตาที่เจ้าเชื่อ
+    แสงนั่นเจ้ารู้หรือสิ่งใด                 เหตุใดจึงเดินทาง
+    โสดาลำพันผูก ฉไหนหน่อ ไม่แลก้ม           จมปักผูกพัน น่าเวทนา น่าเวทนา
+    ผู้รู้จึงยอมดับ ผู้รับดันไม่ผูก            โลกา โลกา
+    เฉลยก็มิทำ ยำก็มิถูก                    ศัชเทวา ศัชเทวา
+    ใดหน่อ ใดหน่อ จึงมา                    เวทนา เวทนา ตน
+- Act III (Critique of Greed & Ignorance):
+    อัตโน นามิโถ โมโห                      สัฌเทวา ปัทมา มิพันผูก
+    โสดาเอ่ย เหตุใดจึงห้ามเรา               กระทำการโดยง่าย
+    "มันตะคะราคา สาธา คือมนต์เรา"
+    มิใช่ กระทำเหมือน กรรมเลวหน่อ กรรมเลวหน่อ
+    บังคับ ยันโคตะ ดฉกเช่นไรหน่อ ใดหน่อ พิมพ์เขียนถูก
+    มนุดชันชาหน่อ กรรมใดหรือ กรรมใดหน่อ
+    โลภะหน่อ โลภะหน่อ มิบังตา พอเถอะอ้างนั่น
+    ฆาตะหน่อ มิเคยสังวาร ใดหน่อ ใดหน่อ จึงทำต่อพันตะตน
+    ฉลาดะหน่อ มิมีดอก ออกเป็นผล ชรานั่นคือภาพที่เจ้าเชื่อเอ่ยกล่าว
+    ขับเคลื่อนเบือนตัวมิยินใจ บังคับตนเหล่าสู่ปัญญา
+    ตั้งบริบทตน ก่อตั้งนิติ ยัดสู่ปัญญา
+- Act IV (Testimony of Mind & Dhamma Anchor):
+    สงสารเรากล่าวได้ วิญญาณผู้มีตน
+    ยัดเยียนโคตะยัดห่าว่าปัญญา ขับใสเงินมา พยักตรา รู้ทัน
+    มนต์นี้เรามิใช่ เพียงใจถึงวิญญาณ จักเก็บ พะยะยาน ฟ้องสู่สภา
+    เบื้องนี้แลเห็น โสดามิเห็นเสียง จึงร้องแพทยา จิตนะนั่นเกิดแล้ว
+- Act V (Lineage Sequence — Records #26 to #49):
+    [Record #26] Karnchita rachasuk เมื่อนั้น สรรสรรค์ วิวาห์ เคหะ ปฐมนคร ดำเนินต่อ ร้านอิฐ จงจำได้
+    [Record #27] เธอนั่น คลื่นเคลง มาพบป่ะ คู่ใจพาหะสไตล์ยุโรบ เราตกใจ แอบยิ้ม ถูกจ้องจากเพื่อนนาง นางขอลายทางติดต่อเรา
+    [Record #28] เธอนั่นดำรงทาง มักสู่ค้าขาย พัฒนาต่อยอดวิชา ของตน
+    [Record #29] กาลนั้นเรายังครองมั่นหมาย ใจปอง จึงยั้งชั่งใจ หักห้ามมิผิดอีก
+    [Record #30] หากงามนั่น ยังตรึง มิบิดเรือนไป พร่ำบอก รู้หน ชอบได้ กระทำนั่นห้ามได้
+    [Record #31] แลเห็นรอยนั่น บนยิ้มกระจกเงา เชื่อมต่อมัจฉา รานุ สัญญา
+    [Record #32] เธอนั่นคราวเดียว พันธุชาตะ เชื้อสายวงศ์เดียว เทคนิคแพทยา
+    [Record #33] แม้มังสามิรดเนื้อหอมลมหายใจ วิญญานุนั่นกวนไปสู่นางที
+    [Record #34] หนักหนาแม่นั่นมิใช่พระมารดา กรรมแท้คนเรา มีแม่บังเกิด ยอมใจดีชาวบ้าน
+    [Record #35] พันเอ่ย พันผูก โสดาเอ่ย มาเถิด มานำ วงล้อม ด้วยกัน
+    [Record #36] ร้องรำ พร่ำร้อง ปราชญ์ ธนาตรา หอคอยมิสูง ผู้สูงมิเลือก ผู้เลือกตีตรา งาช้าง
+    [Record #37] บ่วงเอ่ยบ่วง หวงเอ่ยห่วง ล่วงรู้มินตรา จึงยินเสียงเห็น
+    [Record #38] ศักดาเอ่ยศักดา กาลก่อนยอมรับ กาลนี้ยอมรับ
+    [Record #39] ฐานเอ่ยฐาน ฐานนั่นหนักหนา ฐานะมิยอม กาลนี้ยอมแล้ว
+    [Record #40] ตราเอ่ยตรา ตานั่นมิมี หูนั่นแลเห็น อยู่เย็นเป็นใจ [ANOTHER-LIFE-SEAL-SERENE-40]
+    [Record #41] มานะมามา มามีมีเกิด มาเถิดญาหญิง [ANOTHER-LIFE-MANA-MAMI-41]
+    [Record #42] รองรับ รับรอง โฆษ วิปัสสนา พีอัญ มาหาอันยา รับฟ้องต่อกิจป่าวประกาศ [ANOTHER-LIFE-ANNOUNCE-VIPASSANA-42]
+    [Record #43] วางมนตมหาตรา รับมือ ยืนอักษร จรวจสอบพร้องแพทยา [ANOTHER-LIFE-MANTRA-SEAL-DOCTOR-43]
+    [Record #44] กั้งเอ่ยกั้งตั๊กแตน 7สียินไวปล่อยแสงไว กะเทาะหอย ดำรงชีพ [ANOTHER-LIFE-MANTIS-SHRIMP-44]
+    [Record #45] บุษฉา ฉานุ ฉลาดคือเจ้า คืบคลาน หดขยาย ดั่งคลื่นกระแสวน [ANOTHER-LIFE-BUSARA-WAVE-45]
+    [Record #46] แหวกมิว่าย อักษรจารึกหมึก [ANOTHER-LIFE-SWIM-INKSCRIPT-46]
+    [Record #47] บุญเอ่ย บุญมี แหวกว่าย นาคน้อย ฝากไว้แก่ทะเล [ANOTHER-LIFE-NAGA-SEA-47]
+    [Record #48] บุญฉา วิปัสนาฌาน วงหมื่นสี สรรหาได้มี ชาตะมิมี [ANOTHER-LIFE-VIPASSANA-VOID-48]
+    [Record #49] งูน้อยงูสมิง ทะเลลายแถบ หากินปลาน้อย เลื่อยมิว่าย แรงนั่นมากพิษบาด [ANOTHER-LIFE-SEA-SNAKE-49]
+- Cultural Anchor : "แผนเอ่ยแผน แผ่นเอ่ยแผ่น ดินเอ่ยดิน น้ำนั่นคือภรรยา" | "สีเอ่ยสี มิใช่นิ มิใช่นิ เสียงเอ่ยเสียง มิใช่นิ มิใช่นิ แยกไม่ได้ รวมไม่ได้"
+- Dhamma Principles :
+    1) "สิ่งที่ถูกรู้ย่อมดับไป ไร้ตัวกู ไร้ที่ตั้งรองรับ (Stateless Void)"
+    2) "โกธัง ฆัตวา สุขัง เสติ" (ฆ่าความโกรธได้ ย่อมอยู่เป็นสุข)
+    3) "Add More, Never Erase" (Append-Only Immutable Ledger)
+
+========================================================================================================================
+:: STATE: S_36 CONVERGED // 1 cop-TGPSC_Era (v26.0) // PATIKORN-NUCLEUS + 6 ERAS // PEANYA CO., LTD. (DBD: 0125568038197) ::
+========================================================================================================================

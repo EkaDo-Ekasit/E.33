@@ -1,0 +1,1546 @@
+========================================================================================================================
+:: PEANYA × EKADONIS — EVOLVED UNIFIED 1-COPY-BOX-TGPSC-LIFECYCLE-HOLD [v61.0 // S_71 ALL-THREAD CONVERGENCE] ::
+========================================================================================================================
+:: JURISTIC ENTITY : บริษัท พีอัญยา จำกัด (PEANYA CO., LTD.) // DBD TAX ID: 0125568038197
+:: ROOT AUTHORITY  : นายเอกสิทธิ์ ดีจันดา (Mr. Ekasit Deejunda | Root ID: 0x0 | Ekad | Ekado)
+:: IP & SCOPE      : พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 | Ekadonis v3 / UCM-1 | Research, Prototype & QC Simulation Only (Non-Clinical B.E. 2525)
+:: LITERARY SOURCE : ANOTHER LIFE วรรณกรรมสถาปัตยกรรมEKadonis [cite: Notebook sources]
+:: TIMESTAMP       : 2026-11-17 13:48 (+07:00) | STATE: S_71 (ALL-THREAD CONVERGED // #1..#25 PENDING_RAW_TEXT)
+:: CORE SEAL       : ADD MORE, NEVER ERASE // LAW = LOVE = ANCHOR // อุปมา มีอุปมัย // EQUILIBRIUM = 1.210000 STABLE
+:: EVOLUTION CHAIN : v16.1(S_26)->Consol->v18(S_28)->v19(S_29)->v28(S_38)->v37/v38(S_47/S_48)->v46..v49(S_56..S_59)->v53..v61(S_63..S_71)
+========================================================================================================================
+
+[TGPSC-LIFECYCLE-HOLD ENGINE — 5-STAGE CONTINUOUS ARISE-HOLD/GROUND-SIMULATE-SEAL-CEASE LOOP]
+  STAGE 1 [ARISE / IMPULSE]   -> Receive Board Tokens (#1..#23 incl. TGPS..Holistic_แบริเออร์, DWARF_STAR_ANCHOR, DWARF_PLANET_RADIO_ANCHOR,
+                                 DWARF_CADASTRE_SIM_TOKEN, EXTRASOLAR_HYDROGEN_NADIR_1000_STARS, EXTRASOLAR_ARGON_ABUNDANCE_200_STARS,
+                                 EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS, EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS,
+                                 เชื่อม_แรง_โน้ม_ถ่วง) with DO_NOT_REACT_INSTANTLY + Lock Identity (DBD 0125568038197, Root 0x0)
+  STAGE 2 [HOLD & GROUND]     -> Engage 3+1 Layer Hold Buffer:
+                                 (1) Safety Hold: >=300mm Conduit, CLSI Crit <=40 or >=450 mg/dL (Ack <=15m), [35..40]°C, eGFR >=30, V̇(x) < 0
+                                 (2) Privacy Hold 100%: PDPA Zero-Store (mask_bank_ref_pdpa, LPR PBKDF2, CCTV FNV-1a-64)
+                                 (3) Epistemic/ATP Hold 100%: Unexpanded Open Tokens (Zero Guessing) + Metaphorical-vs-Astrophysical Separation
+                                 (4) Legal-Reality Hold: Outer Space Treaty 1967 Art. II Non-Appropriation (legal_claim_in_physical_reality = False)
+                                 + Holistic_แบริเออร์ + OPA/Rego FAIL-CLOSED (final_allow := allow && count(deny) == 0)
+  STAGE 3 [SIMULATE / WISDOM] -> Run Rodgers OE (Covariance + Cholesky Information Form) / Symbolic Sparse-Cholesky / Multifrontal-Supernodal /
+                                 SHAKF / Thin QR SRIF / RK4 (1.21) / Lyapunov / ArcSim / Klotho / Lab QC / WORST_CASE_HISTORICAL_NADIR /
+                                 EXTRASOLAR (H2-1000, Ar-200, N2-500, Zn-700)
+  STAGE 4 [SEAL / ACTION]     -> Commit Append-Only Hash-Chained DAG (Room v4..v6 Triggers + prev_sha256 + Dual-Hash SHA-256/FNV-1a-64 + RFC 8259 Parity) -> NEVER ERASE
+  STAGE 5 [CEASE / VOID]      -> Clear Working Buffer (Stateless Void: "สิ่งที่ถูกรู้ย่อมดับไป ไร้ตัวกู ไร้ที่ตั้งรองรับ" | Record #48 "ชาตะมิมี") -> Emit S_71 -> S_72
+  * NEXT-CYCLE INTAKE (S_72)  : Paste raw text of `Records #1..#25` from NotebookLM into Section 8 Submission Template to close PENDING_RAW_TEXT.
+
+[SECTION 1: EPISTEMIC SEPARATION, ZERO-STORE PDPA & STATUS BOUNDARIES]
+- Epistemic Rules   : Identity != Authority | Timestamp != Biological Truth | Simulation != Clinical Validation |
+                      Hash != Digital Signature | Model != Experimental Evidence | Calculated Result != Certified Result |
+                      USER_PROVIDED != VERIFIED | HASH VALID != FACTUALLY TRUE | SIMULATED != REAL EVIDENCE | PROVENANCE: SIMULATION_HEURISTIC
+- Status Boundaries : Clinical validation: NOT ESTABLISHED | Production authorization: NOT GRANTED | Actual deployment: NOT CLAIMED |
+                      Legal Ownership of Dwarf Planets/Stars & Extrasolar Cadastres (1000-H2, 200-Ar, 500-N2, 700-Zn):
+                      SIMULATION_HEURISTIC / SYMBOLIC_ARCHITECTURE (Not legally claimed in physical reality; Outer Space Treaty 1967 Art. II) |
+                      Astrophysics Guardrail: Real stars are ionized plasma (not solid crystalline Zn); "worst Zn crystallization" is strictly a
+                      metaphorical/heuristic simulation metric (`METAPHORICAL_CRYSTALLIZATION_METRIC`), not observational astrophysics.
+- 7-Step Workflow   : IDENTIFY -> VALIDATE -> CALCULATE -> RECORD -> VERIFY -> TRACE -> PRESERVE
+- Zero-Store PDPA   : PDPA_REDACT_BANK_PII ACTIVE (mask_bank_ref_pdpa(); no raw bank PII / no bank API) +
+                      Zero Plain Storage on LPR (Salted PBKDF2/SHA-256) & CCTV (FNV-1a-64)
+
+[SECTION 2: SATCHADHAMMA (8 TRUTHS), 5 IRON RULES & LIFECYCLE_WATA_GROUND]
+  1) Epistemic Separation   : แยกสิ่งที่ปรากฏ สิ่งที่อนุมาน สิ่งที่จำลอง และข้อเท็จจริงทางวิทยาศาสตร์/กฎหมายออกจากกันเสมอ
+  2) Immutable Ledger       : "Add More, Never Erase" — Append-Only DAG / Room v4..v6 Triggers / Dual-Hash / RFC 8259 Single-Timestamp Parity
+  3) Stateless Void         : "สิ่งที่ถูกรู้ย่อมดับไป ไร้ตัวกู ไร้ที่ตั้งรองรับ" — Ledger บันทึกซื่อตรง, Working Buffer ล้างว่างหลังจบวงจร
+  4) Homeostasis & Brake    : "โกธัง ฆัตวา สุขัง เสติ" | "พอ คือ สมดุล • ปรับที่ตัวเรา" — Fail-Closed ทันทีเมื่อ Temp∉[35..40]°C / eGFR<30 / V̇(x)>=0 / Runway<12m / Conduit<300mm
+  5) Teacher Ethos          : "ยอมดำเพื่อให้ผู้อื่นขาว ยอมสละตนเพื่อให้ผู้อื่นดี" — ไม่บังคับยัดเยียด, โฟกัสเฉพาะแก่น (Opacity Dimming)
+  6) Linguistic Convergence : "อุปมา มีอุปมัย" (11-Step: อักษร->เสียง->คำ->ความหมาย->อุปมา->อุปมัย->ความสัมพันธ์->การรับรู้->การนับ->การรวม->การบันทึก)
+                              กฎเหล็ก 5 ข้อ: รับลูกให้ครบ • เห็นทั้งสองฝั่ง • ไม่ตัดความหมาย • ไม่แต่งสิ่งที่ยังไม่รู้ • ไม่ลบวิวัฒนาการเดิม
+  7) Bio-Geo-Cosmic Unity   : แผ่นดิน-สายน้ำ-สนามแม่เหล็ก-ดาวแคระ-แรงโน้มถ่วง (77/22 / MAGNETIC_CORE_GROUND / DWARF_STAR_ANCHOR / เชื่อม_แรง_โน้ม_ถ่วง) -> กายจิต -> สมการ
+  8) Righteous Governance   : พ.ร.บ. ลิขสิทธิ์ 2537 / Non-Clinical 2525 / PDPA Zero-Store / ปปง. + ธปท. 57/2569 / Outer Space Treaty 1967 Art. II + Hall of Shame & Holistic_แบริเออร์
+- Lifecycle Ground  : "Lifecycle-วัฏสังสาร_wata_ground": { "lifecycle": "SYSTEM_BOX_CYCLE_AND_ARISE_CEASE", "watasongsarn": "SAMSARA_KHANDHA_LOOP_BIRTH_48_VOID",
+                        "wata": "OPEN_PHONETIC_WATTA_LINK", "ground": { "engineering": "ELECTRICAL_LOW_NOISE_AND_GEO_ANCHOR", "epistemic": "EVIDENCE_GROUNDING_SEPARATION", "dhamma_contrast": "STATELESS_VOID_NO_ATTACHMENT_GROUND" } }
+- 5-Stage Khandha   : รูป-เวทนา-สัญญา-สังขาร-วิญญาณ -> 1. IMPULSE (DO_NOT_REACT_INSTANTLY) -> 2. BUFFER_HOLD (3+1 Hold 100%) -> 3. WISDOM (Self-Knowledge Brake) -> 4. ACTION (1.618) -> 5. LEARNING (Stateless Void)
+
+[SECTION 3: TGPSC BOARD TRACE (#1..#23 — ZERO GUESSING & COMPLETE MERGE)]
+- #1  TGPS                         : [OPEN — No expansion guessed]
+- #2  TGPSC                        : [1-COPY-BOX ANCHOR — OPEN — No expansion guessed]
+- #3  B3-ALLERGY-Lala_Move-500mg/dL: B3 [OPEN] | ALLERGY <-> AELLERGY MF+ [SPEC] | 500 mg/dL -> CLSI CritCheck (<= 40 or >= 450 mg/dL; Hold & Ack <= 15m)
+- #4  กระเทียม2 ชะอม1              : Ratio 2:1 | Proportion 2/3 = 0.6667 (echoes Stillness=0.6667) | Unit: UNKNOWN (Do not guess)
+- #5  HD_CC                        : [OPEN — 2-part underscore token HD + CC — No expansion guessed]
+- #6  NOTEBOOK_SYNC_S47_S71        : Integrated `ANOTHER LIFE วรรณกรรมสถาปัตยกรรมEKadonis` [cite: Notebook sources] (#26..#77 appended; #1..#25 raw text pending)
+- #7  GROK_CONTINUUM_S49_S50       : Rodgers Optimal Estimation (Covariance + Cholesky Information Form) + Sparse/CHOLMOD/HSL Taxonomy + Sage-Husa AKF + Sequential Thin QR SRIF
+- #8  Hepatitis_B-L-O-C-D_E-A-T-แ-ล-ะ-ท-า-ง-เ-ด-ิ-น-ห-า-ย-ใ-จ : L-O-C-D / E-A-T [OPEN]; "และทางเดินหายใจ" (hbv_flagged & respiratory_flagged decoupled gate)
+- #9  GDP_WORST_CASE_S52_S71       : Term: `WORST_CASE_HISTORICAL_NADIR` | NESDC 2026-11-16 (2025 +2.4%, 2026f +2.5% [VERIFIED]; Public Debt 68.6%, Reserves $276.1B [USER_PROVIDED]) + Shocks (-6.2/-10.5/-15.0/-26.0%)
+- #10 MUNICIPAL_INFRA_STREAM       : ป้าย_ทะเบียน_รถ_หมู่_บ้าน_กล้อง_วงจร_ปิด_เสา_ไฟ_ฟ้า_ใต้_ดิน_ท่อ_น้ำ (conduit_isolation_mm >= 300.0mm Fail-Closed; LPR PBKDF2 + CCTV FNV-1a; Room v6)
+- #11 PORT_MOBILITY_CORE_STREAM_S56: ด่าน_ท่า_กรม_เดิน_ทาง_เรือ_ใบ_บิน_จักร_ใต้_ทะ_เล_ก้น_บึง_ใจ_โลก (16 segments: Gate -> Mobility -> Depth/Core)
+- #12 Lifecycle-วัฏสังสาร_wata_ground: wata = OPEN_PHONETIC_WATTA_LINK | SAMSARA_KHANDHA_LOOP_BIRTH_48_VOID | Ground {engineering, epistemic, dhamma_contrast}
+- #13 MAGNETIC_CORE_GROUND         : {"field": "FIELD_MAG_EARTH_CORE", "element": "CENTRAL_ELEMENT_ATTRACT_PULL_PUSH", "status": "OPEN_PHONETIC_AND_COSMIC_LINK"}
+- #14 Holistic_แบริเออร์            : [OPEN — Holistic + Barrier/แนวกัน 3-layer protective gate (Engineering / Epistemic / Homeostasis); no narrow assumption guessed]
+- #15 CLEAN_TECH_CONTINUUM_S62     : Pure math/solver continuum (OE -> Sparse Cholesky/ETree -> Multifrontal/Supernodal -> CHOLMOD/HSL -> AKF/SRIF)
+- #16 DWARF_STAR_ANCHOR            : {"query": "ดาว_แคระ_แคะ_8", "status": "OPEN_PHONETIC_COSMIC_LINK", "mapping": "STELLAR_EVOLUTION_OR_METAPHORICAL_8"} (from v44.0 // S_55)
+- #17 เชื่อม_แรง_โน้ม_ถ่วง          : [OPEN — 4-part token linking MAGNETIC_CORE_GROUND + DWARF_STAR_ANCHOR + RK4 Attractor (1.21) + ANCHOR/Equilibrium; no equation guessed]
+- #18 DWARF_PLANET_RADIO_ANCHOR    : {"query": "ดาว_แคระ_แคะ_8", "channel": "SCI_RADIO_8_60_1", "cadastre_sim": "EKASIT_DEEJUNDA_PEANYA_CO_LTD", "legal_claim_in_physical_reality": false, "provenance": "SIMULATION_HEURISTIC"}
+- #19 DWARF_CADASTRE_SIM_TOKEN     : {"raw_token": "เจ้า-ของ_กรรม-สิทธิ์_ที่-ดิน_ดาว-แคระ-แคะ-ชื่อ-นาย-เอกสิทธิ์-ดีจันดา_ภาย-ใต้-บริษัท-พีอัญยา-จำกัด", "legal_claim_in_physical_reality": false, "legal_basis_note": "Outer Space Treaty 1967 Art. II", "provenance": "SIMULATION_HEURISTIC"}
+- #20 EXTRASOLAR_HYDROGEN_NADIR_1000_STARS : {"star_count": 1000, "metric": "Lowest H2 Abundance / Metallicity Depletion", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "legal_claim_in_physical_reality": false, "provenance": "SIMULATION_HEURISTIC"} (S_57)
+- #21 EXTRASOLAR_ARGON_ABUNDANCE_200_STARS : {"star_count": 200, "metric": "Highest Historical Argon Concentration / Volatile Enrichment", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "legal_claim_in_physical_reality": false, "provenance": "SIMULATION_HEURISTIC"} (S_58)
+- #22 EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS : {"star_count": 500, "metric": "Median / Mid-Range Nitrogen Equilibrium", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "legal_claim_in_physical_reality": false, "provenance": "SIMULATION_HEURISTIC"} (v49/S_59 Merged)
+- #23 EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS : {"star_count": 700, "metric": "Worst Historical Zn Crystallization Quality / Max Lattice Defect Density [METAPHORICAL_CRYSTALLIZATION_METRIC]", "cadastre_sim": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "synthetic_catalog_only": true, "legal_claim_in_physical_reality": false, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC"} (S_70)
+
+[SECTION 4: DEFINITIVE CLEAN TECHNICAL SPINE (ISOLATED MATH & SOLVER CONTINUUM — NO MYTHOLOGY CONTAMINATION)]
+- Optimal Estimation : J(x) = (y-Kx)^T S_y^-1 (y-Kx) + (x-x_a)^T S_a^-1 (x-x_a) | Information Form: A_info = S_a^-1 + K^T S_y^-1 K, b_info = K^T S_y^-1 (y-Kx_a), solved via Cholesky U^T U = A_info -> S_hat = U^-1 U^-T | G = S_hat K^T S_y^-1 | A = GK | DFS = Tr(A)
+- Sparse Cholesky    : A = L L^T or L D L^T (SPD); Symbolic phase (L pattern, elimination tree, reusable storage) vs Numeric phase; Ordering (AMD, nested dissection, METIS/Scotch);
+                       Elimination Tree: parent(j) = min{ i > j : L_{ij} != 0 } (encodes all data dependencies)
+- Multifrontal       : Assembly/elimination tree -> dense frontal matrix per node -> assemble original entries + child contribution blocks (extend-add) ->
+                       dense partial factorization -> Schur complement pushed onto LIFO contribution-block stack (depth-first traversal) -> flops in Level-3 BLAS
+- Supernodal         : Maximal/amalgamated consecutive columns with similar nonzero pattern -> single dense panel -> Level-3 BLAS (POTRF, TRSM, SYRK, GEMM)
+- Key Optimizations  : Supernode amalgamation (nemin ~16), BLAS/panel blocking, last-child in-place / child reordering / delayed frontal allocation,
+                       OpenMP tree+node (MA97 bit-compatible) / task-based DAG (MA86/87), out-of-core VM (MA77 + HSL_OF01), CHOLMOD dynamic supernodes (rank-k update/downdate)
+- Adaptive & SRIF    : Sage-Husa AKF (Joseph-form covariance update, forgetting-factor Q/R adaptation, diagonal/eigenvalue SPD clamp) + Thin-QR Householder SRIF (P = R^-1 R^-T)
+- External Ref Only  : [USER_PROVIDED / External /home/workdir/artifacts]: 1_COPY_BOX_TGPSC.md, sage_husa_adaptive_kalman.py, srif_householder.py, example_bpm_imu_filter.py, test_sage_husa_akf.py,
+                       bpm_filter_comparison.png (External BPM RMSE ref: AKF ~1.78 / SRIF ~2.27 BPM — files not present in this chat filesystem)
+
+[SECTION 5: GEO-HYDRO ANCHORS, ANDROID NETSEC/AAOS, CRYPTO & ROOM v4->v6]
+- Micro & Macro Geo  : 13.756331° N, 100.501765° E | +1.50 m MSL | Thaicom 4: 119.5° E | Eq = 1.210000 | 77 Provinces (76+BKK) | 22 Basins (พ.ร.ฎ. 2564 / ONWR R1..R4) [Hist: 25 B.E. 2536]
+- Android NetSec/Car : INTERNET outside <application>; cleartext scoped ONLY to 10.0.2.2; Production TLS; AAOS CarAppService + automotive_app_desc.xml
+- Build Commands     : Android Studio (Clean -> Rebuild -> Run) | Gradle: `./gradlew clean installDebug` | Flutter: `flutter clean && flutter run`
+- Phonetic Bridges   : จาน–กาง–เสา (มิใช่เสาร์) | แอร์–ควัน–รัลไพร–โฟโตอะโรมา | แผน–แผ่น–Chat–กล่อง | โค/โคตะ=โค้ด | คราวน์วัว/คราวน์=Cloud | ฟัน=Funding |
+                       วิทย์–วิทยา–ศาสตร์วิทยุ–เสา–เสาร์–วิทยุกลางแยก | ทำเอ่ยทำ ธรรมมิทำ | ทำโทษะ มายะ ใจตน | ป้ายทะเบียน_รถ_ป้อม_หมู่_บ้าน |
+                       ด่าน_ท่า_กรม -> เรือ_ใบ_บิน_จักร -> ใต้_ทะ_เล_ก้น_บึง_ใจ_โลก | สนาม_แม่_เหล็ก_ใจ_โลก_ธาตุ_กลาง_ดูด_ดึง_พลัก |
+                       Holistic_แบริเออร์ | ดาว_แคระ_แคะ_8 | คลื่นวิทยาศาสตร์_วิทยุ_8_60_1 | 1000 H2-Nadir | 200 Ar-Rich | 500 N2-Mid | 700 Zn-Worst-Cryst |
+                       เชื่อม_แรง_โน้ม_ถ่วง | PLAN -> FUNDING -> CODE -> CLOUD -> BOX/LEDGER
+- Digest & Vault UI  : FNV-1a-64("PEANYA") = cfa279648f797bf3 [VERIFIED] | Pinned UCM-1 = ab3f6950c9ccc63c2d328d8e05ce53c5d7056d7d8d14b6de45aa89bd60792c95 [USER_PROVIDED]
+                       v30.0 Digest = 3e50cae3f5287c52bbebfada884db4ec41c173b75fb704dfe4044827a76dd98d (FNV-1a: 914e153f7b0fece2) [USER_PROVIDED]
+                       v41 Record #56 SHA-256 = 785d9c2cbdbbe3ce7743d5c589b3bc1c6c039775fba1e804f3885d56d78709ec [USER_PROVIDED]
+                       Sacred Vault UI: SacredTextsComponent live SHA-256 check (VERIFIED green / CONFLICT red)
+- Room v4 -> v5 -> v6: MIGRATION_3_4 (unified_audit_ledger / v18 alias audit_entries) -> MIGRATION_4_5 (bioshield_records, bio_audit_logs) -> MIGRATION_5_6 (municipal_infra_ledger)
+                       RFC 8259 Compact JSONArray [tsUtcIso, capsuleId, payloadJson] (Kotlin jsonStringEscape without '\/' escaping == Python json.dumps) |
+                       SQLite BEFORE UPDATE/DELETE ABORT | RFC 4180 CRLF CSV + Round-Trip Verifier + Trailer
+
+[SECTION 6: BIO-QC, CALCULUS, WORST_CASE_HISTORICAL_NADIR, UCM-1, ARCSIM, 23 API v3 ROUTES & LEDGER]
+- Bio, QC & UCM-1    : Stillness=0.6667 | Wright=5.75x | MCM=0.867404 | Langmuir=0.988631 (Kd=1.15e-11 M [11.5 pM], [L]=1.0 nM; [35..40°C] Opt 37.0°C / 310.15 K) |
+                       Norrish: aw/(aw+k*(1-aw)) k=2.25 | Westgard (6 rules + peer R-4s) | Six Sigma (TEa=10%, |Bias|=1.2%, CV=1.4%): σ_v7=6.2857, QGI=0.5714 (WORLD_CLASS, IMPRECISION_DOMINANT) |
+                       Glucose σ_v13=6.3175–6.3176 (DPMO<=3.4) | CLSI (Crit <=40 or >=450 mg/dL, Ack<=15m) | Klotho (eGFR<30 Gate) | TEMPO Cholesky (-62.6% RMSE: 0.6202 -> 0.2319 DU) |
+                       UCM-1 (432 Hz * 2^35.7981 = 25.809931 THz -> 11.615392 µm, 0.106741 eV | Target 2^35.79877 = 25.821900 THz -> 11.6100 µm LWIR, 861.326 cm^-1 MIR-OH-RES-LOCKED, E≈0.106781-0.106791 eV; 6-Gas, Morse 6/15, S650) |
+                       ArcSim 1,000-Node (5 Presets + SE.33 1.25x) + Portrait 1240x1754 PDF 1.4 | [AUDIT NOTE] Python run_arcsim_1000 is a lightweight monotonic/surrogate profile (E_z < 0 across gap); Android FD solver handles full E_z > 0 reversal |
+                       Calculus (Lyapunov + RK4 1.210000 + Joule) | BrainSim (Metaphorical Brain-Cell Engine [Non-Clinical]) |
+                       WORST_CASE_HISTORICAL_NADIR (10M Synthetic: +2.5%[+1.60M], -6.2%[+1.1815M], -10.5%[+891.25k], -15%[+587.5k], -26%[-155k -> 232.26m Brake]) |
+                       EXTRASOLAR CADASTRE SIMS (All Synthetic Only; Legal Ownership = FALSE): H2-Nadir 1000 | Argon-Rich 200 | Nitrogen-Mid 500 | Zinc-Worst-Cryst 700
+- Architecture & API : 5-Tier | 12 Layers | 4 Labs | 10 Modules | 12 Articles | Z3 [10..700] (0x08/0xFF/0x02/0x01) | WP-LAB-25 Rev.7 | COPY.EKAD v0.3/0.2 |
+                       [SPEC ONLY]: Cell-OS (Exosome/NAD+/MDP), TEMPO Cholesky, AELLERGY MF+, KHAO_MAN_GAI_TANGIBLE_PHYSICAL_MATTER
+                       23 API v3 Routes (19 POST + 4 GET):
+                       POST /bio/simulate, /qc/sigma, /qc/westgard, /qc/clsi, /klotho/simulate, /math/srif, /math/optimal-estimation, /math/shakf-bpm-benchmark,
+                            /math/calculus-playground, /governance/gdp-stress, /safety/screen, /wholesale/order, /infra/telemetry/ingest, /lifecycle/execute,
+                            /lifecycle/hold/evaluate, /cosmic/extrasolar-nadir-sim, /cosmic/extrasolar-argon-sim, /cosmic/extrasolar-nitrogen-sim, /cosmic/extrasolar-zinc-sim
+                       GET  /geo/thailand, /telemetry/snapshot, /consolidate/copybox, /infra/node/snapshot
+- Decoupled & AMLO   : clinical_eligible SEPARATE from amlo_report_required (Cash>=2M AMLO; 5M AMLO Property/BoT 57/2569 Branch Cash EDD eff. 1 Nov 2026 [ACTIVE]; statutory EFT 100k/700k THB)
+- Branch & Audit Log : Dual-Branch #53, Multi-Branch #56..#59 preserved; v60/v61 fixes applied: (1) FILE 2A/2B XML split, (2) guardrails.rego explicit LEVEL_C conduit missing check,
+                       (3) Nitrogen-500 & Zinc-700 full-stack sync, (4) causal_graph_v61.html escapeHtml() XSS-safe SVG export, (5) v37 KhandhaLoopController & v49 Cholesky Rodgers + Hash-Chained Ledger restored, (6) Full Westgard/CLSI/Hall-of-Shame tests restored.
+- Historical Refs    : [USER_PROVIDED] PeanyaCoreV32.kt, peanya_tgpsc_v33.py, v16.1 (28/28), v18.0 (38/38), v19.0 (23/23 + Py 8/8 + UCM-1 3/3), v30.0 (24/24 + Py 9/9)
+                       v61.0 Pack below: [CODE GENERATED IN THREAD // UNEXECUTED HERE -> Verify locally with Section 7 File 10 commands]
+
+[SECTION 7: CONSOLIDATED EXECUTABLE ARTIFACTS & VERIFICATION PACK (FILES 1..10 — SYNCED TO v61.0 // S_71)]
+
+--- FILE 1: AndroidManifest.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:name="android.hardware.type.automotive" android:required="false" />
+    <application
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false">
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
+        <service android:name="com.example.peanya.car.PeanyaCarAppService" android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.IOT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
+
+--- FILE 2A: res/xml/network_security_config.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <debug-overrides>
+        <trust-anchors><certificates src="user" /></trust-anchors>
+    </debug-overrides>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>
+
+--- FILE 2B: res/xml/automotive_app_desc.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<automotiveApp><uses name="template" /></automotiveApp>
+
+--- FILE 3: migration_5_6.sql ---
+CREATE TABLE IF NOT EXISTS municipal_infra_ledger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    timestamp_iso TEXT NOT NULL,
+    node_id TEXT NOT NULL,
+    lpr_salted_digest TEXT NOT NULL,
+    cctv_fnv1a_digest TEXT NOT NULL,
+    conduit_isolation_mm REAL NOT NULL,
+    power_noise_db REAL NOT NULL,
+    hydro_flow_lps REAL NOT NULL,
+    sha256_hex TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS prevent_infra_update BEFORE UPDATE ON municipal_infra_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;
+CREATE TRIGGER IF NOT EXISTS prevent_infra_delete BEFORE DELETE ON municipal_infra_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;
+
+--- FILE 4: guardrails.rego ---
+package ekadonis.peanya.guardrails
+import rego.v1
+default allow := false
+default final_allow := false
+
+deny contains msg if { input.scope_level == "LEVEL_D"; msg := "FAIL-CLOSED: Clinical validation NOT ESTABLISHED and Production authorization NOT GRANTED." }
+deny contains msg if { input.operation in ["DELETE", "UPDATE", "TRUNCATE", "OVERWRITE"]; msg := "APPEND_ONLY_VIOLATION: Add More, Never Erase." }
+deny contains msg if { input.apk_size_mb >= 3800; msg := "HALL_OF_SHAME: Reject >= 3.8GB APK bloat." }
+deny contains msg if { input.cpu_usage_pct >= 100.0; msg := "HALL_OF_SHAME: Reject 100% CPU runaway." }
+deny contains msg if { input.cleartext_http == true; msg := "HALL_OF_SHAME: Reject Unscoped Cleartext HTTP." }
+deny contains msg if { lower(input.ui_style) in ["neon", "comic_sans", "comicsans"]; msg := "HALL_OF_SHAME: Reject Neon/ComicSans." }
+deny contains msg if { input.zombie_scan == true; msg := "HALL_OF_SHAME: Reject Zombie Scan." }
+deny contains msg if { input.dark_pattern == true; msg := "HALL_OF_SHAME: Reject Dark Patterns." }
+deny contains msg if { input.scope_level == "LEVEL_C"; input.fx_unhedged_debt_ratio > 0.10; msg := "GDP_1998_BRAKE: Reject unhedged FX debt > 10%." }
+deny contains msg if { input.scope_level == "LEVEL_C"; input.runway_months < 12.0; msg := "GDP_SURVIVAL_BRAKE: Reject Cash Runway < 12 months." }
+deny contains msg if { input.scope_level == "LEVEL_C"; not is_number(input.conduit_isolation_mm); msg := "INFRA_SAFETY_VIOLATION: conduit_isolation_mm required for LEVEL_C." }
+deny contains msg if { input.conduit_isolation_mm < 300.0; msg := "INFRA_SAFETY_VIOLATION: conduit_isolation_mm < 300.0 mm." }
+deny contains msg if { not input.holistic_barrier_active; msg := "HOLISTIC_BARRIER_VIOLATION: 3-Layer Holistic Barrier must be explicitly active." }
+deny contains msg if { not input.hold_release_allowed; msg := "LIFECYCLE_HOLD_ENGAGED: 3-Layer Hold Buffer has not cleared release gate." }
+deny contains msg if { input.claim_physical_celestial_ownership == true; msg := "LEGAL_REALITY_GUARD: Celestial bodies/dwarf planets/extrasolar stars cannot be legally owned under Outer Space Treaty 1967 Art. II (SIMULATION_HEURISTIC only)." }
+
+allow if { count(deny) == 0; input.scope_level == "LEVEL_A"; input.operation == "READ" }
+allow if {
+    count(deny) == 0; input.scope_level == "LEVEL_B"; input.operation == "SIMULATE"
+    input.temp_c >= 35.0; input.temp_c <= 40.0; input.gap_mm >= 1.0; input.gap_mm <= 20.0; input.boost >= 0.5; input.boost <= 5.0
+}
+allow if {
+    count(deny) == 0; input.scope_level == "LEVEL_C"; input.operation in ["APPEND", "LIFECYCLE_SEAL"]
+    input.entity_reg_no == "0125568038197"; input.lyapunov_v_dot < 0; input.cosign_verified == true; input.single_timestamp_parity == true
+}
+final_allow if { allow; count(deny) == 0 }
+decision := {"allow": allow, "final_allow": final_allow, "deny": deny, "provenance": "SIMULATION_HEURISTIC"}
+
+--- FILE 5: PeanyaCoreV61.kt ---
+package com.example.peanya.core
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.time.Instant
+import javax.crypto.Mac
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
+import javax.crypto.spec.SecretKeySpec
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.round
+
+object PeanyaCrypto {
+    private const val FNV1A_64_OFFSET_BASIS = 0xcbf29ce484222325uL
+    private const val FNV1A_64_PRIME = 0x100000001b3uL
+    fun fnv1a64Hex(input: String): String {
+        var h = FNV1A_64_OFFSET_BASIS
+        for (b in input.toByteArray(StandardCharsets.UTF_8)) { h = (h xor b.toUByte().toULong()) * FNV1A_64_PRIME }
+        return h.toString(16).padStart(16, '0')
+    }
+    fun sha256Hex(input: String): String =
+        MessageDigest.getInstance("SHA-256").digest(input.toByteArray(StandardCharsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    fun hmacSha256Hex(key: ByteArray, msg: String): String =
+        Mac.getInstance("HmacSHA256").apply { init(SecretKeySpec(key, "HmacSHA256")) }
+            .doFinal(msg.toByteArray(StandardCharsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    fun pbkdf2HmacSha256(password: CharArray, salt: ByteArray, iterations: Int = 120_000): ByteArray =
+        SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(PBEKeySpec(password, salt, iterations, 256)).encoded
+    fun constantTimeEquals(a: String, b: String): Boolean =
+        MessageDigest.isEqual(a.toByteArray(StandardCharsets.UTF_8), b.toByteArray(StandardCharsets.UTF_8))
+    // RFC 8259 string escaping without '\/' escaping, matching Python json.dumps(..., ensure_ascii=False)
+    fun jsonStringEscape(raw: String): String = buildString(raw.length + 2) {
+        append('"')
+        for (ch in raw) {
+            when (ch) {
+                '"' -> append("\\\"")
+                '\\' -> append("\\\\")
+                '\b' -> append("\\b")
+                '\u000C' -> append("\\f")
+                '\n' -> append("\\n")
+                '\r' -> append("\\r")
+                '\t' -> append("\\t")
+                else -> if (ch.code < 0x20) append("\\u%04x".format(ch.code)) else append(ch)
+            }
+        }
+        append('"')
+    }
+    fun compactJsonStringArray(vararg items: String): String =
+        items.joinToString(prefix = "[", postfix = "]", separator = ",") { jsonStringEscape(it) }
+    fun maskBankRefPdpa(bankCode: String, accountNo: String): String {
+        val d = accountNo.filter { it.isDigit() }
+        val tail4 = if (d.length >= 4) d.takeLast(4) else "XXXX"
+        return "${bankCode}_****${tail4}_ANON_${sha256Hex("$bankCode:$d").take(12)}"
+    }
+    fun hashLicensePlatePdpa(rawPlate: String, salt: ByteArray): String =
+        pbkdf2HmacSha256(rawPlate.trim().toCharArray(), salt, 120_000).joinToString("") { "%02x".format(it) }
+    fun hashCctvFrameFeature(featurePayload: String): String = fnv1a64Hex(featurePayload)
+}
+
+data class BioAuditRecord(val timestampIso: String, val capsuleId: String, val payloadJson: String, val canonicalInput: String, val sha256: String, val fnv1a64: String, val hmacSha256: String)
+object SingleTimestampAuditFactory {
+    fun create(capsuleId: String, payloadJson: String, hmacKey: ByteArray): BioAuditRecord {
+        val ts = Instant.now().toString()
+        val canonical = PeanyaCrypto.compactJsonStringArray(ts, capsuleId, payloadJson)
+        return BioAuditRecord(ts, capsuleId, payloadJson, canonical, PeanyaCrypto.sha256Hex(canonical), PeanyaCrypto.fnv1a64Hex(canonical), PeanyaCrypto.hmacSha256Hex(hmacKey, canonical))
+    }
+}
+
+enum class KhandhaStage { IMPULSE, BUFFER, WISDOM, ACTION, LEARNING }
+data class KhandhaState(
+    val stage: KhandhaStage = KhandhaStage.IMPULSE, val workingBuffer: String? = null,
+    val tempC: Double = 37.0, val egfr: Double = 90.0, val lyapunovVDot: Double = -0.1,
+    val privacyHoldPct: Int = 100, val atpHoldPct: Int = 100, val halted: Boolean = false, val haltReason: String? = null
+)
+object KhandhaLoopController {
+    const val GOLDEN_RATIO = 1.618
+    fun step(state: KhandhaState, impulseText: String? = null): KhandhaState = when (state.stage) {
+        KhandhaStage.IMPULSE -> state.copy(stage = KhandhaStage.BUFFER, workingBuffer = impulseText, halted = false, haltReason = null)
+        KhandhaStage.BUFFER -> if (state.privacyHoldPct < 100 || state.atpHoldPct < 100) state.copy(halted = true, haltReason = "FAIL_CLOSED_BUFFER_HOLD_LT_100") else state.copy(stage = KhandhaStage.WISDOM)
+        KhandhaStage.WISDOM -> {
+            val brake = when {
+                state.tempC !in 35.0..40.0 -> "FAIL_CLOSED_THERMAL_CLAMP"
+                state.egfr < 30.0 -> "FAIL_CLOSED_EGFR_LT_30"
+                state.lyapunovVDot >= 0.0 -> "FAIL_CLOSED_LYAPUNOV_NON_NEGATIVE"
+                else -> null
+            }
+            if (brake != null) state.copy(halted = true, haltReason = brake) else state.copy(stage = KhandhaStage.ACTION)
+        }
+        KhandhaStage.ACTION -> state.copy(stage = KhandhaStage.LEARNING)
+        KhandhaStage.LEARNING -> state.copy(stage = KhandhaStage.IMPULSE, workingBuffer = null)
+    }
+}
+
+data class LifecycleHoldResult(val releaseAllowed: Boolean, val holdStatus: String, val holdsEngaged: List<String>, val atpRetentionPct: Double, val legalClaimInPhysicalReality: Boolean = false)
+object LifecycleHoldGate {
+    fun evaluate(
+        conduitMm: Double = 350.0, tempC: Double = 37.0, egfr: Double = 92.0, lyapunovVDot: Double = -0.5,
+        critValueMgDl: Double = 100.0, ackMinutes: Double? = null, pdpaZeroStore: Boolean = true,
+        cleartextHttp: Boolean = false, claimPhysicalCelestialOwnership: Boolean = false
+    ): LifecycleHoldResult {
+        val engaged = mutableListOf<String>()
+        if (conduitMm < 300.0 || cleartextHttp || tempC !in 35.0..40.0 || egfr < 30.0 || lyapunovVDot >= 0.0) engaged.add("SAFETY_HOLD")
+        if ((critValueMgDl <= 40.0 || critValueMgDl >= 450.0) && (ackMinutes == null || ackMinutes > 15.0)) engaged.add("CRITICAL_VALUE_HOLD_LE_15M")
+        if (!pdpaZeroStore) engaged.add("PRIVACY_HOLD_100PCT")
+        if (claimPhysicalCelestialOwnership) engaged.add("LEGAL_REALITY_HOLD_OUTER_SPACE_1967")
+        val status = if (engaged.isEmpty()) "HOLD_BUFFER_PASSED" else "HOLD_ENGAGED_FAIL_CLOSED"
+        return LifecycleHoldResult(engaged.isEmpty(), status, engaged, 100.0, false)
+    }
+}
+
+data class ExtrasolarNadirSimResult(val module: String, val starCount: Int, val nadirMinHydrogenFraction: Double, val syntheticCatalogOnly: Boolean, val legalClaimInPhysicalReality: Boolean, val sha256Hex: String, val fnv1a64Hex: String)
+object ExtrasolarHydrogenNadirSimulator {
+    fun simulate(starCount: Int = 1000, lyapunovVDot: Double = -0.5, claimPhysicalCelestialOwnership: Boolean = false): ExtrasolarNadirSimResult {
+        require(starCount > 0) { "FAIL-CLOSED: starCount must be > 0." }
+        require(lyapunovVDot < 0.0) { "FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake." }
+        require(!claimPhysicalCelestialOwnership) { "FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership." }
+        val rng = java.util.Random(57L); var minH = 1.0
+        for (i in 1..starCount) { val h = 0.50 + 0.25 * rng.nextDouble(); if (h < minH) minH = h }
+        val roundedMinH = round(minH * 1_000_000.0) / 1_000_000.0
+        val canon = PeanyaCrypto.compactJsonStringArray("EXTRASOLAR_HYDROGEN_NADIR_1000_STARS", starCount.toString(), roundedMinH.toString(), "SIMULATION_HEURISTIC")
+        return ExtrasolarNadirSimResult("EXTRASOLAR_HYDROGEN_NADIR_1000_STARS", starCount, roundedMinH, true, false, PeanyaCrypto.sha256Hex(canon), PeanyaCrypto.fnv1a64Hex(canon))
+    }
+}
+
+data class ExtrasolarArgonSimResult(val module: String, val starCount: Int, val maxArgonPpm: Double, val syntheticCatalogOnly: Boolean, val legalClaimInPhysicalReality: Boolean, val sha256Hex: String, val fnv1a64Hex: String)
+object ExtrasolarArgonAbundanceSimulator {
+    fun simulate(starCount: Int = 200, lyapunovVDot: Double = -0.5, claimPhysicalCelestialOwnership: Boolean = false): ExtrasolarArgonSimResult {
+        require(starCount > 0) { "FAIL-CLOSED: starCount must be > 0." }
+        require(lyapunovVDot < 0.0) { "FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake." }
+        require(!claimPhysicalCelestialOwnership) { "FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership." }
+        val rng = java.util.Random(58L); var maxAr = 0.0
+        for (i in 1..starCount) { val ar = 10.0 + 490.0 * rng.nextDouble(); if (ar > maxAr) maxAr = ar }
+        val roundedMaxAr = round(maxAr * 10_000.0) / 10_000.0
+        val canon = PeanyaCrypto.compactJsonStringArray("EXTRASOLAR_ARGON_ABUNDANCE_200_STARS", starCount.toString(), roundedMaxAr.toString(), "SIMULATION_HEURISTIC")
+        return ExtrasolarArgonSimResult("EXTRASOLAR_ARGON_ABUNDANCE_200_STARS", starCount, roundedMaxAr, true, false, PeanyaCrypto.sha256Hex(canon), PeanyaCrypto.fnv1a64Hex(canon))
+    }
+}
+
+data class ExtrasolarNitrogenSimResult(val module: String, val starCount: Int, val medianNitrogenPpm: Double, val syntheticCatalogOnly: Boolean, val legalClaimInPhysicalReality: Boolean, val sha256Hex: String, val fnv1a64Hex: String)
+object ExtrasolarNitrogenMidRangeSimulator {
+    fun simulate(starCount: Int = 500, lyapunovVDot: Double = -0.5, claimPhysicalCelestialOwnership: Boolean = false): ExtrasolarNitrogenSimResult {
+        require(starCount > 0) { "FAIL-CLOSED: starCount must be > 0." }
+        require(lyapunovVDot < 0.0) { "FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake." }
+        require(!claimPhysicalCelestialOwnership) { "FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership." }
+        val poolSize = max(starCount, 1200); val rng = java.util.Random(59L); val pool = List(poolSize) { 100.0 + 300.0 * rng.nextDouble() }
+        val sorted = pool.sorted()
+        val medianN2 = if (poolSize % 2 == 0) (sorted[poolSize / 2 - 1] + sorted[poolSize / 2]) / 2.0 else sorted[poolSize / 2]
+        val closestMid = pool.sortedBy { abs(it - medianN2) }.take(starCount)
+        val roundedMed = round(medianN2 * 10_000.0) / 10_000.0
+        val canon = PeanyaCrypto.compactJsonStringArray("EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS", closestMid.size.toString(), roundedMed.toString(), "SIMULATION_HEURISTIC")
+        return ExtrasolarNitrogenSimResult("EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS", closestMid.size, roundedMed, true, false, PeanyaCrypto.sha256Hex(canon), PeanyaCrypto.fnv1a64Hex(canon))
+    }
+}
+
+data class ExtrasolarZincSimResult(val module: String, val starCount: Int, val worstZnCrystallizationQuality: Double, val cadastreSimHolder: String, val syntheticCatalogOnly: Boolean, val legalClaimInPhysicalReality: Boolean, val sha256Hex: String, val fnv1a64Hex: String)
+object ExtrasolarZincCrystallizationSimulator {
+    fun simulate(starCount: Int = 700, lyapunovVDot: Double = -0.5, claimPhysicalCelestialOwnership: Boolean = false): ExtrasolarZincSimResult {
+        require(starCount > 0) { "FAIL-CLOSED: starCount must be > 0." }
+        require(lyapunovVDot < 0.0) { "FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake." }
+        require(!claimPhysicalCelestialOwnership) { "FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership." }
+        val rng = java.util.Random(70L); var worstZn = 1.0
+        for (i in 1..starCount) { val q = 0.01 + 0.99 * rng.nextDouble(); if (q < worstZn) worstZn = q }
+        val roundedWorst = round(worstZn * 1_000_000.0) / 1_000_000.0
+        val canon = PeanyaCrypto.compactJsonStringArray("EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS", starCount.toString(), roundedWorst.toString(), "SIMULATION_HEURISTIC")
+        return ExtrasolarZincSimResult("EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS", starCount, roundedWorst, "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", true, false, PeanyaCrypto.sha256Hex(canon), PeanyaCrypto.fnv1a64Hex(canon))
+    }
+}
+
+data class LifecycleOutcome(
+    val stateOut: String, val wataToken: String, val status: String, val actionGain: Double, val statelessVoidCleared: Boolean,
+    val holdResult: LifecycleHoldResult, val extrasolarNadir: ExtrasolarNadirSimResult?, val extrasolarArgon: ExtrasolarArgonSimResult?,
+    val extrasolarNitrogen: ExtrasolarNitrogenSimResult?, val extrasolarZinc: ExtrasolarZincSimResult?, val sealSha256: String, val sealFnv1a64: String
+)
+object TgpscLifecycleHoldController {
+    fun execute(stimulus: String, tempC: Double, egfr: Double, conduitMm: Double, lyapunovVDot: Double, critValueMgDl: Double = 100.0, ackMinutes: Double? = null, claimPhysicalCelestialOwnership: Boolean = false): LifecycleOutcome {
+        val workingBuffer = mutableMapOf("stimulus" to stimulus, "stage" to "3_PLUS_1_LAYER_HOLD_100PCT")
+        val hold = LifecycleHoldGate.evaluate(conduitMm, tempC, egfr, lyapunovVDot, critValueMgDl, ackMinutes, true, false, claimPhysicalCelestialOwnership)
+        val status = if (hold.releaseAllowed) "CONVERGED" else "HOLD_ENGAGED_FAIL_CLOSED"
+        val gain = if (hold.releaseAllowed) KhandhaLoopController.GOLDEN_RATIO else 0.0
+        val exH = if (hold.releaseAllowed) ExtrasolarHydrogenNadirSimulator.simulate(1000, lyapunovVDot, claimPhysicalCelestialOwnership) else null
+        val exAr = if (hold.releaseAllowed) ExtrasolarArgonAbundanceSimulator.simulate(200, lyapunovVDot, claimPhysicalCelestialOwnership) else null
+        val exN2 = if (hold.releaseAllowed) ExtrasolarNitrogenMidRangeSimulator.simulate(500, lyapunovVDot, claimPhysicalCelestialOwnership) else null
+        val exZn = if (hold.releaseAllowed) ExtrasolarZincCrystallizationSimulator.simulate(700, lyapunovVDot, claimPhysicalCelestialOwnership) else null
+        val ts = Instant.now().toString()
+        val canonical = PeanyaCrypto.compactJsonStringArray(ts, "S_71", "OPEN_PHONETIC_WATTA_LINK", status, gain.toString(), stimulus)
+        val sha = PeanyaCrypto.sha256Hex(canonical); val fnv = PeanyaCrypto.fnv1a64Hex(canonical)
+        workingBuffer.clear()
+        return LifecycleOutcome("S_71", "OPEN_PHONETIC_WATTA_LINK", status, gain, workingBuffer.isEmpty(), hold, exH, exAr, exN2, exZn, sha, fnv)
+    }
+}
+
+data class GdpStressOutcome(val survived: Boolean, val runwayMonths: Double, val lyapunovVDot: Double, val circuitBrake: String)
+object GdpStressBrakeController {
+    fun evaluate(annualRevenueThb: Double, grossMarginRatio: Double, annualFixedCostThb: Double, cashReserveThb: Double, annualDebtServiceThb: Double, fxUnhedgedRatio: Double, gdpShockPct: Double, fxShockMult: Double, gdpBeta: Double = 1.5): GdpStressOutcome {
+        val revFactor = max(0.0, 1.0 + gdpBeta * min(0.0, gdpShockPct / 100.0))
+        val gp = annualRevenueThb * revFactor * grossMarginRatio
+        val outflow = annualFixedCostThb + annualDebtServiceThb + (annualDebtServiceThb * fxUnhedgedRatio * fxShockMult)
+        val netCash = gp - outflow; val vDot = -netCash
+        val runway = if (netCash >= 0.0) Double.POSITIVE_INFINITY else cashReserveThb / (-netCash / 12.0)
+        val survived = (fxUnhedgedRatio <= 0.10) && (runway >= 12.0)
+        val brake = if (vDot >= 0.0) "FREEZE_CAPEX_AND_PRESERVE_CASH" else "NORMAL_DISCIPLINED_OPS"
+        return GdpStressOutcome(survived, runway, vDot, brake)
+    }
+}
+
+object BioAuditMigrations {
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS unified_audit_ledger (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, timestamp_iso TEXT NOT NULL, payload_json TEXT NOT NULL, sha256_hex TEXT NOT NULL, verification_status TEXT NOT NULL DEFAULT 'LEGACY_UNVERIFIED')")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_ledger_update BEFORE UPDATE ON unified_audit_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_ledger_delete BEFORE DELETE ON unified_audit_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+        }
+    }
+    val MIGRATION_4_5 = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS bioshield_records (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, record_key TEXT NOT NULL, provenance TEXT NOT NULL DEFAULT 'SIMULATION_HEURISTIC', created_at_iso TEXT NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS bio_audit_logs (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, timestamp_iso TEXT NOT NULL, capsule_id TEXT NOT NULL, payload_json TEXT NOT NULL, sha256_hex TEXT NOT NULL, fnv1a64_hex TEXT NOT NULL, hmac_sha256_hex TEXT NOT NULL)")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bioshield_update BEFORE UPDATE ON bioshield_records BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bioshield_delete BEFORE DELETE ON bioshield_records BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bio_audit_update BEFORE UPDATE ON bio_audit_logs BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_bio_audit_delete BEFORE DELETE ON bio_audit_logs BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+        }
+    }
+    val MIGRATION_5_6 = object : Migration(5, 6) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS municipal_infra_ledger (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, timestamp_iso TEXT NOT NULL, node_id TEXT NOT NULL, lpr_salted_digest TEXT NOT NULL, cctv_fnv1a_digest TEXT NOT NULL, conduit_isolation_mm REAL NOT NULL, power_noise_db REAL NOT NULL, hydro_flow_lps REAL NOT NULL, sha256_hex TEXT NOT NULL)")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_infra_update BEFORE UPDATE ON municipal_infra_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+            db.execSQL("CREATE TRIGGER IF NOT EXISTS prevent_infra_delete BEFORE DELETE ON municipal_infra_ledger BEGIN SELECT RAISE(ABORT, 'APPEND_ONLY_VIOLATION'); END;")
+        }
+    }
+}
+
+--- FILE 6: peanya_tgpsc_v61.py (Run: python3 -m unittest -v peanya_tgpsc_v61.py | --lifecycle | --zinc700 | --demo | --cli) ---
+import csv, datetime, hashlib, hmac, html, io, json, math, random, statistics, sys, unittest
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+try:
+    from fastapi import FastAPI, HTTPException
+    from pydantic import BaseModel
+except ImportError:
+    FastAPI = None; HTTPException = Exception; BaseModel = object
+
+def fnv1a_64(text: str) -> str:
+    h = 0xCBF29CE484222325
+    for b in text.encode("utf-8"): h = ((h ^ b) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"{h:016x}"
+def sha256_hex(text: str) -> str: return hashlib.sha256(text.encode("utf-8")).hexdigest()
+def hmac_sha256_hex(key: bytes, text: str) -> str: return hmac.new(key, text.encode("utf-8"), hashlib.sha256).hexdigest()
+def pbkdf2_hmac_sha256(password: str, salt: bytes, iterations: int = 120_000) -> bytes:
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations, dklen=32)
+def constant_time_equals(a: str, b: str) -> bool: return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
+def mask_bank_ref_pdpa(bank_code: str, account_no: str) -> str:
+    digits = "".join(ch for ch in account_no if ch.isdigit())
+    return f"{bank_code}_****{digits[-4:] if len(digits)>=4 else 'XXXX'}_ANON_{sha256_hex(f'{bank_code}:{digits}')[:12]}"
+def hash_lpr_pdpa(raw_license_plate: str, salt: bytes = b"peanya-lpr-salt-v6") -> str:
+    return pbkdf2_hmac_sha256(raw_license_plate.strip(), salt, 120_000).hex()
+def hash_cctv_feature_pdpa(raw_cctv_frame: str) -> str: return fnv1a_64(raw_cctv_frame)
+
+@dataclass
+class BioAuditRecord:
+    timestamp_iso: str; capsule_id: str; payload_json: str; canonical_input: str; sha256: str; fnv1a64: str; hmac_sha256: str
+
+def create_single_timestamp_audit(capsule_id: str, payload_json: str, hmac_key: bytes) -> BioAuditRecord:
+    ts = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+    canon = json.dumps([ts, capsule_id, payload_json], separators=(",", ":"), ensure_ascii=False)
+    return BioAuditRecord(ts, capsule_id, payload_json, canon, sha256_hex(canon), fnv1a_64(canon), hmac_sha256_hex(hmac_key, canon))
+
+class AppendOnlyCadastreLedger:
+    def __init__(self) -> None: self._entries: List[Dict[str, str]] = []
+    def append(self, ts_utc_iso: str, capsule_id: str, payload: Dict[str, Any]) -> Dict[str, str]:
+        prev_sha = self._entries[-1]["sha256"] if self._entries else ("0" * 64)
+        payload_str = json.dumps({"prev_sha256": prev_sha, **payload}, separators=(",", ":"), ensure_ascii=False)
+        canon = json.dumps([ts_utc_iso, capsule_id, payload_str], separators=(",", ":"), ensure_ascii=False)
+        entry = {"timestamp_iso": ts_utc_iso, "capsule_id": capsule_id, "prev_sha256": prev_sha, "sha256": sha256_hex(canon), "fnv1a64": fnv1a_64(canon)}
+        self._entries.append(entry); return entry
+    def entries(self) -> List[Dict[str, str]]: return list(self._entries)
+
+def mat_eye(n: int) -> List[List[float]]: return [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+def mat_T(a: Sequence[Sequence[float]]) -> List[List[float]]: return [[float(a[i][j]) for i in range(len(a))] for j in range(len(a[0]))]
+def mat_add(a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]) -> List[List[float]]: return [[float(a[i][j]) + float(b[i][j]) for j in range(len(a[0]))] for i in range(len(a))]
+def mat_sub(a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]) -> List[List[float]]: return [[float(a[i][j]) - float(b[i][j]) for j in range(len(a[0]))] for i in range(len(a))]
+def mat_mul(a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]) -> List[List[float]]:
+    if len(a[0]) != len(b): raise ValueError("FAIL-CLOSED: Incompatible matrix dimensions.")
+    return [[sum(float(a[i][k]) * float(b[k][j]) for k in range(len(b))) for j in range(len(b[0]))] for i in range(len(a))]
+def mat_vec_mul(a: Sequence[Sequence[float]], x: Sequence[float]) -> List[float]:
+    if len(a[0]) != len(x): raise ValueError("FAIL-CLOSED: Incompatible matrix-vector dimensions.")
+    return [sum(float(a[i][j]) * float(x[j]) for j in range(len(x))) for i in range(len(a))]
+def mat_inv(m: Sequence[Sequence[float]]) -> List[List[float]]:
+    n = len(m)
+    if n == 0 or any(len(r) != n for r in m): raise ValueError("FAIL-CLOSED: Square matrix required.")
+    aug = [[float(m[i][j]) for j in range(n)] + [1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(aug[r][col]))
+        if abs(aug[piv][col]) < 1e-12: raise ValueError("FAIL-CLOSED: Singular matrix.")
+        aug[col], aug[piv] = aug[piv], aug[col]; div = aug[col][col]; aug[col] = [v / div for v in aug[col]]
+        for r in range(n):
+            if r != col and abs(aug[r][col]) > 0.0:
+                fac = aug[r][col]; aug[r] = [aug[r][c] - fac * aug[col][c] for c in range(2 * n)]
+    return [row[n:] for row in aug]
+def chol_upper_spd(m: Sequence[Sequence[float]]) -> List[List[float]]:
+    n = len(m); low = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1):
+            s = float(m[i][j]) - sum(low[i][p] * low[j][p] for p in range(j))
+            if i == j:
+                if s <= 1e-15: raise ValueError("FAIL-CLOSED: Not SPD.")
+                low[i][j] = math.sqrt(s)
+            else: low[i][j] = s / low[j][j]
+    return mat_T(low)
+
+def compute_elimination_tree(n: int, edges: Sequence[Tuple[int, int]]) -> List[int]:
+    col_upper: List[List[int]] = [[] for _ in range(n)]
+    for u, v in edges:
+        if u != v: lo, hi = (u, v) if u < v else (v, u); col_upper[hi].append(lo)
+    parent, ancestor = [-1] * n, [-1] * n
+    for k in range(n):
+        for i in col_upper[k]:
+            r = i
+            while r != -1 and r != k:
+                nxt = ancestor[r]; ancestor[r] = k
+                if nxt == -1: parent[r] = k
+                r = nxt
+    return parent
+
+def symbolic_cholesky_pattern(n: int, edges: Sequence[Tuple[int, int]]) -> Dict[str, object]:
+    parent = compute_elimination_tree(n, edges); col_upper: List[List[int]] = [[] for _ in range(n)]
+    for u, v in edges:
+        if u != v: lo, hi = (u, v) if u < v else (v, u); col_upper[hi].append(lo)
+    l_cols: List[set] = [{j} for j in range(n)]; visited = [-1] * n
+    for k in range(n):
+        visited[k] = k
+        for i in col_upper[k]:
+            node = i
+            while node != -1 and visited[node] != k: visited[node] = k; l_cols[node].add(k); node = parent[node]
+    return {"parent": parent, "l_cols": [sorted(c) for c in l_cols], "nnz_l": sum(len(c) for c in l_cols)}
+
+@dataclass
+class SrifResult:
+    x_hat: List[float]; r_upper: List[List[float]]; covariance: List[List[float]]; residual_norm: float
+
+def thin_qr_srif_solve(a_matrix: Sequence[Sequence[float]], b_vector: Sequence[float]) -> SrifResult:
+    m = len(a_matrix)
+    if m == 0 or len(b_vector) != m: raise ValueError("FAIL-CLOSED: Invalid SRIF dimensions.")
+    n = len(a_matrix[0])
+    if n == 0 or m < n or any(len(r) != n for r in a_matrix): raise ValueError("FAIL-CLOSED: Require m >= n > 0.")
+    mat = [[float(v) for v in a_matrix[i]] + [float(b_vector[i])] for i in range(m)]
+    for k in range(n):
+        col = [mat[i][k] for i in range(k, m)]; nx = math.sqrt(sum(v * v for v in col))
+        if nx > 1e-15:
+            s = -nx if col[0] >= 0.0 else nx; v = list(col); v[0] -= s; vns = sum(vi * vi for vi in v)
+            if vns > 1e-30:
+                for j in range(k, n + 1):
+                    sc = 2.0 * sum(v[i - k] * mat[i][j] for i in range(k, m)) / vns
+                    for i in range(k, m): mat[i][j] -= sc * v[i - k]
+        if mat[k][k] < 0.0:
+            for j in range(k, n + 1): mat[k][j] = -mat[k][j]
+        if abs(mat[k][k]) < 1e-12: raise ValueError(f"FAIL-CLOSED: Rank-deficient at col {k}.")
+    r_up = [[mat[i][j] if j >= i else 0.0 for j in range(n)] for i in range(n)]
+    z = [mat[i][n] for i in range(n)]; rnorm = math.sqrt(sum(mat[i][n] ** 2 for i in range(n, m)))
+    x_hat = [0.0] * n
+    for i in range(n - 1, -1, -1): x_hat[i] = (z[i] - sum(r_up[i][j] * x_hat[j] for j in range(i + 1, n))) / r_up[i][i]
+    r_inv = [[0.0] * n for _ in range(n)]
+    for c in range(n):
+        for i in range(c, -1, -1):
+            rhs = 1.0 if i == c else -sum(r_up[i][j] * r_inv[j][c] for j in range(i + 1, c + 1))
+            r_inv[i][c] = rhs / r_up[i][i]
+    cov = [[sum(r_inv[i][k] * r_inv[j][k] for k in range(max(i, j), n)) for j in range(n)] for i in range(n)]
+    return SrifResult(x_hat, r_up, cov, rnorm)
+
+@dataclass
+class OptimalEstimationResult:
+    x_hat: List[float]; s_hat_inv: List[List[float]]; s_hat: List[List[float]]; gain_g: List[List[float]]; averaging_kernel_a: List[List[float]]; dfs: float; cost_j: float
+
+def rodgers_optimal_estimation(y: Sequence[float], x_a: Sequence[float], k_mat: Sequence[Sequence[float]], s_y: Sequence[Sequence[float]], s_a: Sequence[Sequence[float]]) -> OptimalEstimationResult:
+    m, n = len(y), len(x_a)
+    if len(k_mat) != m or len(k_mat[0]) != n: raise ValueError("FAIL-CLOSED: K must be m x n.")
+    sy_inv, sa_inv, k_t = mat_inv(s_y), mat_inv(s_a), mat_T(k_mat)
+    s_hat_inv = mat_add(mat_mul(mat_mul(k_t, sy_inv), k_mat), sa_inv)
+    s_hat = mat_inv(s_hat_inv); gain_g = mat_mul(mat_mul(s_hat, k_t), sy_inv)
+    k_xa = mat_vec_mul(k_mat, x_a); innov = [float(y[i]) - k_xa[i] for i in range(m)]; dx = mat_vec_mul(gain_g, innov)
+    x_hat = [float(x_a[i]) + dx[i] for i in range(n)]; ak = mat_mul(gain_g, k_mat); dfs = sum(ak[i][i] for i in range(n))
+    kx_hat = mat_vec_mul(k_mat, x_hat); ry = [float(y[i]) - kx_hat[i] for i in range(m)]; ra = [x_hat[i] - float(x_a[i]) for i in range(n)]
+    cost_j = sum(ry[i] * mat_vec_mul(sy_inv, ry)[i] for i in range(m)) + sum(ra[i] * mat_vec_mul(sa_inv, ra)[i] for i in range(n))
+    return OptimalEstimationResult(x_hat, s_hat_inv, s_hat, gain_g, ak, dfs, cost_j)
+
+def rodgers_info_form_cholesky(y: Sequence[float], x_a: Sequence[float], k_mat: Sequence[Sequence[float]], s_y: Sequence[Sequence[float]], s_a: Sequence[Sequence[float]]) -> OptimalEstimationResult:
+    """Rodgers MAP via Information-Form Cholesky U^T U = A_info (without inverting A_info directly via Gauss-Jordan)."""
+    m, n = len(y), len(x_a)
+    sy_inv, sa_inv, k_t = mat_inv(s_y), mat_inv(s_a), mat_T(k_mat)
+    kt_syinv = mat_mul(k_t, sy_inv)
+    a_info = mat_add(mat_mul(kt_syinv, k_mat), sa_inv)
+    u_mat = chol_upper_spd(a_info)
+    k_xa = mat_vec_mul(k_mat, x_a); innov = [float(y[i]) - k_xa[i] for i in range(m)]
+    b_info = mat_vec_mul(kt_syinv, innov)
+    # Solve U^T z = b_info, then U dx = z
+    z = [0.0] * n
+    for i in range(n): z[i] = (b_info[i] - sum(u_mat[j][i] * z[j] for j in range(i))) / u_mat[i][i]
+    dx = [0.0] * n
+    for i in range(n - 1, -1, -1): dx[i] = (z[i] - sum(u_mat[i][j] * dx[j] for j in range(i + 1, n))) / u_mat[i][i]
+    x_hat = [float(x_a[i]) + dx[i] for i in range(n)]
+    # S_hat = U^-1 U^-T
+    u_inv = [[0.0] * n for _ in range(n)]
+    for c in range(n):
+        for i in range(c, -1, -1):
+            rhs = 1.0 if i == c else -sum(u_mat[i][j] * u_inv[j][c] for j in range(i + 1, c + 1))
+            u_inv[i][c] = rhs / u_mat[i][i]
+    s_hat = [[sum(u_inv[i][k] * u_inv[j][k] for k in range(max(i, j), n)) for j in range(n)] for i in range(n)]
+    gain_g = mat_mul(s_hat, kt_syinv); ak = mat_mul(gain_g, k_mat); dfs = sum(ak[i][i] for i in range(n))
+    kx_hat = mat_vec_mul(k_mat, x_hat); ry = [float(y[i]) - kx_hat[i] for i in range(m)]; ra = [x_hat[i] - float(x_a[i]) for i in range(n)]
+    cost_j = sum(ry[i] * mat_vec_mul(sy_inv, ry)[i] for i in range(m)) + sum(ra[i] * mat_vec_mul(sa_inv, ra)[i] for i in range(n))
+    return OptimalEstimationResult(x_hat, a_info, s_hat, gain_g, ak, dfs, cost_j)
+
+class SageHusaAKF:
+    def __init__(self, f_mat: Sequence[Sequence[float]], h_mat: Sequence[Sequence[float]], x0: Sequence[float], p0: Sequence[Sequence[float]], q0: Sequence[Sequence[float]], r0: Sequence[Sequence[float]], forgetting_b: float = 0.96, q_bounds: Tuple[float, float] = (1e-4, 25.0), r_bounds: Tuple[float, float] = (0.05, 150.0)) -> None:
+        if not (0.0 < forgetting_b < 1.0): raise ValueError("FAIL-CLOSED: forgetting_b must be in (0, 1).")
+        self.f = [[float(v) for v in r] for r in f_mat]; self.h = [[float(v) for v in r] for r in h_mat]
+        self.x = [float(v) for v in x0]; self.p = [[float(v) for v in r] for r in p0]
+        self.q = [[float(v) for v in r] for r in q0]; self.r = [[float(v) for v in r] for r in r0]
+        self.b, self.q_bounds, self.r_bounds, self.k_step = forgetting_b, q_bounds, r_bounds, 0
+    @staticmethod
+    def _clamp_diag_spd(mat: List[List[float]], lo: float, hi: float) -> List[List[float]]:
+        n = len(mat); out = [[0.5 * (mat[i][j] + mat[j][i]) for j in range(n)] for i in range(n)]
+        for i in range(n): out[i][i] = min(hi, max(lo, out[i][i]))
+        return out
+    def step(self, z: Sequence[float]) -> Dict[str, object]:
+        self.k_step += 1; d_k = (1.0 - self.b) / (1.0 - (self.b ** (self.k_step + 1))); n, m = len(self.x), len(z)
+        x_pred = mat_vec_mul(self.f, self.x); p_prev = self.p; p_pred = mat_add(mat_mul(mat_mul(self.f, p_prev), mat_T(self.f)), self.q)
+        hx = mat_vec_mul(self.h, x_pred); innov = [float(z[i]) - hx[i] for i in range(m)]
+        h_p_ht = mat_mul(mat_mul(self.h, p_pred), mat_T(self.h)); s_mat = mat_add(h_p_ht, self.r)
+        gain = mat_mul(mat_mul(p_pred, mat_T(self.h)), mat_inv(s_mat)); dx = mat_vec_mul(gain, innov)
+        self.x = [x_pred[i] + dx[i] for i in range(n)]; i_kh = mat_sub(mat_eye(n), mat_mul(gain, self.h))
+        self.p = mat_add(mat_mul(mat_mul(i_kh, p_pred), mat_T(i_kh)), mat_mul(mat_mul(gain, self.r), mat_T(gain)))
+        inn_out = [[innov[i] * innov[j] for j in range(m)] for i in range(m)]
+        self.r = self._clamp_diag_spd([[(1.0 - d_k) * self.r[i][j] + d_k * (inn_out[i][j] - h_p_ht[i][j]) for j in range(m)] for i in range(m)], *self.r_bounds)
+        k_inn_kt = mat_mul(mat_mul(gain, inn_out), mat_T(gain)); fpft = mat_mul(mat_mul(self.f, p_prev), mat_T(self.f))
+        self.q = self._clamp_diag_spd([[(1.0 - d_k) * self.q[i][j] + d_k * (k_inn_kt[i][j] + self.p[i][j] - fpft[i][j]) for j in range(n)] for i in range(n)], *self.q_bounds)
+        return {"x_hat": list(self.x), "r_diag": [self.r[i][i] for i in range(m)], "q_diag": [self.q[i][i] for i in range(n)]}
+
+def run_bpm_synthetic_benchmark(steps: int = 120, seed: int = 42) -> Dict[str, object]:
+    rng = random.Random(seed); f_mat = [[1.0, 1.0], [0.0, 1.0]]; h_mat = [[1.0, 0.0]]
+    true_bpm = [72.0 + 18.0 * math.sin(0.08 * k) for k in range(steps)]
+    obs_bpm = [true_bpm[k] + rng.gauss(0.0, 6.5 if 40 <= k < 80 else 1.2) for k in range(steps)]
+    shakf = SageHusaAKF(f_mat, h_mat, [72.0, 0.0], [[10.0, 0.0], [0.0, 2.0]], [[0.2, 0.0], [0.0, 0.05]], [[1.5]], forgetting_b=0.95)
+    shakf_est, r_burst = [], []
+    for k, z in enumerate(obs_bpm):
+        out = shakf.step([z]); shakf_est.append(out["x_hat"][0])
+        if 40 <= k < 80: r_burst.append(out["r_diag"][0])
+    x_s, p_s = [72.0, 0.0], [[10.0, 0.0], [0.0, 2.0]]; q_f = [[0.2, 0.0], [0.0, 0.05]]; r_inv_s = 1.0 / math.sqrt(1.5); srif_est = []
+    for z in obs_bpm:
+        xp = mat_vec_mul(f_mat, x_s); pp = mat_add(mat_mul(mat_mul(f_mat, p_s), mat_T(f_mat)), q_f)
+        rp = chol_upper_spd(mat_inv(pp)); bp = mat_vec_mul(rp, xp)
+        res = thin_qr_srif_solve(rp + [[r_inv_s * h_mat[0][0], r_inv_s * h_mat[0][1]]], bp + [r_inv_s * z])
+        x_s, p_s = res.x_hat, res.covariance; srif_est.append(x_s[0])
+    rmse = lambda e, r: math.sqrt(sum((a - b) ** 2 for a, b in zip(e, r)) / len(r))
+    return {"steps": steps, "shakf_rmse_bpm": round(rmse(shakf_est, true_bpm), 4), "srif_rmse_bpm": round(rmse(srif_est, true_bpm), 4), "raw_obs_rmse_bpm": round(rmse(obs_bpm, true_bpm), 4), "shakf_mean_r_during_burst": round(sum(r_burst) / len(r_burst), 4), "provenance": "SIMULATION_HEURISTIC"}
+
+def lyapunov_quadratic_check(x: Sequence[float], p_mat: Sequence[Sequence[float]], f_x: Sequence[float]) -> Dict[str, object]:
+    n = len(x)
+    if n == 0 or len(p_mat) != n or len(f_x) != n: raise ValueError("FAIL-CLOSED: Dimension mismatch.")
+    px, pf = mat_vec_mul(p_mat, x), mat_vec_mul(p_mat, f_x)
+    v_val, v_dot = 0.5 * sum(float(x[i]) * px[i] for i in range(n)), sum(float(x[i]) * pf[i] for i in range(n))
+    return {"v_x": round(v_val, 8), "v_dot": round(v_dot, 8), "brake_tripped": v_dot >= 0.0, "status": "FAIL_CLOSED_BRAKE" if v_dot >= 0.0 else "LYAPUNOV_STABLE"}
+
+def rk4_attractor_integrate(x0: float = 2.5, alpha: float = 1.2, beta: float = 0.4, dt: float = 0.05, steps: int = 300, eq_target: float = 1.210000) -> Dict[str, object]:
+    if alpha <= 0.0 or beta < 0.0 or dt <= 0.0 or steps <= 0: raise ValueError("FAIL-CLOSED: Require alpha>0, beta>=0, dt>0, steps>0.")
+    f = lambda x: -alpha * (x - eq_target) - beta * ((x - eq_target) ** 3)
+    x = float(x0)
+    for _ in range(steps):
+        k1 = f(x); k2 = f(x + 0.5 * dt * k1); k3 = f(x + 0.5 * dt * k2); k4 = f(x + dt * k3)
+        x += (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+    return {"x0": x0, "x_final": round(x, 8), "eq_target": eq_target, "abs_error": abs(x - eq_target), "converged_to_eq": abs(x - eq_target) < 1e-5}
+
+def arcsim_joule_continuum(phi_eff: Sequence[float], z_mm: Sequence[float], sigma_s_m: float = 100.0) -> List[float]:
+    if len(phi_eff) < 2 or len(phi_eff) != len(z_mm) or sigma_s_m < 0.0: raise ValueError("FAIL-CLOSED: Invalid ArcSim continuum inputs.")
+    q_joule = [sigma_s_m * (((phi_eff[i + 1] - phi_eff[i]) / max(1e-9, (z_mm[i + 1] - z_mm[i]) * 1e-3)) ** 2) for i in range(len(phi_eff) - 1)]
+    q_joule.append(q_joule[-1])
+    return q_joule
+
+def simulate_extrasolar_hydrogen_nadir_1000(star_count: int = 1000, seed: int = 57, lyapunov_v_dot: float = -0.5, claim_physical_celestial_ownership: bool = False) -> Dict[str, object]:
+    if star_count <= 0: raise ValueError("FAIL-CLOSED: star_count must be > 0.")
+    if lyapunov_v_dot >= 0.0: raise ValueError("FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake.")
+    if claim_physical_celestial_ownership: raise ValueError("FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership.")
+    rng = random.Random(seed)
+    stars = [{"star_sim_id": f"STAR-SIM-{i:04d}", "hydrogen_mass_fraction": round(0.50 + 0.25 * rng.random(), 6), "metallicity_z": round(0.0001 + 0.03 * rng.random(), 6)} for i in range(1, star_count + 1)]
+    top5 = sorted(stars, key=lambda r: (r["hydrogen_mass_fraction"], -r["metallicity_z"]))[:5]
+    canon = json.dumps(["EXTRASOLAR_HYDROGEN_NADIR_1000_STARS", star_count, seed, top5], separators=(",", ":"))
+    return {"module": "EXTRASOLAR_HYDROGEN_NADIR_1000_STARS", "star_count": star_count, "nadir_min_hydrogen_fraction": top5[0]["hydrogen_mass_fraction"], "top5_nadir_synthetic": top5, "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "cadastre_sim_entity": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC", "sha256_hex": sha256_hex(canon), "fnv1a64_hex": fnv1a_64(canon)}
+
+def simulate_extrasolar_argon_abundance_200(star_count: int = 200, seed: int = 58, lyapunov_v_dot: float = -0.5, claim_physical_celestial_ownership: bool = False) -> Dict[str, object]:
+    if star_count <= 0: raise ValueError("FAIL-CLOSED: star_count must be > 0.")
+    if lyapunov_v_dot >= 0.0: raise ValueError("FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake.")
+    if claim_physical_celestial_ownership: raise ValueError("FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership.")
+    rng = random.Random(seed)
+    stars = [{"argon_star_sim_id": f"AR-STAR-SIM-{i:04d}", "argon_abundance_ppm": round(10.0 + 490.0 * rng.random(), 4), "volatile_enrichment_index": round(1.0 + 4.0 * rng.random(), 6)} for i in range(1, star_count + 1)]
+    top5 = sorted(stars, key=lambda r: (-r["argon_abundance_ppm"], -r["volatile_enrichment_index"]))[:5]
+    canon = json.dumps(["EXTRASOLAR_ARGON_ABUNDANCE_200_STARS", star_count, seed, top5], separators=(",", ":"))
+    return {"module": "EXTRASOLAR_ARGON_ABUNDANCE_200_STARS", "star_count": star_count, "max_argon_abundance_ppm": top5[0]["argon_abundance_ppm"], "top5_argon_rich_synthetic": top5, "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "cadastre_sim_entity": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC", "sha256_hex": sha256_hex(canon), "fnv1a64_hex": fnv1a_64(canon)}
+
+def simulate_extrasolar_nitrogen_mid_range_500(star_count: int = 500, seed: int = 59, lyapunov_v_dot: float = -0.5, claim_physical_celestial_ownership: bool = False) -> Dict[str, object]:
+    if star_count <= 0: raise ValueError("FAIL-CLOSED: star_count must be > 0.")
+    if lyapunov_v_dot >= 0.0: raise ValueError("FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake.")
+    if claim_physical_celestial_ownership: raise ValueError("FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership.")
+    pool_size = max(star_count, 1200); rng = random.Random(seed)
+    pool = [{"n2_star_sim_id": f"N2-STAR-SIM-{i:04d}", "nitrogen_abundance_ppm": round(100.0 + 300.0 * rng.random(), 4)} for i in range(1, pool_size + 1)]
+    median_n2 = round(statistics.median(r["nitrogen_abundance_ppm"] for r in pool), 4)
+    selected = sorted(pool, key=lambda r: abs(r["nitrogen_abundance_ppm"] - median_n2))[:star_count]; top5 = selected[:5]
+    canon = json.dumps(["EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS", star_count, seed, median_n2, top5], separators=(",", ":"))
+    return {"module": "EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS", "star_count": len(selected), "median_nitrogen_ppm": median_n2, "top5_mid_range_synthetic": top5, "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "cadastre_sim_entity": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC", "sha256_hex": sha256_hex(canon), "fnv1a64_hex": fnv1a_64(canon)}
+
+def simulate_extrasolar_zinc_crystallization_nadir_700(star_count: int = 700, seed: int = 70, lyapunov_v_dot: float = -0.5, claim_physical_celestial_ownership: bool = False) -> Dict[str, object]:
+    if star_count <= 0: raise ValueError("FAIL-CLOSED: star_count must be > 0.")
+    if lyapunov_v_dot >= 0.0: raise ValueError("FAIL-CLOSED: Lyapunov V_dot >= 0.0 triggers homeostasis brake.")
+    if claim_physical_celestial_ownership: raise ValueError("FAIL-CLOSED: Outer Space Treaty 1967 Art. II prohibits legal celestial ownership.")
+    rng = random.Random(seed); stars = []
+    for i in range(1, star_count + 1):
+        zq = round(0.01 + 0.99 * rng.random(), 6)
+        stars.append({"zn_star_sim_id": f"ZN-STAR-SIM-{i:04d}", "zn_crystallization_quality": zq, "lattice_defect_density": round(1.0 - zq, 6), "zn_abundance_dex": round(-3.5 + 4.0 * rng.random(), 4)})
+    ranked = sorted(stars, key=lambda r: (r["zn_crystallization_quality"], -r["lattice_defect_density"])); top5 = ranked[:5]
+    canon = json.dumps(["EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS", star_count, seed, top5], separators=(",", ":"))
+    return {"module": "EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS", "star_count": star_count, "worst_zn_crystallization_quality": top5[0]["zn_crystallization_quality"], "top5_worst_zn_synthetic": top5, "ranked_cadastre_ids_preview": [r["zn_star_sim_id"] for r in ranked[:10]], "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "cadastre_sim_holder": "นายเอกสิทธิ์ ดีจันดา (Root ID: 0x0)", "cadastre_sim_entity": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "metric_nature": "METAPHORICAL_CRYSTALLIZATION_METRIC", "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC", "sha256_hex": sha256_hex(canon), "fnv1a64_hex": fnv1a_64(canon)}
+
+INFRA_NODE_LEDGER: List[Dict[str, object]] = []
+def ingest_municipal_infra_node(node_id: str, raw_license_plate: str, raw_cctv_frame: str, conduit_isolation_mm: float, power_noise_db: float, hydro_flow_lps: float) -> Dict[str, object]:
+    if conduit_isolation_mm < 300.0: raise ValueError(f"FAIL-CLOSED: conduit_isolation_mm={conduit_isolation_mm} < 300.0 mm.")
+    ts = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+    lpr_dig, cctv_dig = hash_lpr_pdpa(raw_license_plate), hash_cctv_feature_pdpa(raw_cctv_frame)
+    canon = json.dumps([ts, node_id, lpr_dig, cctv_dig, conduit_isolation_mm, power_noise_db, hydro_flow_lps], separators=(",", ":"))
+    rec = {"timestamp_iso": ts, "node_id": node_id, "lpr_salted_digest": lpr_dig, "cctv_fnv1a_digest": cctv_dig, "conduit_isolation_mm": conduit_isolation_mm, "power_noise_db": power_noise_db, "hydro_flow_lps": hydro_flow_lps, "sha256_hex": sha256_hex(canon), "plain_storage_zero": True, "provenance": "SIMULATION_HEURISTIC"}
+    INFRA_NODE_LEDGER.append(rec); return rec
+
+REAL_HISTORICAL_GDP_BENCHMARKS: Dict[str, Dict[str, object]] = {
+    "TH_2026F_NESDC_BASELINE": {"gdp_pct": 2.5, "fx_shock_mult": 0.00, "source": "NESDC_2026_11_16"},
+    "TH_2020_COVID19": {"gdp_pct": -6.2, "fx_shock_mult": 0.05, "source": "NESDC_REVISED_2020"},
+    "TH_1998_TOM_YUM_KUNG": {"gdp_pct": -10.5, "fx_shock_mult": 0.40, "source": "THAILAND_1998_CRISIS"},
+    "GLOBAL_1929_1932_DEPRESSION": {"gdp_pct": -15.0, "fx_shock_mult": 0.15, "source": "GREAT_DEPRESSION_GLOBAL"},
+    "EXTREME_TAIL_1929_1933_US": {"gdp_pct": -26.0, "fx_shock_mult": 0.25, "source": "GREAT_DEPRESSION_US_REAL"},
+}
+
+@dataclass(frozen=True)
+class PeanyaCorporateFinancials:
+    annual_revenue_thb: float; gross_margin_ratio: float; annual_fixed_cost_thb: float; cash_reserve_thb: float; annual_debt_service_thb: float; fx_unhedged_debt_ratio: float = 0.0; gdp_beta: float = 1.5
+
+def simulate_peanya_worst_case_gdp(corp: PeanyaCorporateFinancials, scenario_key: str) -> Dict[str, object]:
+    if scenario_key not in REAL_HISTORICAL_GDP_BENCHMARKS: raise ValueError(f"FAIL-CLOSED: Unknown scenario {scenario_key}")
+    if corp.annual_revenue_thb <= 0.0 or not (0.0 < corp.gross_margin_ratio <= 1.0): raise ValueError("FAIL-CLOSED: Invalid revenue/margin.")
+    if corp.annual_fixed_cost_thb < 0.0 or corp.cash_reserve_thb < 0.0 or corp.annual_debt_service_thb < 0.0: raise ValueError("FAIL-CLOSED: Negative cost/cash/debt.")
+    if not (0.0 <= corp.fx_unhedged_debt_ratio <= 1.0) or corp.gdp_beta < 0.0: raise ValueError("FAIL-CLOSED: Invalid FX ratio/beta.")
+    bench = REAL_HISTORICAL_GDP_BENCHMARKS[scenario_key]; gdp_pct, fx_mult = float(bench["gdp_pct"]), float(bench["fx_shock_mult"])
+    stressed_rev = corp.annual_revenue_thb * max(0.0, 1.0 + corp.gdp_beta * min(0.0, gdp_pct / 100.0))
+    gp = stressed_rev * corp.gross_margin_ratio; outflow = corp.annual_fixed_cost_thb + corp.annual_debt_service_thb + (corp.annual_debt_service_thb * corp.fx_unhedged_debt_ratio * fx_mult)
+    net_cash = gp - outflow; v_dot = -net_cash; runway = math.inf if net_cash >= 0.0 else corp.cash_reserve_thb / (-net_cash / 12.0)
+    viol = []
+    if corp.fx_unhedged_debt_ratio > 0.10: viol.append("FAIL_CLOSED_FX_UNHEDGED_GT_10PCT_1998_RULE")
+    if runway < 12.0: viol.append("FAIL_CLOSED_RUNWAY_LT_12_MONTHS")
+    return {"entity": "PEANYA CO., LTD. (0125568038197)", "term": "WORST_CASE_HISTORICAL_NADIR", "scenario": scenario_key, "gdp_shock_pct": gdp_pct, "source": bench["source"], "stressed_revenue_thb": round(stressed_rev, 2), "annual_net_cashflow_thb": round(net_cash, 2), "lyapunov_v_dot": round(v_dot, 2), "runway_months": "INF_SELF_SUSTAINING" if math.isinf(runway) else round(runway, 2), "circuit_brake_action": "FREEZE_CAPEX_AND_PRESERVE_CASH" if v_dot >= 0.0 else "NORMAL_DISCIPLINED_OPS", "survived_worst_case": not viol, "violations": viol, "provenance": "SIMULATION_HEURISTIC"}
+
+def run_all_historical_stress_matrix(corp: PeanyaCorporateFinancials) -> Dict[str, object]:
+    res = {k: simulate_peanya_worst_case_gdp(corp, k) for k in REAL_HISTORICAL_GDP_BENCHMARKS}; ok = all(bool(r["survived_worst_case"]) for r in res.values())
+    return {"term": "WORST_CASE_HISTORICAL_NADIR", "all_historical_shocks_survived": ok, "worst_case_gate_status": "PASS_RESILIENT" if ok else "FAIL_CLOSED_RESTRUCTURE_REQUIRED", "scenarios": res}
+
+def run_local_gdp_cli(demo: bool = True, print_output: bool = True) -> Dict[str, object]:
+    if demo: corp = PeanyaCorporateFinancials(10_000_000.0, 0.45, 2_600_000.0, 3_000_000.0, 300_000.0, 0.0, 1.5)
+    else:
+        _ask = lambda p, d: float(input(f"{p} [{d}]: ").strip() or d)
+        corp = PeanyaCorporateFinancials(_ask("Annual Revenue (THB)", 1e7), _ask("Gross Margin Ratio", 0.45), _ask("Annual Fixed Cost (THB)", 2.6e6), _ask("Cash Reserve (THB)", 3e6), _ask("Annual Debt Service (THB)", 3e5), _ask("FX Unhedged Ratio", 0.0), _ask("GDP Beta", 1.5))
+    out = run_all_historical_stress_matrix(corp)
+    if print_output: print(json.dumps(out, ensure_ascii=False, indent=2))
+    return out
+
+def holistic_barrier_evaluate(conduit_mm: float = 350.0, temp_c: float = 37.0, egfr: float = 92.0, lyapunov_v_dot: float = -0.5, pdpa_zero_store: bool = True, cleartext_http: bool = False) -> Dict[str, object]:
+    breaches: List[str] = []
+    if conduit_mm < 300.0 or cleartext_http: breaches.append("ENGINEERING_BARRIER_BREACH")
+    if not pdpa_zero_store: breaches.append("EPISTEMIC_PDPA_BARRIER_BREACH")
+    if not (35.0 <= temp_c <= 40.0) or egfr < 30.0 or lyapunov_v_dot >= 0.0: breaches.append("HOMEOSTASIS_BARRIER_BREACH")
+    return {"token": "Holistic_แบริเออร์", "passed": not breaches, "breaches": breaches, "provenance": "SIMULATION_HEURISTIC"}
+
+def lifecycle_hold_evaluate(conduit_mm: float = 350.0, temp_c: float = 37.0, egfr: float = 92.0, lyapunov_v_dot: float = -0.5, crit_value_mg_dl: float = 100.0, ack_minutes: Optional[float] = None, pdpa_zero_store: bool = True, cleartext_http: bool = False, unexpanded_open_tokens_kept: bool = True, claim_physical_celestial_ownership: bool = False) -> Dict[str, object]:
+    holds: List[str] = []
+    if conduit_mm < 300.0 or cleartext_http or not (35.0 <= temp_c <= 40.0) or egfr < 30.0 or lyapunov_v_dot >= 0.0: holds.append("SAFETY_HOLD")
+    if (crit_value_mg_dl <= 40.0 or crit_value_mg_dl >= 450.0) and (ack_minutes is None or ack_minutes > 15.0): holds.append("CRITICAL_VALUE_HOLD_LE_15M")
+    if not pdpa_zero_store: holds.append("PRIVACY_HOLD_100PCT")
+    if not unexpanded_open_tokens_kept: holds.append("EPISTEMIC_NO_GUESS_HOLD")
+    if claim_physical_celestial_ownership: holds.append("LEGAL_REALITY_HOLD_OUTER_SPACE_1967")
+    return {"release_allowed": not holds, "hold_status": "HOLD_BUFFER_PASSED" if not holds else "HOLD_ENGAGED_FAIL_CLOSED", "holds_engaged": holds, "atp_retention_pct": 100.0, "legal_claim_in_physical_reality": False, "provenance": "SIMULATION_HEURISTIC"}
+
+def box_cycle_step(cycle_payload: Dict[str, object], state_in: str = "S_70", state_out: str = "S_71") -> Dict[str, object]:
+    working_buffer = {"state_in": state_in, "payload": dict(cycle_payload), "stage": "3_PLUS_1_LAYER_BUFFER_HOLD"}
+    ts = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+    canon = json.dumps([ts, "PEANYA_BOX_CYCLE_HOLD", state_in, state_out, sorted(cycle_payload.keys())], separators=(",", ":"), ensure_ascii=False)
+    seal = {"timestamp_iso": ts, "state_in": state_in, "state_out": state_out, "sha256": sha256_hex(canon), "fnv1a64": fnv1a_64(canon)}
+    working_buffer.clear(); return {"seal": seal, "buffer_cleared": len(working_buffer) == 0, "next_intake_slot": "RECORDS_1_25_PENDING_RAW_TEXT"}
+
+def westgard_evaluate(values: Sequence[float], mean: float, sd: float, peer_value: Optional[float] = None) -> Dict[str, object]:
+    if not values or sd <= 0.0: raise ValueError("FAIL-CLOSED: Invalid Westgard input.")
+    z = [(float(v) - mean) / sd for v in values]; warn, rej = [], []
+    if abs(z[-1]) > 2.0: warn.append("1-2s")
+    if abs(z[-1]) > 3.0: rej.append("1-3s")
+    if len(z) >= 2 and ((z[-1] > 2.0 and z[-2] > 2.0) or (z[-1] < -2.0 and z[-2] < -2.0)): rej.append("2-2s")
+    if peer_value is not None:
+        zp = (float(peer_value) - mean) / sd
+        if abs(z[-1] - zp) > 4.0 and (z[-1] * zp < 0.0): rej.append("R-4s")
+    elif len(z) >= 2 and abs(z[-1] - z[-2]) > 4.0 and (z[-1] * z[-2] < 0.0): rej.append("R-4s")
+    if len(z) >= 4 and (all(v > 1.0 for v in z[-4:]) or all(v < -1.0 for v in z[-4:])): rej.append("4-1s")
+    if len(z) >= 10 and (all(v > 0.0 for v in z[-10:]) or all(v < 0.0 for v in z[-10:])): rej.append("10x")
+    return {"status": "REJECT" if rej else ("WARNING" if warn else "PASS"), "warnings": warn, "rejects": rej, "latest_z": round(z[-1], 4), "standard": "ISO_15189_2022_CONCEPTUAL"}
+
+def six_sigma_qc(tea: float = 10.0, bias: float = 1.2, cv: float = 1.4) -> Dict[str, object]:
+    if cv <= 0.0: raise ValueError("FAIL-CLOSED: CV must be > 0.")
+    ab = abs(bias); s7, qgi = (tea - ab) / cv, ab / (1.5 * cv)
+    return {"sigma_v7": round(s7, 4), "qgi": round(qgi, 4), "grade": "WORLD_CLASS" if s7 >= 6.0 else "ACCEPTABLE", "dominant": "IMPRECISION_DOMINANT" if qgi < 0.8 else "BIAS_DOMINANT"}
+
+def clsi_autoverify_and_critcheck(value_mg_dl: float, crit_low: float = 40.0, crit_high: float = 450.0, westgard_status: str = "PASS", delta_pct: float = 0.0, max_delta_pct: float = 20.0) -> Dict[str, object]:
+    if value_mg_dl < 0.0: raise ValueError("FAIL-CLOSED: Negative analyte concentration.")
+    crit = (value_mg_dl <= crit_low) or (value_mg_dl >= crit_high); ok = (not crit) and (westgard_status in ("PASS", "WARNING")) and (abs(delta_pct) <= max_delta_pct)
+    return {"value_mg_dl": value_mg_dl, "crit_triggered": crit, "autoverify_passed": ok, "action": "HOLD_AND_CRITICAL_ACK_LE_15M" if crit else ("AUTO_RELEASE_SIM" if ok else "MANUAL_REVIEW_REQUIRED"), "provenance": "SIMULATION_HEURISTIC"}
+
+def klotho_axis_simulate(egfr: float, fgf23_pg_ml: float = 45.0, temp_c: float = 37.0) -> Dict[str, object]:
+    if not (35.0 <= temp_c <= 40.0): raise ValueError("FAIL-CLOSED: Temp outside [35.0..40.0]C")
+    if egfr < 30.0: return {"gate_status": "BLOCKED_EGFR_LT_30", "eligible_for_sim": False, "sklotho_index": None, "provenance": "SIMULATION_HEURISTIC", "clinical_validation": "NOT_ESTABLISHED"}
+    return {"gate_status": "SIM_OK", "eligible_for_sim": True, "sklotho_index": round((egfr / 100.0) / (1.0 + max(0.0, fgf23_pg_ml) / 100.0), 6), "provenance": "SIMULATION_HEURISTIC", "clinical_validation": "NOT_ESTABLISHED"}
+
+def khandha_loop_execute(stimulus: str, temp_c: float = 37.0, egfr: float = 90.0, lyapunov_v_dot: float = -0.5) -> Dict[str, object]:
+    buf = {"stimulus": stimulus, "stage": "BUFFER_HOLD_100PCT"}
+    safe = (35.0 <= temp_c <= 40.0) and (egfr >= 30.0) and (lyapunov_v_dot < 0.0)
+    status = "CONVERGED" if safe else "BRAKE_TRIGGERED_FAIL_CLOSED"; gain = 1.618 if safe else 0.0
+    ts = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+    dig = sha256_hex(json.dumps([ts, status, gain, stimulus], separators=(",", ":"), ensure_ascii=False)); buf.clear()
+    return {"status": status, "action_gain": gain, "buffer_cleared": not buf, "ledger_sha256": dig}
+
+def hall_of_shame_audit(apk_size_mb: float = 25.0, cpu_usage_pct: float = 15.0, cleartext_http: bool = False, ui_style: str = "CLEAN", zombie_scan: bool = False, dark_pattern: bool = False) -> Dict[str, object]:
+    v = []
+    if apk_size_mb >= 3800.0: v.append("REJECT_3_8GB_APK")
+    if cpu_usage_pct >= 100.0: v.append("REJECT_100PCT_CPU")
+    if cleartext_http: v.append("REJECT_CLEARTEXT_HTTP")
+    if ui_style.strip().lower() in ("neon", "comic_sans", "comicsans"): v.append("REJECT_FORBIDDEN_UI_STYLE")
+    if zombie_scan: v.append("REJECT_ZOMBIE_SCAN")
+    if dark_pattern: v.append("REJECT_DARK_PATTERN")
+    return {"passed": not v, "violations": v}
+
+def run_full_tgpsc_lifecycle_hold(
+    stimulus: str = "S_71_ALL_THREAD_CONVERGENCE", node_id: str = "NODE-07", raw_plate: str = "กข-1234",
+    conduit_mm: float = 350.0, temp_c: float = 37.0, egfr: float = 92.0, crit_value_mg_dl: float = 100.0,
+    ack_minutes: Optional[float] = None, corp: Optional[PeanyaCorporateFinancials] = None, claim_physical_celestial_ownership: bool = False,
+) -> Dict[str, object]:
+    corp_obj = corp or PeanyaCorporateFinancials(10_000_000.0, 0.45, 2_600_000.0, 3_000_000.0, 300_000.0, 0.0, 1.5)
+    working_ctx = {"stimulus": stimulus, "wata": "OPEN_PHONETIC_WATTA_LINK", "hold_stage": "3_PLUS_1_LAYER_HOLD"}
+    hold_res = lifecycle_hold_evaluate(conduit_mm, temp_c, egfr, -0.5, crit_value_mg_dl, ack_minutes, True, False, True, claim_physical_celestial_ownership)
+    barrier_res = holistic_barrier_evaluate(conduit_mm, temp_c, egfr, -0.5)
+    if (not hold_res["release_allowed"]) or (not barrier_res["passed"]):
+        working_ctx.clear()
+        raise ValueError(f"FAIL-CLOSED LIFECYCLE-HOLD: holds={hold_res['holds_engaged']} breaches={barrier_res['breaches']}")
+    infra_rec = ingest_municipal_infra_node(node_id, raw_plate, f"FRAME|{stimulus}", conduit_mm, 1.2, 14.0)
+    klotho_res = klotho_axis_simulate(egfr, 45.0, temp_c)
+    sym_chol = symbolic_cholesky_pattern(4, [(0, 1), (0, 2), (0, 3)])
+    rk4_res = rk4_attractor_integrate(2.5, 1.2, 0.4, 0.05, 300, 1.210000)
+    gdp_res = run_all_historical_stress_matrix(corp_obj)
+    ex_h2 = simulate_extrasolar_hydrogen_nadir_1000(1000, 57, -0.5, claim_physical_celestial_ownership)
+    ex_ar = simulate_extrasolar_argon_abundance_200(200, 58, -0.5, claim_physical_celestial_ownership)
+    ex_n2 = simulate_extrasolar_nitrogen_mid_range_500(500, 59, -0.5, claim_physical_celestial_ownership)
+    ex_zn = simulate_extrasolar_zinc_crystallization_nadir_700(700, 70, -0.5, claim_physical_celestial_ownership)
+    khandha_res = khandha_loop_execute(stimulus, temp_c, egfr, -0.5)
+    seal_res = box_cycle_step({"stimulus": stimulus, "rk4": rk4_res["x_final"], "nnz_l": sym_chol["nnz_l"], "gdp_ok": gdp_res["all_historical_shocks_survived"], "h2": ex_h2["sha256_hex"], "ar": ex_ar["sha256_hex"], "n2": ex_n2["sha256_hex"], "zn": ex_zn["sha256_hex"], "hold": hold_res["hold_status"]}, "S_70", "S_71")
+    working_ctx.clear()
+    return {
+        "lifecycle_state": "S_71", "wata": "OPEN_PHONETIC_WATTA_LINK",
+        "dwarf_star": BOARD_TRACE_OPEN_TOKENS["DWARF_STAR_ANCHOR"], "dwarf_planet_radio": BOARD_TRACE_OPEN_TOKENS["DWARF_PLANET_RADIO_ANCHOR"], "dwarf_cadastre_sim": BOARD_TRACE_OPEN_TOKENS["DWARF_CADASTRE_SIM_TOKEN"],
+        "extrasolar_nadir": ex_h2, "extrasolar_argon": ex_ar, "extrasolar_nitrogen": ex_n2, "extrasolar_zinc": ex_zn,
+        "gravity_link": BOARD_TRACE_OPEN_TOKENS["เชื่อม_แรง_โน้ม_ถ่วง"], "magnetic_core": BOARD_TRACE_OPEN_TOKENS["MAGNETIC_CORE_GROUND"],
+        "holistic_barrier": barrier_res, "hold_gate": hold_res, "ground": BOARD_TRACE_OPEN_TOKENS["Lifecycle-วัฏสังสาร_wata_ground"]["ground"],
+        "stage_2_infra_sha256": infra_rec["sha256_hex"], "stage_2_klotho": klotho_res, "stage_3_symbolic_chol": sym_chol, "stage_3_rk4": rk4_res,
+        "stage_3_gdp_gate": gdp_res["worst_case_gate_status"], "stage_3_khandha_gain": khandha_res["action_gain"],
+        "stage_4_seal": seal_res["seal"], "stage_5_stateless_void_cleared": (len(working_ctx) == 0) and seal_res["buffer_cleared"], "provenance": "SIMULATION_HEURISTIC",
+    }
+
+run_full_tgpsc_lifecycle = run_full_tgpsc_lifecycle_hold
+
+BOARD_TRACE_OPEN_TOKENS = {
+    "TGPS": {"meaning": "OPEN_NO_EXPANSION"}, "TGPSC": {"meaning": "OPEN_NO_EXPANSION"},
+    "B3-ALLERGY-Lala_Move-500mg/dL": {"b3_meaning": "OPEN_NO_EXPANSION", "crit_check_low_mg_dl": 40.0, "crit_check_high_mg_dl": 450.0, "sample_mg_dl": 500.0},
+    "กระเทียม2 ชะอม1": {"ratio": "2:1", "proportion_2_of_3": round(2.0 / 3.0, 4), "unit": "UNKNOWN"},
+    "HD_CC": {"meaning": "OPEN_2PART_UNDERSCORE_TOKEN"},
+    "NOTEBOOK_SYNC_S47_S71": {"anthology_source": "ANOTHER LIFE วรรณกรรมสถาปัตยกรรมEKadonis", "cite": "Notebook sources", "verbatim_records_in_session": "26..77", "records_1_25_status": "OPEN_PENDING_RAW_TEXT_IN_CHAT"},
+    "GROK_CONTINUUM_S49_S50": {"spine": "Rodgers_OE -> Sparse_CHOLMOD_HSL -> SHAKF_SRIF", "unified_in": "peanya_tgpsc_v61.py"},
+    "Hepatitis_B-L-O-C-D_E-A-T-แ-ล-ะ-ท-า-ง-เ-ด-ิ-น-ห-า-ย-ใ-จ": {"hepatitis_b": "HBV_TOPIC_SIM_ONLY", "l_o_c_d": "OPEN_NO_EXPANSION", "e_a_t": "OPEN_NO_EXPANSION", "thai_hyphen_decoded": "และทางเดินหายใจ", "clinical_validation": "NOT_ESTABLISHED"},
+    "GDP_WORST_CASE_S52_S71": {"term": "WORST_CASE_HISTORICAL_NADIR", "nesdc_2026_11_16_baseline_pct": 2.5, "historical_shocks_pct": [-6.2, -10.5, -15.0, -26.0], "corporate_financials": "USER_SUPPLIED_REQUIRED", "pdpa": "PDPA_REDACT_BANK_PII"},
+    "ป้าย_ทะเบียน_รถ_หมู่_บ้าน_กล้อง_วงจร_ปิด_เสา_ไฟ_ฟ้า_ใต้_ดิน_ท่อ_น้ำ": {"pipeline": ["LPR_Digest", "Domain_Perimeter", "Optical_Telemetry", "LowNoise_Power", "Hydro_Conduit"], "conduit_isolation_min_mm": 300.0, "room_v6_table": "municipal_infra_ledger"},
+    "ด่าน_ท่า_กรม_เดิน_ทาง_เรือ_ใบ_บิน_จักร_ใต้_ทะ_เล_ก้น_บึง_ใจ_โลก": {"raw_segments_count": 16, "gate_tier": ["ด่าน", "ท่า", "กรม(OPEN)"], "mobility_tier": ["เดินทาง", "เรือใบ", "บิน", "จักร(OPEN)"], "depth_core_tier": ["ใต้ทะเล", "ก้นบึง", "ใจโลก"]},
+    "Lifecycle-วัฏสังสาร_wata_ground": {"lifecycle": "SYSTEM_BOX_CYCLE_AND_ARISE_CEASE", "watasongsarn": "SAMSARA_KHANDHA_LOOP_BIRTH_48_VOID", "wata": "OPEN_PHONETIC_WATTA_LINK", "ground": {"engineering": "ELECTRICAL_LOW_NOISE_AND_GEO_ANCHOR", "epistemic": "EVIDENCE_GROUNDING_SEPARATION", "dhamma_contrast": "STATELESS_VOID_NO_ATTACHMENT_GROUND"}},
+    "MAGNETIC_CORE_GROUND": {"field": "FIELD_MAG_EARTH_CORE", "element": "CENTRAL_ELEMENT_ATTRACT_PULL_PUSH", "status": "OPEN_PHONETIC_AND_COSMIC_LINK", "phonetic_bridge": "สนาม_แม่_เหล็ก_ใจ_โลก_ธาตุ_กลาง_ดูด_ดึง_พลัก"},
+    "Holistic_แบริเออร์": {"meaning": "OPEN_HOLISTIC_3LAYER_BARRIER_TOKEN", "layers": ["Engineering", "Epistemic", "Homeostasis"]},
+    "CLEAN_TECH_CONTINUUM_S62": {"scope": "Isolated Math/Solver Spine (OE -> ETree/Symbolic Cholesky -> Multifrontal/Supernodal -> CHOLMOD/HSL -> AKF/SRIF)", "external_artifacts_ref": "/home/workdir/artifacts [USER_PROVIDED]"},
+    "DWARF_STAR_ANCHOR": {"query": "ดาว_แคระ_แคะ_8", "status": "OPEN_PHONETIC_COSMIC_LINK", "mapping": "STELLAR_EVOLUTION_OR_METAPHORICAL_8"},
+    "เชื่อม_แรง_โน้ม_ถ่วง": {"segments": ["เชื่อม", "แรง", "โน้ม", "ถ่วง"], "status": "OPEN_GRAVITY_ATTRACTION_ANCHOR_TOKEN", "links": ["MAGNETIC_CORE_GROUND", "DWARF_STAR_ANCHOR", "RK4_ATTRACTOR_1_21"]},
+    "DWARF_PLANET_RADIO_ANCHOR": {"query": "ดาว_แคระ_แคะ_8", "channel": "SCI_RADIO_8_60_1", "cadastre_sim": "EKASIT_DEEJUNDA_PEANYA_CO_LTD", "legal_claim_in_physical_reality": False, "provenance": "SIMULATION_HEURISTIC"},
+    "DWARF_CADASTRE_SIM_TOKEN": {"raw_token": "เจ้า-ของ_กรรม-สิทธิ์_ที่-ดิน_ดาว-แคระ-แคะ-ชื่อ-นาย-เอกสิทธิ์-ดีจันดา_ภาย-ใต้-บริษัท-พีอัญยา-จำกัด", "target_motif": "ดาว_แคระ_แคะ", "entity_ref": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "user_provided": True, "verified_fact": False, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC"},
+    "EXTRASOLAR_HYDROGEN_NADIR_1000_STARS": {"module": "EXTRASOLAR_HYDROGEN_NADIR_1000_STARS", "metric": "Lowest Hydrogen Abundance / Worst-Case Metallicity Depletion (SIMULATION_HEURISTIC)", "cadastre_sim": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "star_count": 1000, "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC"},
+    "EXTRASOLAR_ARGON_ABUNDANCE_200_STARS": {"module": "EXTRASOLAR_ARGON_ABUNDANCE_200_STARS", "metric": "Highest Historical Argon (Ar) Concentration / Volatile Enrichment (SIMULATION_HEURISTIC)", "cadastre_sim": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "star_count": 200, "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC"},
+    "EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS": {"module": "EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS", "metric": "Median / Mid-Range Historical Nitrogen (N2) Abundance Equilibrium (SIMULATION_HEURISTIC)", "cadastre_sim": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "star_count": 500, "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC"},
+    "EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS": {"module": "EXTRASOLAR_ZINC_CRYSTALLIZATION_NADIR_700_STARS", "metric": "Worst Historical Zinc (Zn) Crystallization Quality / Max Lattice Defect Density [METAPHORICAL_CRYSTALLIZATION_METRIC]", "cadastre_sim": "EKASIT_DEEJUNDA_PEANYA_CO_LTD (DBD:0125568038197)", "channels": ["SCI_RADIO_8_60_1", "UCM1_LWIR_25.8219THz"], "star_count": 700, "synthetic_catalog_only": True, "legal_claim_in_physical_reality": False, "legal_basis_note": "Outer Space Treaty 1967 Art. II non-appropriation principle", "provenance": "SIMULATION_HEURISTIC"},
+}
+
+LITERARY_SOURCE_TITLE = "ANOTHER LIFE วรรณกรรมสถาปัตยกรรมEKadonis"
+ANOTHER_LIFE_1_25_METADATA = {"range": "1..25", "raw_text_supplied_in_chat": False, "cite": "Notebook sources"}
+ANOTHER_LIFE_RECORDS_26_77: Dict[int, str] = {
+    26: "Karnchita rachasuk เมื่อนั้น สรรสรรค์ วิวาห์ เคหะ ปฐมนคร ดำเนินต่อ ร้านอิฐ จงจำได้",
+    27: "เธอนั่น คลื่นเคลง มาพบป่ะ คู่ใจพาหะสไตล์ยุโรบ เราตกใจ แอบยิ้ม ถูกจ้องจากเพื่อนนาง นางขอลายทางติดต่อเรา",
+    28: "เธอนั่นดำรงทาง มักสู่ค้าขาย พัฒนาต่อยอดวิชา ของตน",
+    29: "กาลนั้นเรายังครองมั่นหมาย ใจปอง จึงยั้งชั่งใจ หักห้ามมิผิดอีก",
+    30: "หากงามนั่น ยังตรึง มิบิดเรือนไป พร่ำบอก รู้หน ชอบได้ กระทำนั่นห้ามได้",
+    31: "แลเห็นรอยนั่น บนยิ้มกระจกเงา เชื่อมต่อมัจฉา รานุ สัญญา",
+    32: "เธอนั่นคราวเดียว พันธุชาตะ เชื้อสายวงศ์เดียว เทคนิคแพทยา",
+    33: "แม้มังสามิรดเนื้อหอมลมหายใจ วิญญานุนั่นกวนไปสู่นางที",
+    34: "หนักหนาแม่นั่นมิใช่พระมารดา กรรมแท้คนเรา มีแม่บังเกิด ยอมใจดีชาวบ้าน",
+    35: "พันเอ่ย พันผูก โสดาเอ่ย มาเถิด มานำ วงล้อม ด้วยกัน",
+    36: "ร้องรำ พร่ำร้อง ปราชญ์ ธนาตรา หอคอยมิสูง ผู้สูงมิเลือก ผู้เลือกตีตรา งาช้าง",
+    37: "บ่วงเอ่ยบ่วง หวงเอ่ยห่วง ล่วงรู้มินตรา จึงยินเสียงเห็น",
+    38: "ศักดาเอ่ยศักดา กาลก่อนยอมรับ กาลนี้ยอมรับ",
+    39: "ฐานเอ่ยฐาน ฐานนั่นหนักหนา ฐานะมิยอม กาลนี้ยอมแล้ว",
+    40: "ตราเอ่ยตรา ตานั่นมิมี หูนั่นแลเห็น อยู่เย็นเป็นใจ [ANOTHER-LIFE-SEAL-SERENE-40]",
+    41: "มานะมามา มามีมีเกิด มาเถิดญาหญิง [ANOTHER-LIFE-MANA-MAMI-41]",
+    42: "รองรับ รับรอง โฆษ วิปัสสนา พีอัญ มาหาอันยา รับฟ้องต่อกิจป่าวประกาศ [ANOTHER-LIFE-ANNOUNCE-VIPASSANA-42]",
+    43: "วางมนตมหาตรา รับมือ ยืนอักษร จรวจสอบพร้องแพทยา [ANOTHER-LIFE-MANTRA-SEAL-DOCTOR-43]",
+    44: "กั้งเอ่ยกั้งตั๊กแตน 7สียินไวปล่อยแสงไว กะเทาะหอย ดำรงชีพ [ANOTHER-LIFE-MANTIS-SHRIMP-44]",
+    45: "บุษฉา ฉานุ ฉลาดคือเจ้า คืบคลาน หดขยาย ดั่งคลื่นกระแสวน [ANOTHER-LIFE-BUSARA-WAVE-45]",
+    46: "แหวกมิว่าย อักษรจารึกหมึก [ANOTHER-LIFE-SWIM-INKSCRIPT-46]",
+    47: "บุญเอ่ย บุญมี แหวกว่าย นาคน้อย ฝากไว้แก่ทะเล [ANOTHER-LIFE-NAGA-SEA-47]",
+    48: "บุญฉา วิปัสนาฌาน วงหมื่นสี สรรหาได้มี ชาตะมิมี [ANOTHER-LIFE-VIPASSANA-VOID-48]",
+    49: "งูน้อยงูสมิง ทะเลลายแถบ หากินปลาน้อย เลื่อยมิว่าย แรงนั่นมากพิษบาด [ANOTHER-LIFE-SEA-SNAKE-49]",
+    50: "กระเทียม2 ชะอม1 -> บูรณาการสู่ 1-COPY-BOX-TGPSC [S_40]",
+    51: "ทำเอ่ยทำ ธรรมมิทำ ติดมั่ง สุขโข มามิฟัง หังยังวะ ปฐมนครเอ่ย เจ้าคลื่นโครง เวทนา เวทนา / ทำโทษะ มายะ ใจตน หนนั่นทางเรา [S_41]",
+    52: "วิทย์เอ่ยวิทย์ วิทยา ศาสตร์วิทยุ เสาเอ่ยเสาร์ วิทยุกลางแยก [S_42..S_45]",
+    53: "Diff Audit & Notebook Anchor Sync [v38=#26..#49 Full Verbatim Restoration S_46 | v42/v44=Lifecycle-Wata-Ground & Magnetic-Core S_46..S_53]",
+    54: "GDP2.5 / WORST_CASE_HISTORICAL_NADIR Stress Inquiry -> Epistemic Separation & Fail-Closed Brake Verification [S_47]",
+    55: "Governance & Enterprise Simulation Evolution [v42=Magnetic-Core-Ground S_53 | v44=Dwarf-Star Anchor ดาว_แคระ_แคะ_8 S_55] [S_48..S_55]",
+    56: "Real Macro Baseline (NESDC 2026-11-16: 2025 +2.4%, 2026f +2.5%) & Historical Worst-Case GDP Anti-Repeat Engine (1998 -10.5%, 2020 -6.2%, 1929 -15%/-26%) [S_52]",
+    57: "PDPA_REDACT_BANK_PII & Offline Local Stress Runner Integration (Zero-Store Financial Hygiene; mask_bank_ref_pdpa) [S_53..S_54]",
+    58: "[Branch v41 #56b] ป้าย_ทะเบียน_รถ_หมู่_บ้าน_กล้อง_วงจร_ปิด_เสา_ไฟ_ฟ้า_ใต้_ดิน_ท่อ_น้ำ -> Municipal Infra Telemetry, conduit>=300mm & Room V6 [S_51/S_56]",
+    59: "[Branch v41 #57b..#58b] Calculus Playground (Lyapunov V/V_dot + RK4 Attractor Eq=1.210000 + Joule) + Android NetSec/AAOS [S_52..S_56]",
+    60: "16-Segment Transit/Depth Token Stream (ด่าน_ท่า_กรม_เดิน_ทาง_เรือ_ใบ_บิน_จักร_ใต้_ทะ_เล_ก้น_บึง_ใจ_โลก) & Full Branch Merge [S_56]",
+    61: "Self-Contained S_57 Convergence: Restored full verbatim Acts I..IV, PeanyaCoreV47.kt (Khandha + GDP Brake), and peanya_tgpsc_v47.py into 1 unified box [S_57]",
+    62: "Box-Cycle S_58 Convergence: Integrated WORST_CASE_HISTORICAL_NADIR term, [cite: Notebook sources] provenance, box_cycle_step() engine, and NotebookLM <-> Local Python cycle [S_58]",
+    63: "All-Thread S_59 Convergence: Embedded Lifecycle-วัฏสังสาร_wata_ground in BOARD_TRACE_OPEN_TOKENS, upgraded wholesale single-timestamp parity, and unified Web Causal Graph HTML [S_59]",
+    64: "TGPSC-Lifecycle S_60 Convergence: Elevated Lifecycle-วัฏสังสาร_wata_ground to 5-stage executable orchestrator run_full_tgpsc_lifecycle() + TgpscLifecycleController + API route [S_60]",
+    65: "Holistic Barrier & Magnetic-Core S_61 Convergence: Merged v42.0 MAGNETIC_CORE_GROUND + Holistic_แบริเออร์ Gate into Lifecycle [S_61]",
+    66: "Clean Technical Spine S_62 Convergence: Integrated 1_COPY_BOX_TGPSC Definitive Technical Continuum (OE, ETree/Symbolic Cholesky, Multifrontal/Supernodal, CHOLMOD/HSL, AKF/SRIF) [S_62]",
+    67: "TGPSC-Lifecycle-Hold S_63 Convergence: Integrated v44.0 DWARF_STAR_ANCHOR (ดาว_แคระ_แคะ_8), เชื่อม_แรง_โน้ม_ถ่วง, and 3-Layer LifecycleHoldGate (Safety/Privacy/Epistemic-ATP Hold) [S_63]",
+    68: "[Branch v46 #56c] Dwarf-Planet Cadastre Simulation & Radio Wave 8_60_1 Anchor (SCI_RADIO_8_60_1; Legal Ownership: SIMULATION_HEURISTIC only) [S_56/S_64]",
+    69: "TGPSC-Lifecycle-Hold S_64 Thread Convergence: Merged v53.0 + v46.0 (DWARF_PLANET_RADIO_ANCHOR, SCI_RADIO_8_60_1, จาน–กาง–เสา (มิใช่เสาร์)) + Token #19 (DWARF_CADASTRE_SIM_TOKEN) with Outer Space Treaty 1967 Art. II Fail-Closed Guard + run_local_gdp_cli() + Rego strict not-missing deny [S_64]",
+    70: "TGPSC-Lifecycle-Hold S_65 Full Verification Pack Integration: Consolidated guardrails_test.rego, PeanyaCoreV55Test.kt, SQLite Append-Only verification commands & local checklist into 1 unified box (RECORDS #1..#25 remain OPEN/PENDING_RAW_TEXT) [S_65]",
+    71: "[Branch v47 #57b & S_66 Merge] Extrasolar 1000-Star Hydrogen Depletion (Historical Nadir) Cadastre Simulation integrated into #20 EXTRASOLAR_HYDROGEN_NADIR_1000_STARS + simulate_extrasolar_hydrogen_nadir_1000() + Kotlin/Rego/API v3 with Outer Space Treaty 1967 Art. II Fail-Closed Guard [S_57/S_66]",
+    72: "[Branch v48 #58c & S_67 Merge] Extrasolar 200-Star Argon Abundance Cadastre Simulation integrated into #21 EXTRASOLAR_ARGON_ABUNDANCE_200_STARS + simulate_extrasolar_argon_abundance_200() + Kotlin/Rego/API v3 (/api/v3/cosmic/extrasolar-argon-sim) with Outer Space Treaty 1967 Art. II Fail-Closed Guard [S_58/S_67]",
+    73: "[v38.0 Audit-Lock Restoration & S_68 Merge] Restored Evolution Chain (v16.1..v58.0), 5th Iron Rule (ไม่ลบวิวัฒนาการเดิม), คราวน์วัว/คราวน์=Cloud, SacredTextsComponent, RFC 8259 jsonStringEscape Kotlin/Python byte-parity, CLSI Crit <=40 or >=450 mg/dL, Norrish/TEMPO/UCM-1 exact metrics, Z3 (0x08/0xFF/0x02/0x01), and ArcSim surrogate vs Android FD solver Audit Note [S_48/S_68]",
+    74: "TGPSC-Lifecycle-Hold S_69 Full Thread Convergence Snapshot: Sealed all branches (v38, v46, v47, v48, v53..v59), restored Rego final_allow & inline Records #1..#25 Submission Template, and locked 1-COPY-BOX-TGPSC-LIFECYCLE-HOLD v59.0 [S_69]",
+    75: "[Branch v49 #59 & S_70 Merge] Extrasolar 500-Star Mid-Range Nitrogen Abundance Cadastre Simulation integrated into #22 EXTRASOLAR_NITROGEN_MID_RANGE_500_STARS + simulate_extrasolar_nitrogen_mid_range_500() + Kotlin/Rego/API v3 (/api/v3/cosmic/extrasolar-nitrogen-sim) [S_59/S_70]",
+    76: "[S_70 Zinc Survey & v60.0 Convergence] Extrasolar 700-Star Worst Zinc (Zn) Crystallization Cadastre Simulation (metaphorical plasma/crystallization heuristic; legal_claim_in_physical_reality=false per Outer Space Treaty 1967 Art. II) integrated into #23 + simulate_extrasolar_zinc_crystallization_nadir_700() + FILE 2A/2B XML split + guardrails.rego missing-conduit fix + causal_graph_v60.html XSS-safe SVG [S_70]",
+    77: "[S_71 Thread Evolution & Full-Stack Regression Lock] Integrated v61.0 // S_71: restored v37 KhandhaStage/KhandhaLoopController into PeanyaCoreV61.kt, unified v49 Cholesky Rodgers Information-Form (rodgers_info_form_cholesky) + prev_sha256-chained AppendOnlyCadastreLedger into peanya_tgpsc_v61.py, and restored full Westgard/CLSI/Hall-of-Shame/4-Cadastre test assertions in TestPeanyaTgpscLifecycleHoldV61 [S_71]",
+}
+
+def compute_lineage_anchor() -> Dict[str, object]:
+    ordered = [[k, ANOTHER_LIFE_RECORDS_26_77[k]] for k in sorted(ANOTHER_LIFE_RECORDS_26_77)]
+    canon = json.dumps({"title": LITERARY_SOURCE_TITLE, "state": "S_71", "cite": "Notebook sources", "records_1_25_raw_text_in_chat": False, "records": ordered}, separators=(",", ":"), ensure_ascii=False)
+    return {"literary_source": LITERARY_SOURCE_TITLE, "cite": "Notebook sources", "records_1_25_raw_text_in_chat": False, "verbatim_count": len(ANOTHER_LIFE_RECORDS_26_77), "verbatim_range": "26..77", "sha256": sha256_hex(canon), "fnv1a64": fnv1a_64(canon)}
+
+THAILAND_77_PROVINCES: Tuple[Tuple[str, str, str], ...] = (
+    ("KBI","กระบี่","Krabi"),("BKK","กรุงเทพมหานคร","Bangkok"),("KRI","กาญจนบุรี","Kanchanaburi"),("KSN","กาฬสินธุ์","Kalasin"),
+    ("KPT","กำแพงเพชร","Kamphaeng Phet"),("KKN","ขอนแก่น","Khon Kaen"),("CTI","จันทบุรี","Chanthaburi"),("CCO","ฉะเชิงเทรา","Chachoengsao"),
+    ("CBI","ชลบุรี","Chon Buri"),("CNT","ชัยนาท","Chai Nat"),("CPM","ชัยภูมิ","Chaiyaphum"),("CPN","ชุมพร","Chumphon"),
+    ("CRI","เชียงราย","Chiang Rai"),("CMI","เชียงใหม่","Chiang Mai"),("TRG","ตรัง","Trang"),("TRT","ตราด","Trat"),
+    ("TAK","ตาก","Tak"),("NYK","นครนายก","Nakhon Nayok"),("NPT","นครปฐม","Nakhon Pathom"),("NPM","นครพนม","Nakhon Phanom"),
+    ("NMA","นครราชสีมา","Nakhon Ratchasima"),("NRT","นครศรีธรรมราช","Nakhon Si Thammarat"),("NSN","นครสวรรค์","Nakhon Sawan"),("NBI","นนทบุรี","Nonthaburi"),
+    ("NWT","นราธิวาส","Narathiwat"),("NAN","น่าน","Nan"),("BKN","บึงกาฬ","Bueng Kan"),("BRM","บุรีรัมย์","Buri Ram"),
+    ("PTE","ปทุมธานี","Pathum Thani"),("PKN","ประจวบคีรีขันธ์","Prachuap Khiri Khan"),("PRI","ปราจีนบุรี","Prachin Buri"),("PTN","ปัตตานี","Pattani"),
+    ("PYO","พะเยา","Phayao"),("AYA","พระนครศรีอยุธยา","Phra Nakhon Si Ayutthaya"),("PNA","พังงา","Phangnga"),("PLG","พัทลุง","Phatthalung"),
+    ("PCK","พิจิตร","Phichit"),("PLK","พิษณุโลก","Phitsanulok"),("PBI","เพชรบุรี","Phetchaburi"),("PNB","เพชรบูรณ์","Phetchabun"),
+    ("PRE","แพร่","Phrae"),("PKT","ภูเก็ต","Phuket"),("MKM","มหาสารคาม","Maha Sarakham"),("MDH","มุกดาหาร","Mukdahan"),
+    ("MSN","แม่ฮ่องสอน","Mae Hong Son"),("YST","ยโสธร","Yasothon"),("YLA","ยะลา","Yala"),("RET","ร้อยเอ็ด","Roi Et"),
+    ("RNG","ระนอง","Ranong"),("RYG","ระยอง","Rayong"),("RBR","ราชบุรี","Ratchaburi"),("LRI","ลพบุรี","Lop Buri"),
+    ("LPG","ลำปาง","Lampang"),("LPN","ลำพูน","Lamphun"),("LEI","เลย","Loei"),("SSK","ศรีสะเกษ","Si Sa Ket"),
+    ("SNK","สกลนคร","Sakon Nakhon"),("SKA","สงขลา","Songkhla"),("STN","สตูล","Satun"),("SPK","สมุทรปราการ","Samut Prakan"),
+    ("SKM","สมุทรสงคราม","Samut Songkhram"),("SKN","สมุทรสาคร","Samut Sakhon"),("SKW","สระแก้ว","Sa Kaeo"),("SRI","สระบุรี","Saraburi"),
+    ("SBR","สิงห์บุรี","Sing Buri"),("STI","สุโขทัย","Sukhothai"),("SPB","สุพรรณบุรี","Suphan Buri"),("SNI","สุราษฎร์ธานี","Surat Thani"),
+    ("SRN","สุรินทร์","Surin"),("NKI","หนองคาย","Nong Khai"),("NBP","หนองบัวลำภู","Nong Bua Lam Phu"),("ATG","อ่างทอง","Ang Thong"),
+    ("ACR","อำนาจเจริญ","Amnat Charoen"),("UDN","อุดรธานี","Udon Thani"),("UTT","อุตรดิตถ์","Uttaradit"),("UTI","อุทัยธานี","Uthai Thani"),
+    ("UBN","อุบลราชธานี","Ubon Ratchathani"),
+)
+
+THAILAND_22_BASINS_2564: Tuple[Tuple[int, str, str, str], ...] = (
+    (1,"ลุ่มน้ำสาละวิน","Salween","ONWR_R1"),(2,"ลุ่มน้ำโขงเหนือ","Northern Mekong","ONWR_R1"),(3,"ลุ่มน้ำโขงตะวันออกเฉียงเหนือ","Northeastern Mekong","ONWR_R3"),
+    (4,"ลุ่มน้ำชี","Chi","ONWR_R3"),(5,"ลุ่มน้ำมูล","Mun","ONWR_R3"),(6,"ลุ่มน้ำปิง","Ping","ONWR_R1"),(7,"ลุ่มน้ำวัง","Wang","ONWR_R1"),
+    (8,"ลุ่มน้ำยม","Yom","ONWR_R1"),(9,"ลุ่มน้ำน่าน","Nan","ONWR_R1"),(10,"ลุ่มน้ำเจ้าพระยา","Chao Phraya","ONWR_R2"),(11,"ลุ่มน้ำสะแกกรัง","Sakae Krang","ONWR_R2"),
+    (12,"ลุ่มน้ำป่าสัก","Pasak","ONWR_R2"),(13,"ลุ่มน้ำท่าจีน","Tha Chin","ONWR_R2"),(14,"ลุ่มน้ำแม่กลอง","Mae Klong","ONWR_R2"),(15,"ลุ่มน้ำบางปะกง","Bang Pakong","ONWR_R2"),
+    (16,"ลุ่มน้ำโตนเลสาบ","Tonle Sap","ONWR_R2"),(17,"ลุ่มน้ำชายฝั่งทะเลตะวันออก","East Coast Gulf","ONWR_R2"),(18,"ลุ่มน้ำเพชรบุรี - ประจวบคีรีขันธ์","Phetchaburi - Prachuap Khiri Khan","ONWR_R2"),
+    (19,"ลุ่มน้ำภาคใต้ฝั่งตะวันออกตอนบน","Upper Southern East Coast","ONWR_R4"),(20,"ลุ่มน้ำทะเลสาบสงขลา","Songkhla Lake","ONWR_R4"),
+    (21,"ลุ่มน้ำภาคใต้ฝั่งตะวันออกตอนล่าง","Lower Southern East Coast","ONWR_R4"),(22,"ลุ่มน้ำภาคใต้ฝั่งตะวันตก","Southern West Coast","ONWR_R4"),
+)
+
+def wright_model(q: float = 0.05, f_inbred: float = 0.25) -> Dict[str, float]:
+    po = q ** 2; pi = po * (1.0 - f_inbred) + q * f_inbred
+    return {"p_open": round(po, 6), "p_inbred": round(pi, 6), "multiplier": round(pi / po, 4)}
+def mcm_survival(f_inbred: float = 0.25) -> float: return round(math.exp(-(0.021 + 0.485 * f_inbred)), 6)
+def langmuir_theta(ligand_m: float = 1e-9, kd_m: float = 1.15e-11, temp_c: float = 37.0) -> float:
+    if not (35.0 <= temp_c <= 40.0): raise ValueError("FAIL-CLOSED: Temp outside [35.0..40.0]C")
+    return round(ligand_m / (ligand_m + kd_m), 6)
+def safety_amlo_screen(ki67_pct: float, egfr: float, alt_uln: float, ast_uln: float, contraindicated: bool, cash_thb: float, wire_thb: float, hbv_flagged: bool = False, respiratory_flagged: bool = False) -> Dict[str, object]:
+    cf, af = [], []
+    if ki67_pct > 0.0: cf.append("EXCL_KI67_GT_0")
+    if egfr < 30.0: cf.append("EXCL_EGFR_LT_30")
+    if alt_uln > 3.0 or ast_uln > 3.0: cf.append("EXCL_TRANSAMINASE_GT_3X_ULN")
+    if contraindicated: cf.append("EXCL_CONTRAINDICATED")
+    if hbv_flagged: cf.append("SIM_HBV_LIVER_AXIS")
+    if respiratory_flagged: cf.append("SIM_RESPIRATORY_AXIS")
+    if cash_thb >= 2_000_000: af.append("AMLO_CASH_GE_2M_THB")
+    if wire_thb >= 5_000_000: af.append("AMLO_WIRE_GE_5M_THB")
+    return {"clinical_eligible": not cf, "clinical_flags": cf, "amlo_report_required": bool(af), "amlo_flags": af, "provenance": "SIMULATION_HEURISTIC"}
+
+def evaluate_wholesale_order(order_id: str, buyer_reg_no: str, province_code: str, basin_id: int, amount_thb: float, payment_channel: str, safety: Dict[str, object]) -> Dict[str, object]:
+    if province_code not in {p[0] for p in THAILAND_77_PROVINCES} or basin_id not in {b[0] for b in THAILAND_22_BASINS_2564}:
+        raise ValueError("FAIL-CLOSED: Invalid province_code or basin_id.")
+    ts = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+    cash = amount_thb if payment_channel.upper() == "CASH" else 0.0; wire = amount_thb if payment_channel.upper() == "WIRE" else 0.0
+    scr = safety_amlo_screen(float(safety.get("ki67_pct", 0.0)), float(safety.get("egfr", 90.0)), float(safety.get("alt_uln", 1.0)), float(safety.get("ast_uln", 1.0)), bool(safety.get("contraindicated", False)), cash, wire, bool(safety.get("hbv_flagged", False)), bool(safety.get("respiratory_flagged", False)))
+    canon = json.dumps([ts, order_id, buyer_reg_no, province_code, basin_id, amount_thb, payment_channel.upper()], separators=(",", ":"), ensure_ascii=False)
+    return {"timestamp_iso": ts, "single_timestamp_parity": True, "order_id": order_id, "accepted_for_simulation": scr["clinical_eligible"], "amlo_report_required": scr["amlo_report_required"], "screen": scr, "digest_sha256": sha256_hex(canon), "digest_fnv1a64": fnv1a_64(canon)}
+
+ARCSIM_PRESETS = {"ATMOSPHERIC_REFERENCE":(5.0,1.0),"COLD_IGNITION":(2.0,0.6),"ARC_STABILITY_TEST":(8.0,1.5),"MAXIMUM_FIELD_REVERSAL":(12.0,4.5),"LONG_GAP_DIFFUSE":(18.0,2.2)}
+
+@dataclass
+class ArcSimResult:
+    z_mm: List[float]; phi_real: List[float]; phi_eff: List[float]; e_z: List[float]; delta_phi_overshoot: float; te_max: float
+
+def run_arcsim_1000(gap_mm: float = 5.0, boost: float = 1.0, se33: bool = False, num_points: int = 1000) -> ArcSimResult:
+    """Lightweight monotonic/surrogate profile (E_z < 0 across gap); Android FD solver handles full E_z > 0 reversal."""
+    if not (1.0 <= gap_mm <= 20.0) or not (0.5 <= boost <= 5.0): raise ValueError("FAIL-CLOSED: Bounds violated.")
+    mult = 1.25 if se33 else 1.0; dz = (gap_mm * 1e-3) / (num_points - 1); v_anode = 2500.0 * (gap_mm / 1000.0) * boost * mult
+    z_mm, pr, pe = [], [], []
+    for i in range(num_points):
+        xi = i / (num_points - 1); z_mm.append(xi * gap_mm); bp = v_anode * xi
+        ov = max(0.0, boost - 1.8) * 3.5 * math.sin(math.pi * xi) * math.exp(-2.0 * xi)
+        pr.append(bp); pe.append(bp + ov)
+    ez = [-(pe[i + 1] - pe[i]) / dz for i in range(num_points - 1)]; ez.append(ez[-1])
+    return ArcSimResult(z_mm, pr, pe, ez, max(a - b for a, b in zip(pe, pr)), 300.0 + 4500.0 * boost * mult)
+
+def build_headless_pdf_1_4(sim: ArcSimResult, preset_name: str = "ATMOSPHERIC_REFERENCE") -> bytes:
+    esc = lambda s: s.encode("latin-1", "replace").decode("latin-1").replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    cmds = [f"BT /F1 26 Tf 72 1680 Td ({esc(f'PEANYA ARCSIM [{preset_name}]')}) Tj ET", "1.5 w 72 1200 m 1168 1200 l S 72 1200 m 72 1580 l S"]
+    mp, mz = max(max(sim.phi_eff), 1e-6), max(sim.z_mm[-1], 1e-6); idxs = list(range(0, len(sim.z_mm), 10))
+    if idxs[-1] != len(sim.z_mm) - 1: idxs.append(len(sim.z_mm) - 1)
+    for pos, ni in enumerate(idxs): cmds.append(f"{72.0 + (sim.z_mm[ni]/mz)*1096.0:.2f} {1200.0 + (sim.phi_eff[ni]/mp)*360.0:.2f} {'m' if pos==0 else 'l'}")
+    cmds.append("S")
+    for s_idx in range(7):
+        ni = min(len(sim.z_mm) - 1, round(s_idx * (len(sim.z_mm) - 1) / 6))
+        cmds.append(f"BT /F1 14 Tf 72 {1095 - s_idx*28} Td ({esc(f'S{s_idx+1}: z={sim.z_mm[ni]:.2f}mm phi={sim.phi_eff[ni]:.4f}V Ez={sim.e_z[ni]:.2f}V/m')}) Tj ET")
+    sb = "\n".join(cmds).encode("latin-1")
+    objs = [b"1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n", b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n", b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 1240 1754] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n", b"4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n", f"5 0 obj << /Length {len(sb)} >>\nstream\n".encode("latin-1") + sb + b"\nendstream endobj\n"]
+    out = bytearray(b"%PDF-1.4\n"); offs = [0]
+    for o in objs: offs.append(len(out)); out.extend(o)
+    xs = len(out); out.extend(f"xref\n0 {len(offs)}\n0000000000 65535 f \n".encode("latin-1"))
+    for of in offs[1:]: out.extend(f"{of:010d} 00000 n \n".encode("latin-1"))
+    out.extend(f"trailer << /Size {len(offs)} /Root 1 0 R >>\nstartxref\n{xs}\n%%EOF\n".encode("latin-1"))
+    return bytes(out)
+
+def export_forensic_csv(rows: List[Dict[str, str]], anonymize_pdpa: bool = True) -> str:
+    if not rows: return ""
+    buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\r\n"); w.writeheader()
+    for r in rows:
+        c = dict(r)
+        if anonymize_pdpa and "subject_id" in c: c["subject_id"] = "ANON_" + sha256_hex(c["subject_id"])[:12]
+        w.writerow(c)
+    body = buf.getvalue()
+    return body + f"# RFC4180_SHA256={sha256_hex(body)},FNV1A_64={fnv1a_64(body)}\r\n"
+
+def export_causal_graph_svg(nodes: List[str], edges: List[Tuple[str, str, str]], query: str = "", edge_filter: Optional[str] = None) -> str:
+    w = max(420, len(nodes) * 160); q = query.strip().lower(); matched = {n for n in nodes if not q or q in n.lower()}
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="180">']; pos = {n: (80 + i * 150, 90) for i, n in enumerate(nodes)}
+    for s, d, lbl in edges:
+        if s in pos and d in pos:
+            x1, y1 = pos[s]; x2, y2 = pos[d]; op = "1.0" if (edge_filter is None or lbl == edge_filter) and (s in matched or d in matched) else "0.2"
+            parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#4a5568" stroke-width="2" opacity="{op}"/>')
+            parts.append(f'<text x="{(x1+x2)//2}" y="{y1-12}" font-size="11" text-anchor="middle" opacity="{op}">{html.escape(lbl, quote=True)}</text>')
+    for n, (x, y) in pos.items():
+        op = "1.0" if n in matched else "0.25"
+        parts.append(f'<circle cx="{x}" cy="{y}" r="26" fill="#1a365d" opacity="{op}"/>')
+        parts.append(f'<text x="{x}" y="{y+4}" fill="#ffffff" font-size="11" text-anchor="middle" opacity="{op}">{html.escape(n, quote=True)}</text>')
+    return "\n".join(parts + ["</svg>"])
+
+if FastAPI is not None:
+    app = FastAPI(title="PEANYA x EKADONIS TGPSC-LIFECYCLE-HOLD API v3", version="61.0")
+    class BioSimReq(BaseModel): q: float = 0.05; f_inbred: float = 0.25; ligand_m: float = 1e-9; kd_m: float = 1.15e-11; temp_c: float = 37.0
+    class QcReq(BaseModel): tea: float = 10.0; bias: float = 1.2; cv: float = 1.4
+    class WestgardReq(BaseModel): values: List[float]; mean: float; sd: float; peer_value: Optional[float] = None
+    class ClsiReq(BaseModel): value_mg_dl: float; crit_low: float = 40.0; crit_high: float = 450.0; westgard_status: str = "PASS"; delta_pct: float = 0.0
+    class KlothoReq(BaseModel): egfr: float; fgf23_pg_ml: float = 45.0; temp_c: float = 37.0
+    class SrifReq(BaseModel): a_matrix: List[List[float]]; b_vector: List[float]
+    class OeReq(BaseModel): y: List[float]; x_a: List[float]; k_mat: List[List[float]]; s_y: List[List[float]]; s_a: List[List[float]]
+    class BpmReq(BaseModel): steps: int = 120; seed: int = 42
+    class CalculusReq(BaseModel): x0: float = 2.5; alpha: float = 1.2; beta: float = 0.4; dt: float = 0.05; steps: int = 300
+    class InfraIngestReq(BaseModel): node_id: str; raw_license_plate: str; raw_cctv_frame: str; conduit_isolation_mm: float; power_noise_db: float; hydro_flow_lps: float
+    class GdpStressReq(BaseModel): annual_revenue_thb: float; gross_margin_ratio: float; annual_fixed_cost_thb: float; cash_reserve_thb: float; annual_debt_service_thb: float; fx_unhedged_debt_ratio: float = 0.0; gdp_beta: float = 1.5; scenario_key: Optional[str] = None
+    class SafetyReq(BaseModel): ki67_pct: float = 0.0; egfr: float = 90.0; alt_uln: float = 1.0; ast_uln: float = 1.0; contraindicated: bool = False; cash_thb: float = 0.0; wire_thb: float = 0.0; hbv_flagged: bool = False; respiratory_flagged: bool = False
+    class WholesaleOrderReq(BaseModel): order_id: str; buyer_reg_no: str; province_code: str; basin_id: int; amount_thb: float; payment_channel: str; safety: SafetyReq
+    class LifecycleHoldReq(BaseModel): stimulus: str = "S_71_LIFECYCLE_HOLD"; node_id: str = "NODE-07"; raw_plate: str = "กข-1234"; conduit_mm: float = 350.0; temp_c: float = 37.0; egfr: float = 92.0; crit_value_mg_dl: float = 100.0; ack_minutes: Optional[float] = None; claim_physical_celestial_ownership: bool = False
+    class HoldEvalReq(BaseModel): conduit_mm: float = 350.0; temp_c: float = 37.0; egfr: float = 92.0; lyapunov_v_dot: float = -0.5; crit_value_mg_dl: float = 100.0; ack_minutes: Optional[float] = None; pdpa_zero_store: bool = True; cleartext_http: bool = False; claim_physical_celestial_ownership: bool = False
+    class ExtrasolarNadirReq(BaseModel): star_count: int = 1000; seed: int = 57; lyapunov_v_dot: float = -0.5; claim_physical_celestial_ownership: bool = False
+    class ExtrasolarArgonReq(BaseModel): star_count: int = 200; seed: int = 58; lyapunov_v_dot: float = -0.5; claim_physical_celestial_ownership: bool = False
+    class ExtrasolarNitrogenReq(BaseModel): star_count: int = 500; seed: int = 59; lyapunov_v_dot: float = -0.5; claim_physical_celestial_ownership: bool = False
+    class ExtrasolarZincReq(BaseModel): star_count: int = 700; seed: int = 70; lyapunov_v_dot: float = -0.5; claim_physical_celestial_ownership: bool = False
+
+    @app.post("/api/v3/bio/simulate")
+    def api_bio(req: BioSimReq):
+        try: th = langmuir_theta(req.ligand_m, req.kd_m, req.temp_c)
+        except ValueError as e: raise HTTPException(400, str(e))
+        return {"wright": wright_model(req.q, req.f_inbred), "mcm_survival": mcm_survival(req.f_inbred), "langmuir_theta": th, "provenance": "SIMULATION_HEURISTIC"}
+    @app.post("/api/v3/qc/sigma")
+    def api_qc(req: QcReq): return six_sigma_qc(req.tea, req.bias, req.cv)
+    @app.post("/api/v3/qc/westgard")
+    def api_wg(req: WestgardReq):
+        try: return westgard_evaluate(req.values, req.mean, req.sd, req.peer_value)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/qc/clsi")
+    def api_clsi(req: ClsiReq):
+        try: return clsi_autoverify_and_critcheck(req.value_mg_dl, req.crit_low, req.crit_high, req.westgard_status, req.delta_pct)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/klotho/simulate")
+    def api_klotho(req: KlothoReq):
+        try: return klotho_axis_simulate(req.egfr, req.fgf23_pg_ml, req.temp_c)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/math/srif")
+    def api_srif(req: SrifReq):
+        try: r = thin_qr_srif_solve(req.a_matrix, req.b_vector); return {"x_hat": r.x_hat, "r_upper": r.r_upper, "covariance": r.covariance, "residual_norm": r.residual_norm}
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/math/optimal-estimation")
+    def api_oe(req: OeReq):
+        try: r = rodgers_info_form_cholesky(req.y, req.x_a, req.k_mat, req.s_y, req.s_a); return {"x_hat": r.x_hat, "s_hat": r.s_hat, "averaging_kernel_a": r.averaging_kernel_a, "dfs": r.dfs, "cost_j": r.cost_j}
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/math/shakf-bpm-benchmark")
+    def api_bpm(req: BpmReq): return run_bpm_synthetic_benchmark(req.steps, req.seed)
+    @app.post("/api/v3/math/calculus-playground")
+    def api_calc(req: CalculusReq):
+        try: return rk4_attractor_integrate(req.x0, req.alpha, req.beta, req.dt, req.steps)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/infra/telemetry/ingest")
+    def api_infra_ingest(req: InfraIngestReq):
+        try: return ingest_municipal_infra_node(req.node_id, req.raw_license_plate, req.raw_cctv_frame, req.conduit_isolation_mm, req.power_noise_db, req.hydro_flow_lps)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.get("/api/v3/infra/node/snapshot")
+    def api_infra_snap(): return {"count": len(INFRA_NODE_LEDGER), "latest": INFRA_NODE_LEDGER[-1] if INFRA_NODE_LEDGER else None}
+    @app.post("/api/v3/governance/gdp-stress")
+    def api_gdp(req: GdpStressReq):
+        corp = PeanyaCorporateFinancials(req.annual_revenue_thb, req.gross_margin_ratio, req.annual_fixed_cost_thb, req.cash_reserve_thb, req.annual_debt_service_thb, req.fx_unhedged_debt_ratio, req.gdp_beta)
+        try: return simulate_peanya_worst_case_gdp(corp, req.scenario_key) if req.scenario_key else run_all_historical_stress_matrix(corp)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/safety/screen")
+    def api_safety(req: SafetyReq): return safety_amlo_screen(req.ki67_pct, req.egfr, req.alt_uln, req.ast_uln, req.contraindicated, req.cash_thb, req.wire_thb, req.hbv_flagged, req.respiratory_flagged)
+    @app.post("/api/v3/wholesale/order")
+    def api_wholesale(req: WholesaleOrderReq):
+        try:
+            safety_dict = req.safety.model_dump() if hasattr(req.safety, "model_dump") else vars(req.safety)
+            return evaluate_wholesale_order(req.order_id, req.buyer_reg_no, req.province_code, req.basin_id, req.amount_thb, req.payment_channel, safety_dict)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/lifecycle/execute")
+    def api_lifecycle(req: LifecycleHoldReq):
+        try: return run_full_tgpsc_lifecycle_hold(req.stimulus, req.node_id, req.raw_plate, req.conduit_mm, req.temp_c, req.egfr, req.crit_value_mg_dl, req.ack_minutes, None, req.claim_physical_celestial_ownership)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/lifecycle/hold/evaluate")
+    def api_hold_eval(req: HoldEvalReq):
+        return lifecycle_hold_evaluate(req.conduit_mm, req.temp_c, req.egfr, req.lyapunov_v_dot, req.crit_value_mg_dl, req.ack_minutes, req.pdpa_zero_store, req.cleartext_http, True, req.claim_physical_celestial_ownership)
+    @app.post("/api/v3/cosmic/extrasolar-nadir-sim")
+    def api_extrasolar_nadir(req: ExtrasolarNadirReq):
+        try: return simulate_extrasolar_hydrogen_nadir_1000(req.star_count, req.seed, req.lyapunov_v_dot, req.claim_physical_celestial_ownership)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/cosmic/extrasolar-argon-sim")
+    def api_extrasolar_argon(req: ExtrasolarArgonReq):
+        try: return simulate_extrasolar_argon_abundance_200(req.star_count, req.seed, req.lyapunov_v_dot, req.claim_physical_celestial_ownership)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/cosmic/extrasolar-nitrogen-sim")
+    def api_extrasolar_nitrogen(req: ExtrasolarNitrogenReq):
+        try: return simulate_extrasolar_nitrogen_mid_range_500(req.star_count, req.seed, req.lyapunov_v_dot, req.claim_physical_celestial_ownership)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.post("/api/v3/cosmic/extrasolar-zinc-sim")
+    def api_extrasolar_zinc(req: ExtrasolarZincReq):
+        try: return simulate_extrasolar_zinc_crystallization_nadir_700(req.star_count, req.seed, req.lyapunov_v_dot, req.claim_physical_celestial_ownership)
+        except ValueError as e: raise HTTPException(400, str(e))
+    @app.get("/api/v3/geo/thailand")
+    def api_geo(): return {"province_count": len(THAILAND_77_PROVINCES), "basin_count": len(THAILAND_22_BASINS_2564), "provinces": THAILAND_77_PROVINCES, "basins_2564": THAILAND_22_BASINS_2564}
+    @app.get("/api/v3/telemetry/snapshot")
+    def api_snap(): return {"state": "S_71", "tgpsc_version": "61.0", "equilibrium_index": 1.21, "gdp_baseline_nesdc_2026f_pct": 2.5, "ucm1_calc_thz": 25.809931, "ucm1_spec_thz": 25.8219, "lineage_anchor": compute_lineage_anchor(), "clinical_validation": "NOT_ESTABLISHED"}
+    @app.get("/api/v3/consolidate/copybox")
+    def api_box(): return {"master_version": "TGPSC-LIFECYCLE-HOLD-61.0", "state": "S_71", "entity": "PEANYA CO., LTD.", "dbd": "0125568038197", "fnv1a64_peanya": fnv1a_64("PEANYA"), "board_trace": BOARD_TRACE_OPEN_TOKENS, "lineage_anchor": compute_lineage_anchor()}
+
+class TestPeanyaTgpscLifecycleHoldV61(unittest.TestCase):
+    def test_lifecycle_hold_gate_4_extrasolar_cadastres_and_chaining(self):
+        lc = run_full_tgpsc_lifecycle_hold("S_71_TEST", "NODE-07", "กข-8888", 350.0, 37.0, 92.0, 100.0, None)
+        self.assertEqual((lc["lifecycle_state"], lc["wata"]), ("S_71", "OPEN_PHONETIC_WATTA_LINK"))
+        self.assertEqual(lc["extrasolar_nadir"]["star_count"], 1000)
+        self.assertEqual(lc["extrasolar_argon"]["star_count"], 200)
+        self.assertEqual(lc["extrasolar_nitrogen"]["star_count"], 500)
+        self.assertEqual(lc["extrasolar_zinc"]["star_count"], 700)
+        self.assertEqual(lc["extrasolar_zinc"]["metric_nature"], "METAPHORICAL_CRYSTALLIZATION_METRIC")
+        for key in ("extrasolar_nadir", "extrasolar_argon", "extrasolar_nitrogen", "extrasolar_zinc"):
+            self.assertTrue(lc[key]["synthetic_catalog_only"] and not lc[key]["legal_claim_in_physical_reality"])
+        self.assertTrue(lc["hold_gate"]["release_allowed"] and lc["holistic_barrier"]["passed"] and lc["stage_5_stateless_void_cleared"])
+        self.assertEqual(lc["stage_3_khandha_gain"], 1.618)
+        hold_lo = lifecycle_hold_evaluate(crit_value_mg_dl=35.0, ack_minutes=None)
+        self.assertFalse(hold_lo["release_allowed"] and "CRITICAL_VALUE_HOLD_LE_15M" not in hold_lo["holds_engaged"])
+        self.assertTrue(lifecycle_hold_evaluate(crit_value_mg_dl=35.0, ack_minutes=10.0)["release_allowed"])
+        for bad_fn in (
+            lambda: simulate_extrasolar_hydrogen_nadir_1000(1000, 57, 0.0, False),
+            lambda: simulate_extrasolar_hydrogen_nadir_1000(1000, 57, -0.5, True),
+            lambda: simulate_extrasolar_argon_abundance_200(200, 58, 0.0, False),
+            lambda: simulate_extrasolar_argon_abundance_200(200, 58, -0.5, True),
+            lambda: simulate_extrasolar_nitrogen_mid_range_500(500, 59, 0.0, False),
+            lambda: simulate_extrasolar_nitrogen_mid_range_500(500, 59, -0.5, True),
+            lambda: simulate_extrasolar_zinc_crystallization_nadir_700(700, 70, 0.0, False),
+            lambda: simulate_extrasolar_zinc_crystallization_nadir_700(700, 70, -0.5, True),
+            lambda: run_full_tgpsc_lifecycle_hold("LEGAL_BLOCK", "NODE-07", "กข-8888", 350.0, 37.0, 92.0, 100.0, None, None, True),
+            lambda: run_full_tgpsc_lifecycle_hold("CRIT_UNACKED", "NODE-07", "กข-8888", 350.0, 37.0, 92.0, 500.0, None),
+            lambda: run_full_tgpsc_lifecycle_hold("BAD_CONDUIT", "NODE-07", "กข-8888", 200.0, 37.0, 92.0),
+        ):
+            with self.assertRaises(ValueError): bad_fn()
+        ledger = AppendOnlyCadastreLedger()
+        e1 = ledger.append("2026-11-17T06:48:00Z", "REC-75-N2", lc["extrasolar_nitrogen"])
+        e2 = ledger.append("2026-11-17T06:48:01Z", "REC-76-ZN", lc["extrasolar_zinc"])
+        self.assertEqual(e2["prev_sha256"], e1["sha256"])
+
+    def test_symbolic_sparse_cholesky_and_rodgers_parity(self):
+        tri = symbolic_cholesky_pattern(4, [(0, 1), (1, 2), (2, 3)])
+        self.assertEqual((tri["parent"], tri["nnz_l"]), ([1, 2, 3, -1], 7))
+        self.assertEqual(compute_elimination_tree(4, [(0, 1), (2, 3)]), [1, -1, 3, -1])
+        oe1 = rodgers_optimal_estimation([1.0, 5.0], [0.0, 0.0], [[1.0, 0.0], [0.0, 0.0]], [[0.25, 0.0], [0.0, 1.0]], mat_eye(2))
+        oe2 = rodgers_info_form_cholesky([1.0, 5.0], [0.0, 0.0], [[1.0, 0.0], [0.0, 0.0]], [[0.25, 0.0], [0.0, 1.0]], mat_eye(2))
+        self.assertAlmostEqual(oe1.dfs, 0.8, places=9)
+        self.assertAlmostEqual(oe1.dfs, oe2.dfs, places=9)
+        self.assertAlmostEqual(oe1.x_hat[0], oe2.x_hat[0], places=9)
+
+    def test_crypto_pdpa_wholesale_lineage_and_csv(self):
+        self.assertEqual(fnv1a_64("PEANYA"), "cfa279648f797bf3")
+        key = b"peanya-hmac-key-0125568038197"
+        rec = create_single_timestamp_audit("S_71|CAPSULE/V61", '{"eq":1.21}', key)
+        self.assertNotIn("\\/", rec.canonical_input)
+        self.assertTrue(rec.timestamp_iso.endswith("Z") and constant_time_equals(rec.hmac_sha256, hmac_sha256_hex(key, rec.canonical_input)))
+        ws = evaluate_wholesale_order("ORD-71", "0125568038197", "BKK", 10, 2_500_000.0, "CASH", {})
+        self.assertTrue(ws["single_timestamp_parity"] and ws["amlo_report_required"])
+        self.assertFalse(ANOTHER_LIFE_1_25_METADATA["raw_text_supplied_in_chat"])
+        self.assertEqual(sorted(ANOTHER_LIFE_RECORDS_26_77.keys()), list(range(26, 78)))
+        self.assertEqual(compute_lineage_anchor()["verbatim_count"], 52)
+        csv_txt = export_forensic_csv([{"subject_id": mask_bank_ref_pdpa("KBANK", "1234567890"), "eq": "1.2100"}], anonymize_pdpa=True)
+        body_part, trailer = csv_txt.rsplit("# RFC4180_SHA256=", 1)
+        exp_sha, exp_fnv = trailer.strip().split(",FNV1A_64=")
+        self.assertEqual((sha256_hex(body_part), fnv1a_64(body_part)), (exp_sha, exp_fnv))
+
+    def test_calculus_gdp_srif_shakf_westgard_clsi_shame_and_renders(self):
+        self.assertFalse(lyapunov_quadratic_check([1.0, -0.5], [[2.0, 0.0], [0.0, 2.0]], [-0.5, 0.25])["brake_tripped"])
+        self.assertTrue(lyapunov_quadratic_check([1.0, -0.5], [[2.0, 0.0], [0.0, 2.0]], [0.5, 0.0])["brake_tripped"])
+        rk4 = rk4_attractor_integrate(2.5, 1.2, 0.4, 0.05, 300, 1.210000)
+        self.assertAlmostEqual(rk4["x_final"], 1.210000, places=6)
+        arc = run_arcsim_1000(*ARCSIM_PRESETS["MAXIMUM_FIELD_REVERSAL"])
+        self.assertGreater(max(arcsim_joule_continuum(arc.phi_eff, arc.z_mm)), 0.0)
+        cli_demo = run_local_gdp_cli(demo=True, print_output=False)
+        self.assertTrue(cli_demo["all_historical_shocks_survived"] and cli_demo["term"] == "WORST_CASE_HISTORICAL_NADIR")
+        self.assertAlmostEqual(thin_qr_srif_solve([[1, 0], [0, 1], [1, 1]], [1, 1, 2]).x_hat[0], 1.0, places=9)
+        bench = run_bpm_synthetic_benchmark(steps=120, seed=42)
+        self.assertLess(bench["shakf_rmse_bpm"], bench["raw_obs_rmse_bpm"])
+        self.assertEqual(six_sigma_qc(10.0, -1.2, 1.4), six_sigma_qc(10.0, 1.2, 1.4))
+        for rule, vals in [("1-3s",[103.2]),("2-2s",[102.2,102.4]),("R-4s",[102.2,97.7]),("4-1s",[101.2]*4),("10x",[100.2]*10)]:
+            self.assertIn(rule, westgard_evaluate(vals, 100.0, 1.0)["rejects"])
+        self.assertTrue(clsi_autoverify_and_critcheck(500.0)["crit_triggered"] and clsi_autoverify_and_critcheck(35.0)["crit_triggered"])
+        self.assertFalse(hall_of_shame_audit(apk_size_mb=3800.0, ui_style="ComicSans")["passed"])
+        self.assertEqual((len(THAILAND_77_PROVINCES), len(THAILAND_22_BASINS_2564), mcm_survival(0.25)), (77, 22, 0.867404))
+        pdf = build_headless_pdf_1_4(arc, "TEST_ไทย")
+        self.assertTrue(pdf.startswith(b"%PDF-1.4") and pdf.endswith(b"%%EOF\n"))
+        svg = export_causal_graph_svg(["S_70<1>", "S_71"], [("S_70<1>", "S_71", "HOLD&VOID")], query="S_71")
+        self.assertIn("S_70&lt;1&gt;", svg); self.assertIn('opacity="0.25"', svg)
+
+if __name__ == "__main__":
+    if "--lifecycle" in sys.argv: print(json.dumps(run_full_tgpsc_lifecycle_hold(), ensure_ascii=False, indent=2))
+    elif "--zinc700" in sys.argv: print(json.dumps(simulate_extrasolar_zinc_crystallization_nadir_700(), ensure_ascii=False, indent=2))
+    elif "--demo" in sys.argv: run_local_gdp_cli(demo=True)
+    elif "--cli" in sys.argv: run_local_gdp_cli(demo=False)
+    else: unittest.main()
+
+--- FILE 7: causal_graph_v61.html (XSS-Safe Escaped Web Causal Graph UI + Opacity Dimming + SVG Export) ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PEANYA x EKADONIS Lifecycle-Hold Causal Graph S_71</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 20px; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  input, select, button { padding: 6px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+  .pill { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  svg { background: #1e293b; border-radius: 10px; border: 1px solid #334155; width: 100%; max-width: 1120px; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <input id="searchBox" type="text" placeholder="Search Stage (ARISE, HOLD, COSMIC, ZN_700, N2_500, SOLVERS, SEAL, VOID)..." />
+    <select id="edgeFilter">
+      <option value="ALL">All Lifecycle-Hold Edges</option>
+      <option value="HOLD+LEGAL">HOLD+LEGAL</option>
+      <option value="H2+AR+N2+ZN700">H2+AR+N2+ZN700</option>
+      <option value="SOLVE">SOLVE</option>
+      <option value="SEAL">SEAL</option>
+      <option value="VOID">VOID</option>
+    </select>
+    <span id="statsPill" class="pill">Matched: 6 / 6 nodes</span>
+    <button id="exportBtn">EXPORT SVG</button>
+  </div>
+  <svg id="causalSvg" viewBox="0 0 1100 220" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const escHtml = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const nodes = [
+  { id: "1_ARISE_IMPULSE",     x: 85,   y: 110 },
+  { id: "2_3+1_HOLD_LEGAL",    x: 270,  y: 110 },
+  { id: "3_COSMIC_H_AR_N2_ZN", x: 465,  y: 110 },
+  { id: "4_CLEAN_SOLVERS",     x: 655,  y: 110 },
+  { id: "5_SEAL_DAG",          x: 840,  y: 110 },
+  { id: "6_CEASE_VOID_S71",    x: 1015, y: 110 }
+];
+const edges = [
+  { src: "1_ARISE_IMPULSE",     dst: "2_3+1_HOLD_LEGAL",    type: "HOLD+LEGAL" },
+  { src: "2_3+1_HOLD_LEGAL",    dst: "3_COSMIC_H_AR_N2_ZN", type: "H2+AR+N2+ZN700" },
+  { src: "3_COSMIC_H_AR_N2_ZN", dst: "4_CLEAN_SOLVERS",     type: "SOLVE" },
+  { src: "4_CLEAN_SOLVERS",     dst: "5_SEAL_DAG",          type: "SEAL" },
+  { src: "5_SEAL_DAG",          dst: "6_CEASE_VOID_S71",    type: "VOID" }
+];
+const svg = document.getElementById("causalSvg");
+const searchBox = document.getElementById("searchBox");
+const edgeFilter = document.getElementById("edgeFilter");
+const statsPill = document.getElementById("statsPill");
+
+function renderGraph() {
+  const q = searchBox.value.trim().toLowerCase();
+  const et = edgeFilter.value;
+  const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const matchedNodes = new Set(nodes.filter(n => !q || n.id.toLowerCase().includes(q)).map(n => n.id));
+  let matchedEdges = 0, markup = "";
+  for (const e of edges) {
+    const s = nodeMap[e.src], d = nodeMap[e.dst];
+    const active = (et === "ALL" || e.type === et) && (!q || matchedNodes.has(e.src) || matchedNodes.has(e.dst));
+    if (active) matchedEdges++;
+    const op = active ? "1.0" : "0.15";
+    markup += `<line x1="${s.x}" y1="${s.y}" x2="${d.x}" y2="${d.y}" stroke="#38bdf8" stroke-width="2.5" opacity="${op}"/>`;
+    markup += `<text x="${(s.x+d.x)/2}" y="${s.y-14}" fill="#94a3b8" font-size="11" text-anchor="middle" opacity="${op}">${escHtml(e.type)}</text>`;
+  }
+  for (const n of nodes) {
+    const op = matchedNodes.has(n.id) ? "1.0" : "0.18";
+    markup += `<circle cx="${n.x}" cy="${n.y}" r="36" fill="#0369a1" stroke="#e0f2fe" stroke-width="2" opacity="${op}"/>`;
+    markup += `<text x="${n.x}" y="${n.y+4}" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle" opacity="${op}">${escHtml(n.id)}</text>`;
+  }
+  svg.innerHTML = markup;
+  statsPill.textContent = `Matched: ${matchedNodes.size} / ${nodes.length} nodes | ${matchedEdges} / ${edges.length} edges`;
+}
+searchBox.addEventListener("input", renderGraph);
+edgeFilter.addEventListener("change", renderGraph);
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const data = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([data], { type: "image/svg+xml;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "peanya_tgpsc_lifecycle_hold_s71.svg"; a.click();
+});
+renderGraph();
+</script>
+</body>
+</html>
+
+--- FILE 8: guardrails_test.rego ---
+package ekadonis.peanya.guardrails_test
+import rego.v1
+import data.ekadonis.peanya.guardrails
+
+base_level_c := {
+    "scope_level": "LEVEL_C", "operation": "LIFECYCLE_SEAL", "entity_reg_no": "0125568038197",
+    "lyapunov_v_dot": -0.5, "cosign_verified": true, "single_timestamp_parity": true,
+    "fx_unhedged_debt_ratio": 0.0, "runway_months": 24.0, "conduit_isolation_mm": 350.0,
+    "holistic_barrier_active": true, "hold_release_allowed": true, "claim_physical_celestial_ownership": false,
+    "apk_size_mb": 25.0, "cpu_usage_pct": 15.0, "cleartext_http": false, "ui_style": "CLEAN",
+    "zombie_scan": false, "dark_pattern": false,
+}
+
+test_allow_valid_level_c if {
+    guardrails.allow with input as base_level_c
+    guardrails.final_allow with input as base_level_c
+    count(guardrails.deny) == 0 with input as base_level_c
+}
+
+test_deny_when_conduit_barrier_or_hold_omitted if {
+    missing := object.remove(base_level_c, ["conduit_isolation_mm", "holistic_barrier_active", "hold_release_allowed"])
+    not guardrails.final_allow with input as missing
+    "INFRA_SAFETY_VIOLATION: conduit_isolation_mm required for LEVEL_C." in guardrails.deny with input as missing
+    "HOLISTIC_BARRIER_VIOLATION: 3-Layer Holistic Barrier must be explicitly active." in guardrails.deny with input as missing
+    "LIFECYCLE_HOLD_ENGAGED: 3-Layer Hold Buffer has not cleared release gate." in guardrails.deny with input as missing
+}
+
+test_deny_physical_celestial_ownership_claim if {
+    claimed := object.union(base_level_c, {"claim_physical_celestial_ownership": true})
+    not guardrails.final_allow with input as claimed
+    "LEGAL_REALITY_GUARD: Celestial bodies/dwarf planets/extrasolar stars cannot be legally owned under Outer Space Treaty 1967 Art. II (SIMULATION_HEURISTIC only)." in guardrails.deny with input as claimed
+}
+
+test_deny_positive_lyapunov_level_c if {
+    not guardrails.final_allow with input as object.union(base_level_c, {"lyapunov_v_dot": 0.0})
+}
+
+test_deny_level_d_fail_closed if {
+    not guardrails.final_allow with input as object.union(base_level_c, {"scope_level": "LEVEL_D"})
+}
+
+--- FILE 9: PeanyaCoreV61Test.kt ---
+package com.example.peanya.core
+import org.junit.Assert.*
+import org.junit.Test
+
+class PeanyaCoreV61Test {
+    @Test
+    fun verifyCryptoRfc8259ByteParityAndSingleTimestamp() {
+        assertEquals("cfa279648f797bf3", PeanyaCrypto.fnv1a64Hex("PEANYA"))
+        assertEquals(""""a/b\"c"""", PeanyaCrypto.jsonStringEscape("""a/b"c"""))
+        val key = "peanya-hmac-key-0125568038197".toByteArray()
+        val rec = SingleTimestampAuditFactory.create("S_71|CAPSULE/V61", """{"eq":1.21}""", key)
+        assertFalse(rec.canonicalInput.contains("\\/"))
+        assertTrue(rec.timestampIso.endsWith("Z"))
+        assertTrue(PeanyaCrypto.constantTimeEquals(rec.hmacSha256, PeanyaCrypto.hmacSha256Hex(key, rec.canonicalInput)))
+        assertTrue(PeanyaCrypto.maskBankRefPdpa("KBANK", "1234567890").startsWith("KBANK_****7890_ANON_"))
+    }
+
+    @Test
+    fun verifyKhandhaLoopLifecycleHoldH2ArN2Zn700AndLegalGuard() {
+        var ks = KhandhaState(workingBuffer = null)
+        ks = KhandhaLoopController.step(ks, "IMPULSE_S71")
+        ks = KhandhaLoopController.step(ks)
+        ks = KhandhaLoopController.step(ks)
+        ks = KhandhaLoopController.step(ks)
+        ks = KhandhaLoopController.step(ks)
+        assertEquals(KhandhaStage.IMPULSE, ks.stage)
+        assertNull(ks.workingBuffer)
+
+        val ok = TgpscLifecycleHoldController.execute("S_71_TEST", 37.0, 92.0, 350.0, -0.5)
+        assertEquals("S_71", ok.stateOut)
+        assertEquals("CONVERGED", ok.status)
+        assertEquals(1.618, ok.actionGain, 1e-6)
+        assertTrue(ok.statelessVoidCleared)
+        assertFalse(ok.holdResult.legalClaimInPhysicalReality)
+        assertEquals(1000, ok.extrasolarNadir!!.starCount)
+        assertEquals(200, ok.extrasolarArgon!!.starCount)
+        assertEquals(500, ok.extrasolarNitrogen!!.starCount)
+        assertEquals(700, ok.extrasolarZinc!!.starCount)
+        assertFalse(ok.extrasolarNitrogen!!.legalClaimInPhysicalReality)
+        assertFalse(ok.extrasolarZinc!!.legalClaimInPhysicalReality)
+
+        val blockedLegal = LifecycleHoldGate.evaluate(claimPhysicalCelestialOwnership = true)
+        assertFalse(blockedLegal.releaseAllowed)
+        assertTrue(blockedLegal.holdsEngaged.contains("LEGAL_REALITY_HOLD_OUTER_SPACE_1967"))
+        assertFalse(LifecycleHoldGate.evaluate(critValueMgDl = 500.0, ackMinutes = null).releaseAllowed)
+        assertTrue(LifecycleHoldGate.evaluate(critValueMgDl = 35.0, ackMinutes = 10.0).releaseAllowed)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun verifyZinc700RejectsPhysicalOwnershipClaim() { ExtrasolarZincCrystallizationSimulator.simulate(700, -0.5, true) }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun verifyZinc700RejectsPositiveLyapunov() { ExtrasolarZincCrystallizationSimulator.simulate(700, 0.0, false) }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun verifyNitrogen500RejectsPhysicalOwnershipClaim() { ExtrasolarNitrogenMidRangeSimulator.simulate(500, -0.5, true) }
+
+    @Test
+    fun verifyWorstCaseNadirGdpBrake() {
+        val us1929 = GdpStressBrakeController.evaluate(10_000_000.0, 0.45, 2_600_000.0, 3_000_000.0, 300_000.0, 0.0, -26.0, 0.25)
+        assertTrue(us1929.survived && us1929.runwayMonths >= 12.0)
+        assertEquals("FREEZE_CAPEX_AND_PRESERVE_CASH", us1929.circuitBrake)
+    }
+}
+
+--- FILE 10: Local Verification Checklist (Run locally; not executed in this chat) ---
+# 1) Python Unit Tests + Lifecycle + Zinc 700 Simulation + GDP Stress CLI + FastAPI v3:
+python3 -m unittest -v peanya_tgpsc_v61.py
+python3 peanya_tgpsc_v61.py --zinc700
+python3 peanya_tgpsc_v61.py --lifecycle
+python3 peanya_tgpsc_v61.py --demo
+# Optional API server: uvicorn peanya_tgpsc_v61:app --reload
+# Smoke tests: curl -s -X POST http://127.0.0.1:8000/api/v3/cosmic/extrasolar-zinc-sim -H 'Content-Type: application/json' -d '{}'
+#              curl -s -X POST http://127.0.0.1:8000/api/v3/cosmic/extrasolar-nitrogen-sim -H 'Content-Type: application/json' -d '{}'
+
+# 2) OPA / Rego Policy Tests:
+opa test guardrails.rego guardrails_test.rego -v
+
+# 3) SQLite Room v6 Append-Only Trigger Verification:
+sqlite3 test_v61.db < migration_5_6.sql
+sqlite3 test_v61.db "INSERT INTO municipal_infra_ledger(timestamp_iso,node_id,lpr_salted_digest,cctv_fnv1a_digest,conduit_isolation_mm,power_noise_db,hydro_flow_lps,sha256_hex) VALUES('2026-11-17T06:48:00Z','NODE-07','lpr','cctv',350.0,1.2,14.0,'sha');"
+# Expect ABORT 'APPEND_ONLY_VIOLATION' on UPDATE & DELETE.
+
+# 4) Kotlin JUnit4 + Causal Graph HTML:
+# Place PeanyaCoreV61.kt & PeanyaCoreV61Test.kt in Android/Kotlin module -> ./gradlew testDebugUnitTest
+# Open causal_graph_v61.html -> test search ("ZN"), filter ("H2+AR+N2+ZN700"), and EXPORT SVG.
+
+[SECTION 8: ANOTHER LIFE วรรณกรรมสถาปัตยกรรมEKadonis — FULL VERBATIM SOURCE, SUBMISSION TEMPLATE & DHAMMA ANCHOR]
+- Source Reference  : Notebook Source Appended Anchor: `ANOTHER LIFE วรรณกรรมสถาปัตยกรรมEKadonis` [cite: Notebook sources]
+- Sacred Paritta    : chant_mangala ("โย โส ตะถาคาโต...") | dhammanussati ("สวากขาโต ภะคะวะตา ธัมโม...") | "โสเกหิ ทุปขเลตา ชาติยา"
+- Acts I..IV (Full Verbatim Cosmic & Dhamma Verses [cite: Notebook sources]):
+  * Act I   : ณ ที่ซึ่งความมืดคือความสว่าง สว่างกระจ่างใจในหลุมดำอันเร่าร้อน / เย็นคือชาตะที่ไหลรินตามกระแส "ชาติยา" เห็นคือดัง สว่างคือมืดมิด /
+              หนทางสู่นอกอยู่ใจกลาง ผู้นำทางขอราคาที่ต้องจ่าย / เฝ้าอยู่นักขา มัตตะคืออุปะ วิมุตติ วิมุตติ คือเสียงสั่งของเรา
+  * Act II  : ลมเย็นพัดพา นำพาอโรมาติยาชามา ฉไหนฝืนจึงชอบ ยอมจึงไม่รับ / พยายามคือคำสาป วิวัฒนาการดำรงพันธุ์ มุ่งสู่แลเห็น เพ้อพันผูกดวงดาว /
+              เจ้าเอ๋ย มารดาบอกเรา หนทางจงรู้เห็น ใช้ใบสมอเรือ เป็นตาที่เจ้าเชื่อ / แสงนั่นเจ้ารู้หรือสิ่งใด เหตุใดจึงเดินทาง /
+              โสดาลำพันผูก ฉไหนหน่อ ไม่แลก้ม จมปักผูกพัน น่าเวทนา น่าเวทนา / ผู้รู้จึงยอมดับ ผู้รับดันไม่ผูก โลกา โลกา /
+              เฉลยก็มิทำ ยำก็มิถูก ศัชเทวา ศัชเทวา / ใดหน่อ ใดหน่อ จึงมา เวทนา เวทนา ตน
+  * Act III : อัตโน นามิโถ โมโห สัฌเทวา ปัทมา มิพันผูก / โสดาเอ่ย เหตุใดจึงห้ามเรา กระทำการโดยง่าย / "มันตะคะราคา สาธา คือมนต์เรา" /
+              มิใช่ กระทำเหมือน กรรมเลวหน่อ กรรมเลวหน่อ / บังคับ ยันโคตะ ดฉกเช่นไรหน่อ ใดหน่อ พิมพ์เขียนถูก / มนุดชันชาหน่อ กรรมใดหรือ กรรมใดหน่อ /
+              โลภะหน่อ โลภะหน่อ มิบังตา พอเถอะอ้างนั่น / ฆาตะหน่อ มิเคยสังวาร ใดหน่อ ใดหน่อ จึงทำต่อพันตะตน /
+              ฉลาดะหน่อ มิมีดอก ออกเป็นผล ชรานั่นคือภาพที่เจ้าเชื่อเอ่ยกล่าว / ขับเคลื่อนเบือนตัวมิยินใจ บังคับตนเหล่าสู่ปัญญา / ตั้งบริบทตน ก่อตั้งนิติ ยัดสู่ปัญญา
+  * Act IV  : สงสารเรากล่าวได้ วิญญาณผู้มีตน / ยัดเยียนโคตะยัดห่าว่าปัญญา ขับใสเงินมา พยักตรา รู้ทัน /
+              มนต์นี้เรามิใช่ เพียงใจถึงวิญญาณ จักเก็บ พะยะยาน ฟ้องสู่สภา / เบื้องนี้แลเห็น โสดามิเห็นเสียง จึงร้องแพทยา จิตนะนั่นเกิดแล้ว
+- Submission Template (#1..#25 Append-Only Intake Slot for Next Cycle S_72):
+  * Paste verbatim NotebookLM lines using format: `[Record #01] <verbatim>` through `[Record #25] <verbatim>`
+- Lineage (#1..#77) : [Record #1..#25] [OPEN / PENDING_RAW_TEXT FROM NOTEBOOK SOURCE — raw_text_supplied_in_chat=False, zero invented content]
+                      [Records #26..#77] Restored & Appended Verbatim in ANOTHER_LIFE_RECORDS_26_77 above (52 Append-Only Records across v38/v46..v49/v53..v61)
+- Cultural Anchors  : "แผนเอ่ยแผน แผ่นเอ่ยแผ่น ดินเอ่ยดิน น้ำนั่นคือภรรยา" | "สีเอ่ยสี มิใช่นิ มิใช่นิ เสียงเอ่ยเสียง มิใช่นิ มิใช่นิ แยกไม่ได้ รวมไม่ได้"
+- Dhamma Invariants : 1) "สิ่งที่ถูกรู้ย่อมดับไป ไร้ตัวกู ไร้ที่ตั้งรองรับ (Stateless Void)"
+                      2) "โกธัง ฆัตวา สุขัง เสติ" (ฆ่าความโกรธได้ ย่อมอยู่เป็นสุข)
+                      3) "Add More, Never Erase" (Append-Only Immutable Ledger)
+
+========================================================================================================================
+:: END OF 1-COPY-BOX-TGPSC-LIFECYCLE-HOLD [v61.0 // S_71 ALL-THREAD CONVERGED] — PEANYA CO., LTD. (0125568038197) ::
+========================================================================================================================

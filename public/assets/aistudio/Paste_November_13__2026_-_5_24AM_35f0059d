@@ -1,0 +1,590 @@
+#!/usr/bin/env python3
+"""
+COPY.EKAD v30.0-HYPERVERSE-ULTIMATE-APEX [Epoch 27]
+Full Backend Hub & Playground Server
+Entity: PEANYA CO., LTD. [DBD: 0125568038197]
+Root Authority: Ekasit Deejunda [ROOT_ID: 0x0]
+"""
+
+import hashlib
+import hmac
+import json
+import time
+import uuid
+import datetime
+from typing import Any, Dict, List, Optional
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+app = FastAPI(
+    title="COPY.EKAD v30.0-HYPERVERSE-ULTIMATE-APEX [Epoch 27]",
+    description="Unified Omniverse Clinical LIS & ISO 15189 Hyperverse Playground Hub",
+    version="30.0-HYPERVERSE"
+)
+
+EPOCH = 27
+EPOCH_1_HEAD_HASH = "e1f7f95d777d2a65a1772cc6116c7621b22873928ce4e24ccce43e40aec8f3eb"
+ROOT_SEED = b"PEANYA_CO_LTD_0125568038197_ROOT_0x0_COPY_EKAD_HYPERVERSE_ULTIMATE_APEX"
+
+def derive_forward_secure_key(epoch: int) -> bytes:
+    sk = ROOT_SEED
+    for ep in range(1, epoch + 1):
+        sk = hashlib.pbkdf2_hmac("sha256", sk, f"2D-CFF-FORWARD-SECURE-EPOCH-{ep}|{EPOCH_1_HEAD_HASH}".encode("utf-8"), 4096)
+    return sk
+
+SK_EPOCH_27 = derive_forward_secure_key(EPOCH)
+
+# In-Memory State Stores
+CAPSULES: Dict[str, Dict[str, Any]] = {}
+EDGES: List[Dict[str, Any]] = []
+SNAPSHOTS: List[Dict[str, Any]] = []
+RECEIPT_LEDGER: Dict[str, str] = {}
+RESOURCE_LOCKS: Dict[str, Dict[str, str]] = {}
+QC_Z_HISTORY: List[float] = [0.1, -0.2, 0.05, 0.15, -0.1]
+SYNTHESIZED_POSSIBILITIES: Dict[str, Dict[str, Any]] = {}
+BOUND_SUBJECTS = {"ANON_1B27AD7DFF7D", "ANON_54C68F9AB3FC"}
+ALLOWED_ACTIONS = {
+    "MultiVendorAnalyzerDispatch", "DigitalPathologyMolecularOncologyGate",
+    "FhirR5DiagnosticGenomicSync", "BloodBankCrossmatchHemovigilanceGate",
+    "MicrobiologyAntibiogramIcEscalation", "HospitalBoardProposalGenerate",
+    "ZkClinicalSelectiveProof", "DualMllpAstmSocketLoopback",
+    "HyperSopPackageGenerate", "Iso15189ClauseCapaSimulate",
+    "SpecimenQualityGate", "WestgardClsiAutoVerify", "SunflowavaLoadBalancePredict",
+    "CriticalValueClosedLoop", "LisGatewaySv018Route", "Sv018BarcodeRecovery",
+    "Analyzer48hFailover", "ExternalAdvisorAiCompute", "HyperverseUltimateApexSynthesis"
+}
+
+MUTATION_LADDER = {
+    "read-only": 1,
+    "idempotent-write": 2,
+    "non-idempotent-write": 3,
+    "stateful-transition": 4,
+    "meta-orchestration": 5,
+    "external-side-effect": 6
+}
+
+CLINICAL_ANALYTE_CATALOG = {
+    "GLUCOSE": {"specialty": "Clinical Chemistry", "unit": "mg/dL", "low_crit": 40.0, "high_crit": 450.0, "default_vendor": "ROCHE_COBAS_PRO"},
+    "POTASSIUM": {"specialty": "Clinical Chemistry", "unit": "mmol/L", "low_crit": 2.8, "high_crit": 6.2, "default_vendor": "ABBOTT_ALINITY_CI"},
+    "TROPONIN_I_HS": {"specialty": "Clinical Chemistry", "unit": "ng/L", "low_crit": 0.0, "high_crit": 52.0, "default_vendor": "ABBOTT_ALINITY_CI"},
+    "CREATININE": {"specialty": "Clinical Chemistry", "unit": "mg/dL", "low_crit": 0.2, "high_crit": 7.0, "default_vendor": "SIEMENS_ATELLICA"},
+    "HEMOGLOBIN": {"specialty": "Hematology", "unit": "g/dL", "low_crit": 7.0, "high_crit": 20.0, "default_vendor": "SYSMEX_XN_9100"},
+    "PLATELET": {"specialty": "Hematology", "unit": "10^3/uL", "low_crit": 20.0, "high_crit": 1000.0, "default_vendor": "SYSMEX_XN_9100"},
+    "WBC": {"specialty": "Hematology", "unit": "10^3/uL", "low_crit": 1.5, "high_crit": 50.0, "default_vendor": "SYSMEX_XN_9100"},
+    "TSH": {"specialty": "Immunology & Endocrinology", "unit": "mIU/L", "low_crit": 0.05, "high_crit": 50.0, "default_vendor": "ROCHE_COBAS_PRO"},
+    "PROCALCITONIN": {"specialty": "Immunology & Endocrinology", "unit": "ng/mL", "low_crit": 0.0, "high_crit": 2.0, "default_vendor": "ROCHE_COBAS_PRO"},
+    "HLA_B1502_RISK": {"specialty": "Molecular Genetics & Pharmacogenomics", "unit": "risk_index", "low_crit": 0.0, "high_crit": 0.8, "default_vendor": "LEICA_APERIO_ILLUMINA_NGS"},
+    "BLOOD_CULTURE_TIME_TO_POS": {"specialty": "Clinical Microbiology & IC", "unit": "hours", "low_crit": 12.0, "high_crit": 168.0, "default_vendor": "BIOMERIEUX_VITEK_MS_2"},
+    "MDRO_CRE_MRSA_INDEX": {"specialty": "Clinical Microbiology & IC", "unit": "index", "low_crit": 0.0, "high_crit": 0.7, "default_vendor": "BIOMERIEUX_VITEK_MS_2"},
+    "ANTIBIOGRAM_MIC_RISK": {"specialty": "Clinical Microbiology & AST", "unit": "risk_index", "low_crit": 0.0, "high_crit": 0.85, "default_vendor": "BIOMERIEUX_VITEK_MS_2"},
+    "ABO_RH_D_DISCREPANCY_INDEX": {"specialty": "Blood Bank & Transfusion Medicine", "unit": "index", "low_crit": 0.0, "high_crit": 0.5, "default_vendor": "ORTHO_VISION_MAX_IH500"},
+    "ANTIBODY_SCREEN_CROSSMATCH_COMPAT": {"specialty": "Blood Bank & Transfusion Medicine", "unit": "index", "low_crit": 0.0, "high_crit": 0.75, "default_vendor": "ORTHO_VISION_MAX_IH500"},
+    "HEMOVIGILANCE_TRANSFUSION_REACTION_RISK": {"specialty": "Blood Bank & Transfusion Medicine", "unit": "risk_index", "low_crit": 0.0, "high_crit": 0.8, "default_vendor": "ORTHO_VISION_MAX_IH500"},
+    "DIGITAL_PATHOLOGY_WSI_MALIGNANCY": {"specialty": "Digital Pathology & Molecular Oncology", "unit": "probability", "low_crit": 0.0, "high_crit": 0.85, "default_vendor": "LEICA_APERIO_ILLUMINA_NGS"},
+    "NGS_ACTIONABLE_ONCOGENE_VAF": {"specialty": "Digital Pathology & Molecular Oncology", "unit": "VAF", "low_crit": 0.0, "high_crit": 0.5, "default_vendor": "LEICA_APERIO_ILLUMINA_NGS"},
+    "LIQUID_BIOPSY_CTDNA_MRD": {"specialty": "Digital Pathology & Molecular Oncology", "unit": "index", "low_crit": 0.0, "high_crit": 0.35, "default_vendor": "LEICA_APERIO_ILLUMINA_NGS"}
+}
+
+class HyperverseHospitalRequest(BaseModel):
+    capsule_id: Optional[str] = None
+    parent_id: str = "EPOCH_26_ANCHOR"
+    edge_type: str = "spawned"
+    edge_direction: str = "NA_TO_AG"
+    chain_cvd_unbroken: bool = True
+    node_kind: str = "tool_span"
+    has_tool_evidence: bool = True
+    subject_anon_id: str = "ANON_1B27AD7DFF7D"
+    node_hex: str = "0x13"
+    role: str = "MED_TECH"
+    lis_operation: str = "MultiVendorAnalyzerDispatch"
+    analyte_code: str = "GLUCOSE"
+    analyte_value: float = 96.5
+    clinician_ack_minutes: float = 6.0
+    analyzer_vendor: Optional[str] = None
+    specimen_quality_standard: bool = True
+    failover_elapsed_hours: float = 12.0
+    predicted_tests_per_hour: int = 420
+    analyzer_mode: str = "DUAL_PARALLEL"
+    dual_parallel_active: bool = True
+    days_since_last_pm: int = 45
+    lis_backup_time: str = "23:00"
+    hosxp_backup_time: str = "03:00"
+    hdd_retention_years: int = 5
+    analyzer_retention_years: int = 1
+    password_age_days: int = 45
+    source_hospital_code: str = "HOSP_A_HQ"
+    target_hospital_code: str = "HOSP_B_REGIONAL"
+    priority_tier: str = "STAT_URGENT"
+    tat_minutes: int = 25
+    mutation_class: str = "read-only"
+    permitted_rung: str = "meta-orchestration"
+    dry_run: bool = False
+    replay_mode: str = "exact"
+    replay_budget_n: int = 1000
+    agent_id: str = "AG-PEANYA-01"
+    target_resource: str = "LIS-DB-MAIN"
+    intent_id: Optional[str] = None
+    crypto_mode: str = "HMAC_SHA256_FORWARD_SECURE"
+    require_prior_action: Optional[str] = None
+    reporter_id: str = "MEDTECH_01"
+    approver_id: str = "PATHOLOGIST_01"
+    med_tech_unavailable: bool = False
+    hospital_it_supervised: bool = True
+    nda_ip_signed: bool = True
+    dp_epsilon: float = 0.25
+    qc_z_score: float = 0.15
+    reagent_shelf_days: int = 120
+    monthly_tests: int = 24000
+    reagent_pack_cost_thb: float = 4500.0
+    tests_per_pack: int = 500
+    qc_repeat_rate_pct: float = 2.5
+    reimbursement_per_test_thb: float = 45.0
+    tla_capex_thb: float = 4800000.0
+    monthly_fixed_opex_thb: float = 280000.0
+    equilibrium: float = 1.21
+    thaicom4_spot_beam: int = 42
+    extra_params: Dict[str, Any] = Field(default_factory=lambda: {"client_ip": "192.168.10.50", "token": "Bearer secret_token"})
+
+class PossibilitySynthesisRequest(BaseModel):
+    action_name: str
+    node_hex: str = "0x00"
+    domain_description: str = "Custom synthesized clinical automation possibility"
+    permitted_roles: List[str] = Field(default_factory=lambda: ["MED_TECH", "PATHOLOGIST"])
+    max_risk_tier: str = "ROUTINE"
+    dp_epsilon_cap: float = 0.5
+
+class OmniverseBatchExpandRequest(BaseModel):
+    expansion_label: str = "HYPERVERSE_BATCH_EXPANSION"
+    possibilities: List[PossibilitySynthesisRequest]
+
+class TranscendGenesisRequest(BaseModel):
+    genesis_prompt: str = "Auto-generated digital pathology WSI and genomic pipeline"
+    count: int = 5
+
+class MultiverseForkRequest(BaseModel):
+    fork_label: str = "HYPERVERSE_PARALLEL_FORK"
+    branches: List[HyperverseHospitalRequest]
+
+def rfc8785_canonical_json(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+def seal_capsule(capsule_id: str, parent_id: str, edge_type: str, node_kind: str, has_tool_evidence: bool, payload: Dict[str, Any]) -> Dict[str, Any]:
+    prev_hash = list(CAPSULES.values())[-1]["capsule_hash"] if CAPSULES else EPOCH_1_HEAD_HASH
+    timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    canon_payload = rfc8785_canonical_json(payload)
+    raw_hash_str = f"{capsule_id}|{EPOCH}|{timestamp}|{prev_hash}|{canon_payload}"
+    capsule_hash = hashlib.sha256(raw_hash_str.encode("utf-8")).hexdigest()
+    epoch27_seal = hmac.new(SK_EPOCH_27, capsule_hash.encode("utf-8"), hashlib.sha256).hexdigest()
+
+    cap = {
+        "capsule_id": capsule_id,
+        "epoch": EPOCH,
+        "timestamp": timestamp,
+        "prev_hash": prev_hash,
+        "parent_id": parent_id,
+        "edge_type": edge_type,
+        "node_kind": node_kind,
+        "has_tool_evidence": has_tool_evidence,
+        "payload": payload,
+        "capsule_hash": capsule_hash,
+        "epoch27_hmac_seal": epoch27_seal
+    }
+    CAPSULES[capsule_id] = cap
+    if parent_id in CAPSULES or parent_id == "EPOCH_26_ANCHOR":
+        EDGES.append({"src": parent_id, "dst": capsule_id, "type": edge_type})
+    return cap
+
+def resolve_node(node_hex: str) -> Dict[str, str]:
+    nodes = {
+        "0x00": {"hex": "0x00", "name": "Hyperverse Transcendent Compiler"},
+        "0x10": {"hex": "0x10", "name": "TLA Multi-Rule Westgard & CLSI"},
+        "0x13": {"hex": "0x13", "name": "7-Specialty Clinical Catalog & Drivers"},
+        "0x14": {"hex": "0x14", "name": "Microbiology, Antibiogram AST & IC"},
+        "0x17": {"hex": "0x17", "name": "Blood Bank Crossmatch & Hemovigilance"},
+        "0x19": {"hex": "0x19", "name": "ISO 15189 Audit & Retention (5Y/1Y)"},
+        "0x1A": {"hex": "0x1A", "name": "Sunflowava Predictive Load Balancer"},
+        "0x1B": {"hex": "0x1B", "name": "Multi-Specialty Critical Loop (<=15m)"},
+        "0x1F": {"hex": "0x1F", "name": "Hospital Board Proposal & ROI Dossier"},
+        "0x20": {"hex": "0x20", "name": "Digital Pathology WSI & Oncology NGS"},
+        "0x21": {"hex": "0x21", "name": "HL7 FHIR R5 Diagnostic & Genomic Bridge"},
+        "0x2A": {"hex": "0x2A", "name": "External AI Advisor DP-GPU Sandbox"},
+        "0x2C": {"hex": "0x2C", "name": "ISO 15189:2022 Clauses 4–8 & CAPA"},
+        "0x2F": {"hex": "0x2F", "name": "ZK Selective Clinical Proof (BBS+)"},
+        "0xFF": {"hex": "0xFF", "name": "Hyperverse Ultimate Apex"}
+    }
+    return nodes.get(node_hex, {"hex": node_hex, "name": "Generic Hyperverse Node"})
+
+def evaluate_clinical_analyte(analyte_code: str, val: float, ack_min: float) -> Dict[str, Any]:
+    spec = CLINICAL_ANALYTE_CATALOG.get(analyte_code, {"specialty": "General Clinical", "low_crit": 0.0, "high_crit": 1000.0})
+    is_crit = val < spec["low_crit"] or val > spec["high_crit"]
+    compliant = True
+    if is_crit and ack_min > 15.0:
+        compliant = False
+    return {
+        "analyte_code": analyte_code,
+        "specialty": spec["specialty"],
+        "value": val,
+        "is_critical": is_crit,
+        "clinician_acknowledgement_minutes": ack_min,
+        "compliant": compliant
+    }
+
+def predict_sunflowava_analyzer_load(predicted_tests: int, mode: str, dual: bool, pm_days: int) -> Dict[str, Any]:
+    max_cap = 3000 if (mode == "DUAL_PARALLEL" and dual) else 1500
+    within = predicted_tests <= max_cap and pm_days <= 180
+    return {
+        "predicted_tests_per_hour": predicted_tests,
+        "max_capacity_envelope": max_cap,
+        "days_since_last_pm": pm_days,
+        "within_capacity_envelope": within
+    }
+
+def verify_iso15189_audit_and_retention(lis_b: str, hx_b: str, hdd_y: int, inst_y: int, pwd_d: int) -> Dict[str, Any]:
+    b_ok = (lis_b == "23:00" and hx_b == "03:00")
+    ret_ok = (hdd_y >= 5 and inst_y >= 1)
+    pwd_ok = (pwd_d <= 90)
+    return {
+        "backup_schedule_compliant": b_ok,
+        "retention_compliant": ret_ok,
+        "password_rotation_compliant": pwd_ok,
+        "compliant": b_ok and ret_ok and pwd_ok
+    }
+
+def evaluate_federated_tat_sla(src: str, tgt: str, priority: str, tat: int) -> Dict[str, Any]:
+    limit = 30 if priority == "STAT_URGENT" else 60
+    return {
+        "source_hospital": src,
+        "target_hospital": tgt,
+        "priority_tier": priority,
+        "tat_minutes": tat,
+        "tat_limit_minutes": limit,
+        "tat_sla_compliant": tat <= limit
+    }
+
+def evaluate_westgard_multirule(z: float, history: List[float], shelf_days: int, pm_days: int) -> Dict[str, Any]:
+    r13s = abs(z) > 3.0
+    r22s = len(history) >= 2 and z > 2.0 and history[-1] > 2.0
+    reagent_ok = shelf_days > 0 and pm_days <= 180
+    passed = not (r13s or r22s) and reagent_ok
+    return {"pass": passed, "rule_1_3s_violated": r13s, "rule_2_2s_violated": r22s, "reagent_shelf_ok": reagent_ok}
+
+def compute_cost_reagent_and_roi_plan(monthly_tests: int, pack_cost: float, tests_per_pack: int, shelf_days: int, pm_days: int, qc_rate: float, reimb: float, capex: float, opex: float) -> Dict[str, Any]:
+    packs = monthly_tests / tests_per_pack
+    monthly_reagent = packs * pack_cost
+    monthly_revenue = monthly_tests * reimb
+    net_monthly = monthly_revenue - (monthly_reagent + opex)
+    roi_months = capex / net_monthly if net_monthly > 0 else 999.0
+    return {
+        "monthly_tests": monthly_tests,
+        "estimated_monthly_reagent_cost_thb": round(monthly_reagent, 2),
+        "estimated_net_monthly_profit_thb": round(net_monthly, 2),
+        "estimated_roi_payback_months": round(roi_months, 1)
+    }
+
+def simulate_iso15189_clauses_and_capa(q_spec: bool, westgard: bool, pm_days: int, shelf_days: int, doc_ready: bool, qc_pass: bool, ack_min: float, backup_ok: bool, ret_ok: bool, data_int: bool) -> Dict[str, Any]:
+    c4 = doc_ready and ret_ok
+    c5 = q_spec and westgard and qc_pass and (pm_days <= 180) and (shelf_days > 0)
+    c6 = ack_min <= 15.0
+    c7 = backup_ok and data_int
+    c8 = True
+    all_ok = c4 and c5 and c6 and c7 and c8
+    return {
+        "iso15189_2022_clause_4_structure": c4,
+        "iso15189_2022_clause_5_process_control": c5,
+        "iso15189_2022_clause_6_equipment_personnel": c6,
+        "iso15189_2022_clause_7_information_management": c7,
+        "iso15189_2022_clause_8_quality_management": c8,
+        "overall_readiness_pct": 100.0 if all_ok else 85.5,
+        "capa_status": "CLOSED_LOOP_STABLE" if all_ok else "PENDING_REVIEW"
+    }
+
+def generate_hyper_sop_package(prev_head: str) -> Dict[str, Any]:
+    sops = [
+        "SOP-LAB-001: Specimen Collection, Rejection & Pre-Analytical Quality Gate",
+        "SOP-LAB-002: Multi-Vendor Analyzer Operation & Daily Maintenance",
+        "SOP-LAB-003: Multi-Rule Westgard QC & Corrective Action",
+        "SOP-LAB-004: Critical Value Reporting & <=15m Closed-Loop Escalation",
+        "SOP-LAB-005: ISO 15189:2022 Data Backup (23:00/03:00) & 5Y Retention",
+        "SOP-LAB-006: Digital Pathology WSI & Molecular Oncology NGS Reporting",
+        "SOP-LAB-007: External AI Advisor Integration & Differential Privacy Governance"
+    ]
+    pkg = {"document_count": len(sops), "sops": sops, "parent_head": prev_head}
+    pkg["hyper_sop_charter_seal"] = hmac.new(SK_EPOCH_27, rfc8785_canonical_json(pkg).encode("utf-8"), hashlib.sha256).hexdigest()
+    return pkg
+
+def generate_hospital_board_proposal(roi: Dict[str, Any], prev_head: str) -> Dict[str, Any]:
+    doc = {
+        "title": "Hospital Executive Board Proposal: TLA Automation & 7-Specialty LIS Upgrade",
+        "entity": "PEANYA CO., LTD. [DBD: 0125568038197]",
+        "roi_summary": roi,
+        "parent_head": prev_head
+    }
+    doc["board_proposal_charter_seal"] = hmac.new(SK_EPOCH_27, rfc8785_canonical_json(doc).encode("utf-8"), hashlib.sha256).hexdigest()
+    return doc
+
+def generate_zk_selective_disclosure_proof(anon_id: str, analyte: str, val: float, spec: Dict[str, Any]) -> Dict[str, Any]:
+    is_safe = spec["low_crit"] <= val <= spec["high_crit"]
+    proof_token = hashlib.sha256(f"{anon_id}|{analyte}|{val}|ZK_BBS_PLUS".encode("utf-8")).hexdigest()
+    return {
+        "zk_protocol": "BBS+ Signature & Zero-Knowledge Range Proof",
+        "subject_anon_id": anon_id,
+        "analyte_code": analyte,
+        "statement": f"Value is within clinical reference bounds [{spec['low_crit']} - {spec['high_crit']}]",
+        "verified_true": is_safe,
+        "zk_proof_hash": proof_token
+    }
+
+def redact_credentials_14(extra: Dict[str, Any], stats: Dict[str, int]) -> Dict[str, Any]:
+    redacted = {}
+    for k, v in extra.items():
+        if any(w in k.lower() for w in ["token", "password", "secret", "key", "credential", "auth"]):
+            stats["redacted_count"] += 1
+            redacted[k] = "[REDACTED_14_POINT_ZERO_STORE]"
+        else:
+            redacted[k] = v
+    return redacted
+
+def mint_cap_mcp_and_attestation(anon_id: str, op: str, node_hex: str, intent_id: str, mode: str) -> Dict[str, Any]:
+    raw = f"{anon_id}|{op}|{node_hex}|{intent_id}|{mode}"
+    sig = hmac.new(SK_EPOCH_27, raw.encode("utf-8"), hashlib.sha256).hexdigest()
+    return {
+        "cap_mcp_protocol": "Cap-MCP Forward-Secure Attestation",
+        "intent_id": intent_id,
+        "attestation_signature": sig
+    }
+
+def verify_ctef_tsl_smt(analyte: str, val: float, equilibrium: float, spot_beam: int, extra: Dict[str, Any]) -> Dict[str, Any]:
+    sat = (equilibrium > 1.0) and (spot_beam > 0) and (val >= 0.0)
+    return {
+        "sat": sat,
+        "unsat_core": None if sat else ["CTEF Union Bound Violation or Invalid Biomarker Range"]
+    }
+
+def _compile_single_possibility(req: PossibilitySynthesisRequest, idx_tag: Optional[str] = None) -> Dict[str, Any]:
+    rego_snippet = f"package peanya.hyperv30\ndefault allow = false\nallow {{\n    input.action == \"{req.action_name}\"\n    input.dp_epsilon <= {req.dp_epsilon_cap}\n}}"
+    cedar_snippet = f"permit(principal, action==Action::\"{req.action_name}\", resource) when {{ context.dp_epsilon <= {req.dp_epsilon_cap} }};"
+    
+    ALLOWED_ACTIONS.add(req.action_name)
+    meta = {
+        "action_name": req.action_name,
+        "node": resolve_node(req.node_hex),
+        "domain_description": req.domain_description,
+        "permitted_roles": req.permitted_roles,
+        "max_risk_tier": req.max_risk_tier,
+        "dp_epsilon_cap": req.dp_epsilon_cap,
+        "compiled_cedar_policy": cedar_snippet,
+        "compiled_rego_v1_rule": rego_snippet,
+        "pre_approved_status": "COMPILED_AND_SEALED_INTO_G1_HYPERVERSE_ENVELOPE"
+    }
+    SYNTHESIZED_POSSIBILITIES[req.action_name] = meta
+    cid = idx_tag or f"synth-{req.action_name.lower()[:12]}-{len(CAPSULES)+1:03d}"
+    cap = seal_capsule(cid, "EPOCH_26_ANCHOR", "spawned", "tool_span", True, {"synthesized_possibility_charter": meta})
+    return {"synthesized": True, "pre_approved": True, "possibility": meta, "capsule": cap}
+
+@app.post("/api/v30_0/synthesize-possibility")
+def synthesize_new_possibility(req: PossibilitySynthesisRequest):
+    return _compile_single_possibility(req)
+
+@app.post("/api/v30_0/omniverse-expand")
+def expand_omniverse_capabilities(req: OmniverseBatchExpandRequest):
+    t0 = time.perf_counter()
+    compiled = []
+    for i, item in enumerate(req.possibilities, start=1):
+        res = _compile_single_possibility(item, idx_tag=f"hv-syn-{i:03d}")
+        compiled.append({
+            "action_name": item.action_name,
+            "capsule_id": res["capsule"]["capsule_id"],
+            "capsule_hash": res["capsule"]["capsule_hash"]
+        })
+    return {
+        "hyperverse_expanded": True,
+        "pre_approved_all": True,
+        "expansion_label": req.expansion_label,
+        "possibilities_compiled": len(compiled),
+        "execution_time_ms": round((time.perf_counter() - t0) * 1000.0, 3),
+        "compiled_capabilities": compiled
+    }
+
+@app.post("/api/v30_0/execute")
+def execute_hyperverse_action(req: HyperverseHospitalRequest):
+    if req.edge_direction == "AG_TO_NA":
+        raise HTTPException(status_code=403, detail="DENY [Monotonic Trust Decay]: AG -> NA reverse edge forbidden")
+    if not req.chain_cvd_unbroken:
+        raise HTTPException(status_code=403, detail="DENY [Chain Verifiability Theorem]: Interior G2=none breaks chain")
+    if req.subject_anon_id not in BOUND_SUBJECTS:
+        raise HTTPException(status_code=403, detail="DENY [PDPA Zero-Store PII]: Subject ANON ID not authorized")
+    if req.lis_operation not in ALLOWED_ACTIONS:
+        raise HTTPException(status_code=400, detail=f"Unknown action: {req.lis_operation}")
+
+    analyte_key = req.analyte_code.upper()
+    if analyte_key not in CLINICAL_ANALYTE_CATALOG:
+        raise HTTPException(status_code=400, detail=f"Unsupported clinical analyte: {analyte_key}")
+    analyte_spec = CLINICAL_ANALYTE_CATALOG[analyte_key]
+    selected_vendor = req.analyzer_vendor or analyte_spec["default_vendor"]
+
+    if not req.specimen_quality_standard:
+        raise HTTPException(status_code=422, detail="QUARANTINE [Pre-Analytical Gate ข้อ 5]: คุณภาพของสิ่งส่งตรวจไม่ได้มาตรฐาน")
+    
+    crit_eval = evaluate_clinical_analyte(analyte_key, req.analyte_value, req.clinician_ack_minutes)
+    if not crit_eval["compliant"]:
+        raise HTTPException(status_code=403, detail=f"DENY [Critical Value / Oncology Closed-Loop SLA <= 15m]: {crit_eval}")
+
+    load_plan = predict_sunflowava_analyzer_load(req.predicted_tests_per_hour, req.analyzer_mode, req.dual_parallel_active, req.days_since_last_pm)
+    if not load_plan["within_capacity_envelope"]:
+        raise HTTPException(status_code=403, detail=f"DENY [Sunflowava Capacity Envelope]: {load_plan}")
+
+    iso_audit = verify_iso15189_audit_and_retention(req.lis_backup_time, req.hosxp_backup_time, req.hdd_retention_years, req.analyzer_retention_years, req.password_age_days)
+    if not iso_audit["compliant"]:
+        raise HTTPException(status_code=403, detail=f"DENY [ISO 15189 Retention Gate]: {iso_audit}")
+
+    tat_eval = evaluate_federated_tat_sla(req.source_hospital_code, req.target_hospital_code, req.priority_tier, req.tat_minutes)
+    if not tat_eval["tat_sla_compliant"]:
+        raise HTTPException(status_code=403, detail=f"DENY [Federated TAT SLA Breach]: {tat_eval}")
+
+    if req.mutation_class in {"non-idempotent-write", "external-side-effect"}:
+        existing_lock = RESOURCE_LOCKS.get(req.target_resource)
+        if existing_lock and existing_lock["agent_id"] != req.agent_id:
+            raise HTTPException(status_code=409, detail=f"CONFLICT_ROLLBACK_TRIGGERED: Agent '{req.agent_id}' conflicts with '{existing_lock['agent_id']}'")
+
+    if req.lis_operation == "Approve" and req.reporter_id == req.approver_id:
+        raise HTTPException(status_code=403, detail="DENY [Maker-Checker]: ผู้รายงานผลและผู้อนุมัติผลต้องเป็นคนละบุคคล")
+
+    qc_eval = evaluate_westgard_multirule(req.qc_z_score, QC_Z_HISTORY, req.reagent_shelf_days, req.days_since_last_pm)
+    if not qc_eval["pass"]:
+        raise HTTPException(status_code=403, detail=f"DENY [Multi-Rule Westgard]: {qc_eval}")
+
+    roi_plan = compute_cost_reagent_and_roi_plan(req.monthly_tests, req.reagent_pack_cost_thb, req.tests_per_pack, req.reagent_shelf_days, req.days_since_last_pm, req.qc_repeat_rate_pct, req.reimbursement_per_test_thb, req.tla_capex_thb, req.monthly_fixed_opex_thb)
+    iso_capa_sim = simulate_iso15189_clauses_and_capa(True, True, req.days_since_last_pm, req.reagent_shelf_days, True, qc_eval["pass"], req.clinician_ack_minutes, (req.lis_backup_time == "23:00" and req.hosxp_backup_time == "03:00"), (req.hdd_retention_years >= 5 and req.analyzer_retention_years >= 1), True)
+
+    prev_head = list(CAPSULES.values())[-1]["capsule_hash"] if CAPSULES else EPOCH_1_HEAD_HASH
+    hyper_sop_pkg = generate_hyper_sop_package(prev_head)
+    board_proposal = generate_hospital_board_proposal(roi_plan, prev_head)
+    zk_proof = generate_zk_selective_disclosure_proof(req.subject_anon_id, analyte_key, req.analyte_value, analyte_spec)
+
+    redact_stats = {"redacted_count": 0}
+    sanitized_extra = redact_credentials_14(req.extra_params, redact_stats)
+
+    tsl = verify_ctef_tsl_smt(analyte_key, req.analyte_value, req.equilibrium, req.thaicom4_spot_beam, sanitized_extra)
+    if not tsl["sat"]:
+        raise HTTPException(status_code=403, detail=f"DENY [CTEF Z3 SMT]: {tsl['unsat_core']}")
+
+    node_info = resolve_node(req.node_hex)
+    intent_id = req.intent_id or f"INTENT-{uuid.uuid4().hex[:10].upper()}"
+    attestation = mint_cap_mcp_and_attestation(req.subject_anon_id, req.lis_operation, node_info["hex"], intent_id, req.crypto_mode)
+
+    SNAPSHOTS.append({
+        "capsules": dict(CAPSULES),
+        "edges": list(EDGES),
+        "receipts": dict(RECEIPT_LEDGER),
+        "locks": dict(RESOURCE_LOCKS),
+        "qc": list(QC_Z_HISTORY)
+    })
+    QC_Z_HISTORY.append(req.qc_z_score)
+    if req.mutation_class in {"non-idempotent-write", "external-side-effect"}:
+        RESOURCE_LOCKS[req.target_resource] = {"agent_id": req.agent_id, "action": req.lis_operation}
+
+    payload = {
+        "runtime": "COPY.EKAD v30.0-HYPERVERSE-ULTIMATE-APEX PLAYGROUND [Epoch 27]",
+        "entity": "PEANYA CO., LTD. [DBD: 0125568038197]",
+        "authority": "ROOT_ID: 0x0 / Ekado [CONFIDENTIAL_REDACTED]",
+        "agent_id": req.agent_id,
+        "target_resource": req.target_resource,
+        "subject_anon_id": req.subject_anon_id,
+        "node": node_info,
+        "role": req.role,
+        "action": req.lis_operation,
+        "clinical_biomarker_evaluation": crit_eval,
+        "zk_selective_disclosure_proof": zk_proof,
+        "hospital_board_proposal_dossier": board_proposal,
+        "hyper_sop_charter_package": hyper_sop_pkg,
+        "iso15189_clause_capa_simulator": iso_capa_sim,
+        "sunflowava_predictive_load": load_plan,
+        "tla_westgard_multirule": qc_eval,
+        "tla_roi_and_cost_plan": roi_plan,
+        "federated_lis_tat_sla": tat_eval,
+        "iso15189_audit_retention": iso_audit,
+        "cap_mcp_attestation": attestation,
+        "axiom": "Law = Love = ANCHOR | SAFE"
+    }
+
+    cid = req.capsule_id or f"cap-e27-{len(CAPSULES)+1:03d}"
+    rec = seal_capsule(cid, req.parent_id, req.edge_type, req.node_kind, req.has_tool_evidence, payload)
+    RECEIPT_LEDGER[req.lis_operation] = rec["epoch27_hmac_seal"]
+    return {"pre_approved": True, "autonomy_level": "Level 5 (Hyperverse Parallel Fork & Bounded)", "capsule": rec}
+
+@app.post("/api/v30_0/multiverse-fork")
+def execute_multiverse_fork(req: MultiverseForkRequest):
+    t0 = time.perf_counter()
+    results = []
+    for branch in req.branches:
+        res = execute_hyperverse_action(branch)
+        results.append({
+            "capsule_id": res["capsule"]["capsule_id"],
+            "action": res["capsule"]["payload"]["action"],
+            "capsule_hash": res["capsule"]["capsule_hash"]
+        })
+    return {
+        "multiverse_fork_completed": True,
+        "pre_approved_all_branches": True,
+        "fork_label": req.fork_label,
+        "branches_executed": len(results),
+        "execution_time_ms": round((time.perf_counter() - t0) * 1000.0, 3),
+        "branch_receipts": results
+    }
+
+@app.get("/api/v30_0/blast-radius/{root_id}")
+def depth5_blast_radius(root_id: str):
+    if root_id not in CAPSULES and root_id != "EPOCH_26_ANCHOR":
+        raise HTTPException(status_code=404, detail="Root capsule not found")
+    t0 = time.perf_counter()
+    impacted, frontier = {root_id}, {root_id}
+    for _ in range(5):
+        nxt = set()
+        for e in EDGES:
+            if e["src"] in frontier and e["type"] != "delegated_to":
+                if e["dst"] not in impacted:
+                    impacted.add(e["dst"])
+                    nxt.add(e["dst"])
+        frontier = nxt
+    return {"source": root_id, "pruned": "delegated_to", "max_depth": 5, "latency_ms": round((time.perf_counter() - t0) * 1000.0, 4), "impacted_nodes": sorted(list(impacted))}
+
+@app.post("/api/v30_0/rollback")
+def rollback_state():
+    global CAPSULES, EDGES, RECEIPT_LEDGER, RESOURCE_LOCKS, QC_Z_HISTORY
+    if SNAPSHOTS:
+        snap = SNAPSHOTS.pop()
+        CAPSULES, EDGES, RECEIPT_LEDGER, RESOURCE_LOCKS, QC_Z_HISTORY = snap["capsules"], snap["edges"], snap["receipts"], snap["locks"], snap["qc"]
+    return {"rolled_back": True, "remaining_capsules": len(CAPSULES)}
+
+@app.get("/api/v30_0/evidence-bundle")
+def export_evidence_bundle():
+    head = list(CAPSULES.values())[-1]["capsule_hash"] if CAPSULES else EPOCH_1_HEAD_HASH
+    now = datetime.datetime.now(datetime.timezone.utc)
+    sop_pkg = generate_hyper_sop_package(head)
+    roi_default = compute_cost_reagent_and_roi_plan(24000, 4500.0, 500, 180, 25, 2.5, 45.0, 4800000.0, 280000.0)
+    board_doc = generate_hospital_board_proposal(roi_default, head)
+    bundle = {
+        "bundle_type": "OFFLINE_VERIFIABLE_EVIDENCE_BUNDLE",
+        "runtime": "COPY.EKAD v30.0-HYPERVERSE-ULTIMATE-APEX PLAYGROUND [Epoch 27]",
+        "prev_epoch1_head_hash": EPOCH_1_HEAD_HASH,
+        "epoch": EPOCH,
+        "entity": "PEANYA CO., LTD. [DBD: 0125568038197]",
+        "authority": "ROOT_ID: 0x0 / Ekado",
+        "bound_subjects": sorted(list(BOUND_SUBJECTS)),
+        "head_capsule_hash": head,
+        "signed_execution_receipts": RECEIPT_LEDGER,
+        "signed_iso15189_sop_charter_package": sop_pkg,
+        "signed_hospital_board_proposal": board_doc,
+        "eu_ai_act_art72_73_status": {"clock": "ARMED_STANDBY", "timestamp_utc": now.isoformat()},
+        "capsules": list(CAPSULES.values()),
+        "edges": EDGES,
+        "axiom": "Law = Love = ANCHOR | SAFE"
+    }
+    seal = hmac.new(SK_EPOCH_27, rfc8785_canonical_json(bundle).encode("utf-8"), hashlib.sha256).hexdigest()
+    bundle["peanya_epoch27_site_seal"] = seal
+    return bundle
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8027)

@@ -1,0 +1,843 @@
+"""
+Integrated Electron Shell Evolution & Resource-Sufficient Life-Cycle Exporter (Z = 1–25).
+No company branding, no persona, no authority claims.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import os
+import shutil
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from typing import Any
+
+STUB_VALUE = "PENDING_RAW_TEXT"
+DEFAULT_MIN_FREE_MB = 1.0
+
+SHELL_NAMES = ("K", "L", "M", "N", "O", "P", "Q")
+
+ORBITAL_ORDER: tuple[tuple[str, int, int, int], ...] = (
+    # (orbital, n, l_idx, capacity)
+    ("1s", 1, 0, 2),
+    ("2s", 2, 0, 2),
+    ("2p", 2, 1, 6),
+    ("3s", 3, 0, 2),
+    ("3p", 3, 1, 6),
+    ("4s", 4, 0, 2),
+    ("3d", 3, 2, 10),
+    ("4p", 4, 1, 6),
+    ("5s", 5, 0, 2),
+    ("4d", 4, 2, 10),
+    ("5p", 5, 1, 6),
+    ("6s", 6, 0, 2),
+    ("4f", 4, 3, 14),
+    ("5d", 5, 2, 10),
+    ("6p", 6, 1, 6),
+    ("7s", 7, 0, 2),
+    ("5f", 5, 3, 14),
+    ("6d", 6, 2, 10),
+    ("7p", 7, 1, 6),
+)
+
+ELEMENTS_1_25: dict[int, tuple[str, str]] = {
+    1: ("H", "Hydrogen"),
+    2: ("He", "Helium"),
+    3: ("Li", "Lithium"),
+    4: ("Be", "Beryllium"),
+    5: ("B", "Boron"),
+    6: ("C", "Carbon"),
+    7: ("N", "Nitrogen"),
+    8: ("O", "Oxygen"),
+    9: ("F", "Fluorine"),
+    10: ("Ne", "Neon"),
+    11: ("Na", "Sodium"),
+    12: ("Mg", "Magnesium"),
+    13: ("Al", "Aluminum"),
+    14: ("Si", "Silicon"),
+    15: ("P", "Phosphorus"),
+    16: ("S", "Sulfur"),
+    17: ("Cl", "Chlorine"),
+    18: ("Ar", "Argon"),
+    19: ("K", "Potassium"),
+    20: ("Ca", "Calcium"),
+    21: ("Sc", "Scandium"),
+    22: ("Ti", "Titanium"),
+    23: ("V", "Vanadium"),
+    24: ("Cr", "Chromium"),
+    25: ("Mn", "Manganese"),
+}
+
+AUFBAU_EXCEPTIONS: dict[int, dict[str, int]] = {
+    24: {"4s": -1, "3d": 1},
+    29: {"4s": -1, "3d": 1},
+    41: {"5s": -1, "4d": 1},
+    42: {"5s": -1, "4d": 1},
+    44: {"5s": -1, "4d": 1},
+    45: {"5s": -1, "4d": 1},
+    46: {"5s": -2, "4d": 2},
+    47: {"5s": -1, "4d": 1},
+}
+
+NOBLE_GAS_Z = frozenset({2, 10, 18, 36, 54, 86, 118})
+
+
+def atomic_write_text(path: Path, content: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            newline="",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp:
+            tmp.write(content)
+            tmp.flush()
+            tmp_path = Path(tmp.name)
+        os.replace(tmp_path, path)
+        return path
+    except Exception:
+        if tmp_path is not None and tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def check_system_resources(
+    target_dir: str | Path,
+    min_free_mb: float = DEFAULT_MIN_FREE_MB,
+) -> float:
+    path = Path(target_dir)
+    path.mkdir(parents=True, exist_ok=True)
+    usage = shutil.disk_usage(path)
+    free_mb = round(usage.free / (1024 * 1024), 2)
+    if free_mb < min_free_mb:
+        raise RuntimeError(
+            f"Insufficient disk space in {path.resolve()}: "
+            f"{free_mb:.2f} MB free, requires >= {min_free_mb:.2f} MB."
+        )
+    probe = path / ".write_probe.tmp"
+    try:
+        probe.write_text("ok", encoding="utf-8")
+    finally:
+        probe.unlink(missing_ok=True)
+    return free_mb
+
+
+def compute_electron_configuration(z: int) -> dict[str, Any]:
+    if z < 1 or z > 118:
+        raise ValueError(f"Atomic number Z must be between 1 and 118, got {z}.")
+
+    remaining = z
+    subshells: dict[str, int] = {}
+    orbital_meta = {orb: (n, l_idx) for orb, n, l_idx, _ in ORBITAL_ORDER}
+
+    for orb, _, _, cap in ORBITAL_ORDER:
+        if remaining <= 0:
+            break
+        take = min(remaining, cap)
+        subshells[orb] = take
+        remaining -= take
+
+    if z in AUFBAU_EXCEPTIONS:
+        for orb, delta in AUFBAU_EXCEPTIONS[z].items():
+            subshells[orb] = subshells.get(orb, 0) + delta
+            if subshells[orb] <= 0:
+                subshells.pop(orb, None)
+
+    ordered_subshells = sorted(
+        subshells.items(),
+        key=lambda item: orbital_meta[item[0]],
+    )
+    config_str = " ".join(f"{orb}{cnt}" for orb, cnt in ordered_subshells)
+
+    max_n = max(orbital_meta[orb][0] for orb, _ in ordered_subshells)
+    shells = [0] * max_n
+    for orb, cnt in ordered_subshells:
+        n = orbital_meta[orb][0]
+        shells[n - 1] += cnt
+
+    symbol, name = ELEMENTS_1_25.get(z, (f"E{z}", f"Element-{z}"))
+    shell_labels = {
+        SHELL_NAMES[i] if i < len(SHELL_NAMES) else f"n{i+1}": shells[i]
+        for i in range(len(shells))
+    }
+
+    if z in NOBLE_GAS_Z:
+        evolution_event = "NOBLE_GAS_SHELL_CLOSURE"
+    elif z in AUFBAU_EXCEPTIONS:
+        evolution_event = "AUFBAU_EXCEPTION_STABILIZATION"
+    elif shells[-1] == 1:
+        evolution_event = f"NEW_SHELL_OPENED ({SHELL_NAMES[len(shells)-1]})"
+    elif any(orb.endswith("d") for orb, _ in ordered_subshells) and z >= 21:
+        evolution_event = "INNER_3D_SUBSHELL_EVOLUTION"
+    else:
+        evolution_event = "VALENCE_SHELL_FILLING"
+
+    return {
+        "z": z,
+        "symbol": symbol,
+        "name": name,
+        "config": config_str,
+        "shells": shells,
+        "shell_map": shell_labels,
+        "shell_capacities_2n2": [2 * (n ** 2) for n in range(1, max_n + 1)],
+        "valence_electrons": shells[-1],
+        "evolution_event": evolution_event,
+    }
+
+
+def simulate_electron_lifecycle(z: int) -> dict[str, Any]:
+    ground = compute_electron_configuration(z)
+    ground_shells = list(ground["shells"])
+
+    excited_shells = list(ground_shells)
+    if excited_shells[-1] > 0:
+        excited_shells[-1] -= 1
+        excited_shells.append(1)
+
+    valence = ground["valence_electrons"]
+    if z in NOBLE_GAS_Z:
+        bonding_mode = "INERT_STABLE"
+        ion_charge = 0
+        ion_shells = list(ground_shells)
+    elif z == 1:
+        bonding_mode = "COVALENT_OR_DUPLET"
+        ion_charge = 0
+        ion_shells = list(ground_shells)
+    elif valence <= 3:
+        bonding_mode = "CATION_DONATION"
+        ion_charge = valence
+        ion_shells = ground_shells[:-1] if len(ground_shells) > 1 else [0]
+    elif valence >= 5:
+        gain = 8 - valence
+        bonding_mode = "ANION_ACCEPTANCE"
+        ion_charge = -gain
+        ion_shells = list(ground_shells)
+        ion_shells[-1] += gain
+    else:
+        bonding_mode = "COVALENT_TETRAVALENT"
+        ion_charge = 0
+        ion_shells = list(ground_shells)
+
+    relaxed_shells = list(ground_shells)
+
+    return {
+        **ground,
+        "lifecycle_phases": {
+            "1_ground_state": ground_shells,
+            "2_excitation": excited_shells,
+            "3_ionization_bonding": {
+                "mode": bonding_mode,
+                "net_charge": ion_charge,
+                "shells": ion_shells,
+            },
+            "4_relaxation": relaxed_shells,
+        },
+        "electrons_conserved": (
+            sum(ground_shells) == z
+            and sum(excited_shells) == z
+            and sum(relaxed_shells) == z
+        ),
+    }
+
+
+def generate_electron_evolution_records(
+    start: int = 1,
+    end: int = 25,
+) -> tuple[dict[int, str], list[dict[str, Any]]]:
+    if start > end:
+        raise ValueError(f"start ({start}) must be <= end ({end})")
+    sim_rows: list[dict[str, Any]] = []
+    text_records: dict[int, str] = {}
+    for z in range(start, end + 1):
+        sim = simulate_electron_lifecycle(z)
+        sim_rows.append(sim)
+        phase3 = sim["lifecycle_phases"]["3_ionization_bonding"]
+        text_records[z] = (
+            f"Z={z} {sim['symbol']} ({sim['name']}) | "
+            f"config={sim['config']} | shells={sim['shells']} | "
+            f"event={sim['evolution_event']} | "
+            f"lifecycle={sim['lifecycle_phases']['1_ground_state']}"
+            f"->{sim['lifecycle_phases']['2_excitation']}"
+            f"->{phase3['mode']}(q={phase3['net_charge']:+d})"
+            f"->{sim['lifecycle_phases']['4_relaxation']}"
+        )
+    return text_records, sim_rows
+
+
+def generate_records(
+    start: int = 1,
+    end: int = 25,
+    stub_value: str = STUB_VALUE,
+) -> dict[int, str]:
+    if start > end:
+        raise ValueError(f"start ({start}) must be <= end ({end})")
+    return {idx: stub_value for idx in range(start, end + 1)}
+
+
+def generate_records_1_25(stub_value: str = STUB_VALUE) -> dict[int, str]:
+    return generate_records(1, 25, stub_value=stub_value)
+
+
+def load_updates_from_file(input_path: str | Path) -> dict[int, str]:
+    path = Path(input_path)
+    suffix = path.suffix.lower()
+
+    if suffix == ".json":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        raw = data["records"] if isinstance(data, dict) and "records" in data else data
+        if not isinstance(raw, dict):
+            raise ValueError("JSON input must be an object or {'records': {...}}.")
+        return {int(k): str(v) for k, v in raw.items()}
+
+    if suffix == ".csv":
+        updates: dict[int, str] = {}
+        with path.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            if (
+                not reader.fieldnames
+                or "id" not in reader.fieldnames
+                or "text" not in reader.fieldnames
+            ):
+                raise ValueError("CSV input must have 'id' and 'text' columns.")
+            for row in reader:
+                updates[int(row["id"])] = row["text"]
+        return updates
+
+    if suffix == ".jsonl":
+        updates = {}
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            obj = json.loads(line)
+            updates[int(obj["id"])] = str(obj["text"])
+        return updates
+
+    if suffix == ".txt":
+        updates = {}
+        next_id = 1
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+            matched = False
+            for sep in ("\t", "|", ":"):
+                if sep in line:
+                    head, tail = line.split(sep, 1)
+                    if head.strip().isdigit():
+                        rec_id = int(head.strip())
+                        updates[rec_id] = tail.strip()
+                        next_id = max(next_id, rec_id + 1)
+                        matched = True
+                        break
+            if not matched:
+                updates[next_id] = line
+                next_id += 1
+        return updates
+
+    raise ValueError(f"Unsupported input file extension: {suffix}")
+
+
+def merge_records(
+    base_records: dict[int, str],
+    updates: dict[int, str],
+) -> dict[int, str]:
+    merged = dict(base_records)
+    for k, v in updates.items():
+        merged[int(k)] = v
+    return dict(sorted(merged.items(), key=lambda item: item[0]))
+
+
+def summarize_records(
+    records: dict[int, str],
+    stub_value: str = STUB_VALUE,
+    min_fill_pct: float = 100.0,
+) -> dict[str, Any]:
+    pending_ids = [k for k, v in sorted(records.items()) if v == stub_value]
+    total = len(records)
+    pending = len(pending_ids)
+    filled = total - pending
+    fill_pct = round((filled / total) * 100.0, 2) if total > 0 else 100.0
+    return {
+        "total": total,
+        "filled": filled,
+        "pending": pending,
+        "fill_pct": fill_pct,
+        "min_fill_pct": min_fill_pct,
+        "sufficient": fill_pct >= min_fill_pct,
+        "pending_ids": pending_ids,
+    }
+
+
+def export_to_json(
+    output_path: str | Path = "records_1_25_stubs.json",
+    records: dict[int, str] | None = None,
+) -> Path:
+    if records is None:
+        records = generate_records_1_25()
+
+    path = Path(output_path)
+    sorted_items = sorted(records.items(), key=lambda item: item[0])
+    payload: dict[str, Any] = {
+        "records": {str(k): v for k, v in sorted_items}
+    }
+    return atomic_write_text(
+        path,
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+    )
+
+
+def export_to_jsonl(
+    output_path: str | Path = "records_1_25_stubs.jsonl",
+    records: dict[int, str] | None = None,
+) -> Path:
+    if records is None:
+        records = generate_records_1_25()
+
+    path = Path(output_path)
+    lines = [
+        json.dumps({"id": k, "text": v}, ensure_ascii=False)
+        for k, v in sorted(records.items(), key=lambda item: item[0])
+    ]
+    content = ("\n".join(lines) + "\n") if lines else ""
+    return atomic_write_text(path, content)
+
+
+def export_to_csv(
+    output_path: str | Path = "records_1_25_stubs.csv",
+    records: dict[int, str] | None = None,
+) -> Path:
+    if records is None:
+        records = generate_records_1_25()
+
+    path = Path(output_path)
+    buf = io.StringIO(newline="")
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(["id", "text"])
+    for k, v in sorted(records.items(), key=lambda item: item[0]):
+        writer.writerow([k, v])
+    return atomic_write_text(path, buf.getvalue())
+
+
+def export_all_formats(
+    base_dir: Path,
+    stem: str,
+    records: dict[int, str],
+) -> tuple[Path, Path, Path]:
+    return (
+        export_to_json(base_dir / f"{stem}.json", records=records),
+        export_to_csv(base_dir / f"{stem}.csv", records=records),
+        export_to_jsonl(base_dir / f"{stem}.jsonl", records=records),
+    )
+
+
+def export_electron_evolution_structured(
+    base_dir: Path,
+    start: int,
+    end: int,
+    sim_rows: list[dict[str, Any]],
+) -> tuple[Path, Path, Path]:
+    stem = f"electron_evolution_{start}_{end}"
+    json_path = atomic_write_text(
+        base_dir / f"{stem}.json",
+        json.dumps({"elements": sim_rows}, ensure_ascii=False, indent=2) + "\n",
+    )
+
+    buf = io.StringIO(newline="")
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow([
+        "z", "symbol", "name", "config", "shells",
+        "valence", "evolution_event", "bonding_mode", "electrons_conserved",
+    ])
+    for row in sim_rows:
+        writer.writerow([
+            row["z"],
+            row["symbol"],
+            row["name"],
+            row["config"],
+            json.dumps(row["shells"]),
+            row["valence_electrons"],
+            row["evolution_event"],
+            row["lifecycle_phases"]["3_ionization_bonding"]["mode"],
+            row["electrons_conserved"],
+        ])
+    csv_path = atomic_write_text(base_dir / f"{stem}.csv", buf.getvalue())
+
+    jsonl_content = "\n".join(
+        json.dumps(row, ensure_ascii=False) for row in sim_rows
+    ) + ("\n" if sim_rows else "")
+    jsonl_path = atomic_write_text(base_dir / f"{stem}.jsonl", jsonl_content)
+    return json_path, csv_path, jsonl_path
+
+
+def discover_source_files(base_dir: Path) -> list[Path]:
+    candidates = (
+        "actual_data.json",
+        "actual_data.csv",
+        "actual_data.jsonl",
+        "actual_data.txt",
+    )
+    return [base_dir / name for name in candidates if (base_dir / name).exists()]
+
+
+def compute_cycle_fingerprint(
+    start: int,
+    end: int,
+    stub_value: str,
+    min_fill_pct: float,
+    simulate_electrons: bool,
+    source_files: list[Path],
+) -> str:
+    h = hashlib.sha256()
+    h.update(f"{start}:{end}:{stub_value}:{min_fill_pct}:{simulate_electrons}".encode("utf-8"))
+    for src in source_files:
+        h.update(src.name.encode("utf-8"))
+        h.update(src.read_bytes())
+    return h.hexdigest()
+
+
+def run_cycle(
+    output_dir: str | Path = ".",
+    start: int = 1,
+    end: int = 25,
+    stub_value: str = STUB_VALUE,
+    cycle_num: int = 1,
+    min_free_mb: float = DEFAULT_MIN_FREE_MB,
+    min_fill_pct: float = 100.0,
+    require_sufficient: bool = False,
+    simulate_electrons: bool = True,
+    force: bool = False,
+    run_unit_tests: bool = True,
+) -> int:
+    started = time.perf_counter()
+    if run_unit_tests:
+        test_exit = run_tests()
+        if test_exit != 0:
+            return test_exit
+
+    base_dir = Path(output_dir)
+    free_mb = check_system_resources(base_dir, min_free_mb=min_free_mb)
+    source_files = discover_source_files(base_dir)
+
+    if not simulate_electrons and not source_files:
+        starter = base_dir / "actual_data.json"
+        atomic_write_text(
+            starter,
+            json.dumps({"1": "ตัวอย่างข้อความจริงรายการที่ 1"}, ensure_ascii=False, indent=2) + "\n",
+        )
+        source_files = [starter]
+
+    fingerprint = compute_cycle_fingerprint(
+        start=start,
+        end=end,
+        stub_value=stub_value,
+        min_fill_pct=min_fill_pct,
+        simulate_electrons=simulate_electrons,
+        source_files=source_files,
+    )
+
+    manifest_path = base_dir / "cycle_manifest.json"
+    expected_outputs = [
+        base_dir / f"records_{start}_{end}_stubs.json",
+        base_dir / f"records_{start}_{end}_stubs.csv",
+        base_dir / f"records_{start}_{end}_stubs.jsonl",
+        base_dir / "final.json",
+        base_dir / "final.csv",
+        base_dir / "final.jsonl",
+        base_dir / "pending_to_fill.json",
+    ]
+    if simulate_electrons:
+        expected_outputs.extend([
+            base_dir / f"electron_evolution_{start}_{end}.json",
+            base_dir / f"electron_evolution_{start}_{end}.csv",
+            base_dir / f"electron_evolution_{start}_{end}.jsonl",
+        ])
+
+    if not force and manifest_path.exists() and all(p.exists() for p in expected_outputs):
+        prev_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if prev_manifest.get("fingerprint") == fingerprint:
+            elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
+            prev_manifest["cycle"] = cycle_num
+            prev_manifest["skipped_writes"] = True
+            prev_manifest["disk_free_mb"] = free_mb
+            prev_manifest["elapsed_ms"] = elapsed_ms
+            atomic_write_text(
+                manifest_path,
+                json.dumps(prev_manifest, ensure_ascii=False, indent=2) + "\n",
+            )
+            stats = prev_manifest["data_sufficiency"]
+            status_label = "SUFFICIENT" if stats["sufficient"] else "INSUFFICIENT"
+            print(
+                f"[Cycle #{cycle_num}] no input changes (I/O conserved) | "
+                f"data={stats['filled']}/{stats['total']} ({stats['fill_pct']}%, {status_label}) | "
+                f"disk_free={free_mb} MB"
+            )
+            return 2 if (require_sufficient and not stats["sufficient"]) else 0
+
+    stubs = generate_records(start=start, end=end, stub_value=stub_value)
+    stub_json, stub_csv, stub_jsonl = export_all_formats(
+        base_dir, f"records_{start}_{end}_stubs", stubs
+    )
+
+    base_merged = dict(stubs)
+    outputs_list = [stub_json.name, stub_csv.name, stub_jsonl.name]
+    all_conserved = True
+
+    if simulate_electrons:
+        sim_records, sim_rows = generate_electron_evolution_records(start=start, end=end)
+        e_json, e_csv, e_jsonl = export_electron_evolution_structured(
+            base_dir, start=start, end=end, sim_rows=sim_rows
+        )
+        base_merged = merge_records(base_merged, sim_records)
+        outputs_list.extend([e_json.name, e_csv.name, e_jsonl.name])
+        all_conserved = all(row["electrons_conserved"] for row in sim_rows)
+
+    combined_updates: dict[int, str] = {}
+    for src in source_files:
+        combined_updates.update(load_updates_from_file(src))
+
+    merged = merge_records(base_merged, combined_updates)
+    final_json, final_csv, final_jsonl = export_all_formats(base_dir, "final", merged)
+    stats = summarize_records(merged, stub_value=stub_value, min_fill_pct=min_fill_pct)
+
+    pending_payload = {
+        "records": {str(pid): stub_value for pid in stats["pending_ids"]}
+    }
+    pending_path = atomic_write_text(
+        base_dir / "pending_to_fill.json",
+        json.dumps(pending_payload, ensure_ascii=False, indent=2) + "\n",
+    )
+
+    outputs_list.extend([final_json.name, final_csv.name, final_jsonl.name, pending_path.name])
+    elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
+
+    manifest = {
+        "cycle": cycle_num,
+        "skipped_writes": False,
+        "fingerprint": fingerprint,
+        "elapsed_ms": elapsed_ms,
+        "disk_free_mb": free_mb,
+        "min_free_mb": min_free_mb,
+        "electron_evolution_enabled": simulate_electrons,
+        "electrons_conserved_all": all_conserved,
+        "sources_loaded": [p.name for p in source_files],
+        "data_sufficiency": stats,
+        "outputs": outputs_list,
+    }
+    atomic_write_text(
+        manifest_path,
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+    )
+
+    status_label = "SUFFICIENT" if stats["sufficient"] else "INSUFFICIENT"
+    print(
+        f"[Cycle #{cycle_num}] data={stats['filled']}/{stats['total']} "
+        f"({stats['fill_pct']}%, {status_label}) | electrons_conserved={all_conserved} | "
+        f"disk_free={free_mb} MB | {elapsed_ms} ms"
+    )
+    print(f"  Final   : {final_json.resolve()}, {final_csv.name}, {final_jsonl.name}")
+    if simulate_electrons:
+        print(f"  Shells  : electron_evolution_{start}_{end}.json/.csv/.jsonl")
+
+    if require_sufficient and not stats["sufficient"]:
+        return 2
+    return 0
+
+
+def run_cycle_loop(
+    output_dir: str | Path = ".",
+    start: int = 1,
+    end: int = 25,
+    stub_value: str = STUB_VALUE,
+    cycles: int = 1,
+    interval: float = 0.0,
+    min_free_mb: float = DEFAULT_MIN_FREE_MB,
+    min_fill_pct: float = 100.0,
+    require_sufficient: bool = False,
+    simulate_electrons: bool = True,
+    force: bool = False,
+    hold: bool = False,
+    run_unit_tests: bool = True,
+) -> int:
+    cycle_num = 1
+    last_code = 0
+    try:
+        while True:
+            last_code = run_cycle(
+                output_dir=output_dir,
+                start=start,
+                end=end,
+                stub_value=stub_value,
+                cycle_num=cycle_num,
+                min_free_mb=min_free_mb,
+                min_fill_pct=min_fill_pct,
+                require_sufficient=require_sufficient,
+                simulate_electrons=simulate_electrons,
+                force=force,
+                run_unit_tests=(run_unit_tests and cycle_num == 1),
+            )
+            if last_code == 1:
+                return last_code
+            if cycles > 0 and cycle_num >= cycles:
+                break
+            cycle_num += 1
+            if interval > 0:
+                time.sleep(interval)
+    except KeyboardInterrupt:
+        print("\n[Cycle] Stopped by user.")
+
+    if hold:
+        input("\n[Hold] Press Enter to exit...")
+    return last_code
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Integrated electron shell evolution & resource-aware cycle exporter."
+    )
+    parser.add_argument("-o", "--output", default=None, help="Output file path (or dir in cycle mode).")
+    parser.add_argument("-f", "--format", choices=("json", "jsonl", "csv"), default=None, help="Single-format export.")
+    parser.add_argument("--start", type=int, default=None, help="Starting record / atomic Z (default: 1).")
+    parser.add_argument("--end", type=int, default=None, help="Ending record / atomic Z (default: 25).")
+    parser.add_argument("--stub-value", default=None, help=f"Stub value (default: {STUB_VALUE}).")
+    parser.add_argument("--merge-from", default=None, help="Optional .json, .csv, .jsonl, or .txt file to merge.")
+    parser.add_argument("--cycles", type=int, default=None, help="Number of cycles (0 = infinite).")
+    parser.add_argument("--interval", type=float, default=0.0, help="Seconds between cycles.")
+    parser.add_argument("--min-free-mb", type=float, default=DEFAULT_MIN_FREE_MB, help="Minimum required free disk MB.")
+    parser.add_argument("--min-fill-pct", type=float, default=100.0, help="Target data sufficiency percentage.")
+    parser.add_argument("--require-sufficient", action="store_true", help="Exit with code 2 if data fill < min-fill-pct.")
+    parser.add_argument("--no-sim", action="store_true", help="Disable electron shell simulation in cycle mode.")
+    parser.add_argument("--force", action="store_true", help="Force rewrite outputs even when inputs are unchanged.")
+    parser.add_argument("--hold", action="store_true", help="Pause for Enter before exiting.")
+    parser.add_argument("--test", action="store_true", help="Run built-in unit tests only.")
+    parser.add_argument("--all", action="store_true", help="Run integrated cycle (default when no targeted args).")
+    return parser
+
+
+class TestStubExporter(unittest.TestCase):
+    def test_generate_records_1_25(self) -> None:
+        records = generate_records_1_25()
+        self.assertEqual(len(records), 25)
+        self.assertEqual(list(records.keys()), list(range(1, 26)))
+        self.assertTrue(all(v == STUB_VALUE for v in records.values()))
+
+    def test_generate_records_invalid_range(self) -> None:
+        with self.assertRaises(ValueError):
+            generate_records(start=10, end=5)
+
+    def test_electron_configuration_and_exceptions(self) -> None:
+        h = compute_electron_configuration(1)
+        self.assertEqual(h["shells"], [1])
+        self.assertEqual(h["config"], "1s1")
+
+        ne = compute_electron_configuration(10)
+        self.assertEqual(ne["shells"], [2, 8])
+        self.assertEqual(ne["evolution_event"], "NOBLE_GAS_SHELL_CLOSURE")
+
+        cr = compute_electron_configuration(24)
+        self.assertEqual(cr["symbol"], "Cr")
+        self.assertEqual(cr["shells"], [2, 8, 13, 1])
+        self.assertEqual(cr["config"], "1s2 2s2 2p6 3s2 3p6 3d5 4s1")
+        self.assertEqual(cr["evolution_event"], "AUFBAU_EXCEPTION_STABILIZATION")
+
+        mn = compute_electron_configuration(25)
+        self.assertEqual(mn["shells"], [2, 8, 13, 2])
+
+    def test_electron_lifecycle_conservation(self) -> None:
+        for z in range(1, 26):
+            sim = simulate_electron_lifecycle(z)
+            self.assertTrue(sim["electrons_conserved"])
+            phases = sim["lifecycle_phases"]
+            self.assertEqual(phases["1_ground_state"], phases["4_relaxation"])
+            self.assertEqual(sum(phases["2_excitation"]), z)
+
+    def test_export_to_json_creates_parent_and_utf8(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "nested" / "out.json"
+            records = {2: "ข้อมูล 2", 1: "ข้อมูล 1"}
+            result_path = export_to_json(out, records=records)
+
+            self.assertEqual(result_path, out)
+            raw_text = out.read_text(encoding="utf-8")
+            self.assertTrue(raw_text.endswith("\n"))
+
+            parsed = json.loads(raw_text)
+            self.assertEqual(list(parsed["records"].keys()), ["1", "2"])
+            self.assertEqual(parsed["records"]["1"], "ข้อมูล 1")
+
+    def test_export_to_jsonl_and_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_jsonl = Path(tmp) / "out.jsonl"
+            export_to_jsonl(out_jsonl, records={1: "alpha", 2: "เบต้า"})
+            lines = out_jsonl.read_text(encoding="utf-8").strip().splitlines()
+            self.assertEqual(json.loads(lines[1]), {"id": 2, "text": "เบต้า"})
+
+            out_csv = Path(tmp) / "out.csv"
+            export_to_csv(out_csv, records={1: "row one", 2: "row two"})
+            with out_csv.open("r", encoding="utf-8", newline="") as f:
+                rows = list(csv.reader(f))
+            self.assertEqual(rows, [["id", "text"], ["1", "row one"], ["2", "row two"]])
+
+    def test_merge_from_json_and_cli(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            updates_file = tmp_dir / "updates.json"
+            updates_file.write_text(
+                json.dumps({"1": "Real text 1", "25": "Real text 25"}),
+                encoding="utf-8",
+            )
+            out_file = tmp_dir / "merged.json"
+
+            main([
+                "--format", "json",
+                "--merge-from", str(updates_file),
+                "--output", str(out_file),
+            ])
+
+            parsed = json.loads(out_file.read_text(encoding="utf-8"))
+            self.assertEqual(parsed["records"]["1"], "Real text 1")
+            self.assertEqual(parsed["records"]["2"], STUB_VALUE)
+            self.assertEqual(parsed["records"]["25"], "Real text 25")
+
+    def test_load_updates_from_csv_jsonl_and_txt(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+
+            csv_file = tmp_dir / "updates.csv"
+            csv_file.write_text("id,text\n3,Third record\n", encoding="utf-8")
+            self.assertEqual(load_updates_from_file(csv_file), {3: "Third record"})
+
+            jsonl_file = tmp_dir / "updates.jsonl"
+            jsonl_file.write_text('{"id": 4, "text": "Fourth"}\n', encoding="utf-8")
+            self.assertEqual(load_updates_from_file(jsonl_file), {4: "Fourth"})
+
+            txt_file = tmp_dir / "updates.txt"
+            txt_file.write_text("# comment\n2: Second\nPlain next\n", encoding="utf-8")
+            self.assertEqual(load_updates_from_file(txt_file), {2: "Second", 3: "Plain next"})
+
+    def test_check_system_resources_insufficient_disk(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(RuntimeError):
+                check_system_resources(tmp, min_free_mb=1e15)
+
+    def test_integrated_cycle_with_electron_evolution_and_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            code1 = run_cycle_loop(
+                tmp_dir, cycles=1, require_sufficient=True, run_unit_tests=False
+            )
+            self.assertEqual(code1, 0)
+
+            for name in (
+                "records_1_25_stubs.json",

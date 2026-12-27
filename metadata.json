@@ -1,0 +1,6 @@
+{
+  "name": "Ekadonis S.E.33 Protocol Inspector & Telemetry Studio",
+  "description": "Real-time interactive binary frame simulator, bitwise inspector, cross-language code generator, and telemetry stream analyzer for the S.E.33 protocol.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

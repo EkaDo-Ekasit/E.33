@@ -1,0 +1,2148 @@
+To view keyboard shortcuts, press question mark
+View keyboard shortcuts
+2
+
+
+
+
+See new posts
+merge-junit:
+    name: Merge JUnit reports
+    if: always()
+    needs:
+      - test-pr
+      - test-full
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Download all JUnit artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: junit-*
+          path: junit-results
+
+      - name: Inspect downloaded reports
+        run: find junit-results -type f -name "*.xml" -print
+
+      - name: Merge JUnit XML
+        shell: python
+        run: |
+          from pathlib import Path
+          import os
+          import xml.etree.ElementTree as ET
+
+          files = sorted(Path("junit-results").rglob("*.xml"))
+
+          if not files:
+              raise SystemExit("No JUnit XML reports found")
+
+          combined = ET.Element("testsuites")
+
+          totals = {
+              "tests": 0,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+          }
+
+          total_time = 0.0
+
+          for path in files:
+              root = ET.parse(path).getroot()
+
+              if root.tag == "testsuite":
+                  suites = [root]
+              elif root.tag == "testsuites":
+                  suites = list(root.findall("testsuite"))
+              else:
+                  raise ValueError(
+                      f"Unexpected JUnit root element: {root.tag}"
+                  )
+
+              for suite in suites:
+                  combined.append(suite)
+
+                  for key in totals:
+                      totals[key] += int(
+                          suite.attrib.get(key, "0")
+                      )
+
+                  total_time += float(
+                      suite.attrib.get("time", "0")
+                  )
+
+          for key, value in totals.items():
+              combined.set(key, str(value))
+
+          combined.set("time", f"{total_time:.6f}")
+          combined.set("name", "EKADONIS JCS Combined Test Results")
+
+          ET.indent(combined)
+
+          output = Path("combined-results")
+          output.mkdir(exist_ok=True)
+
+          ET.ElementTree(combined).write(
+              output / "junit-combined.xml",
+              encoding="utf-8",
+              xml_declaration=True,
+          )
+
+          print(
+              f"Merged {len(files)} reports "
+              f"with {totals['tests']} tests"
+          )
+
+          # --- สรุปผลลง GitHub Step Summary ---
+          passed = max(
+              0,
+              totals["tests"]
+              - totals["failures"]
+              - totals["errors"]
+              - totals["skipped"]
+          )
+
+          success = (
+              totals["failures"] == 0
+              and totals["errors"] == 0
+          )
+
+          status_icon = "✅ PASS" if success else "❌ FAIL"
+          summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+
+          if summary_file:
+              summary = f"""### 🧪 EKADONIS Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+"""
+              with open(summary_file, "a", encoding="utf-8") as f:
+                  f.write(summary)
+
+      - name: Upload combined JUnit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekadonis-junit-combined
+          path: combined-results/junit-combined.xml
+          if-no-files-found: error
+          retention-days: 90
+merge-junit:
+ชื่อ: การรวมรายงานของ JUnit เข้าด้วยกัน
+ถ้า: always()
+ความจำเป็น/สิ่งที่จำเป็นต้องมี:
+– test-pr
+– test-full
+
+รันออน: ubuntu-latest
+timeout-minutes: 10
+
+ขั้นตอนต่างๆ:
+– ชื่อ: ดาวน์โหลดไฟล์ทั้งหมดที่เกี่ยวข้องกับ JUnit
+การใช้งาน: actions/download-artifact@v4
+พร้อมกับ:
+รูปแบบ: junit-*
+เส้นทาง: junit-results
+
+– ชื่อ: ตรวจสอบรายงานที่ดาวน์โหลดมา
+รันคำสั่ง: find junit-results -type f -name "*.xml" -print
+
+– ชื่อ: การรวมไฟล์ XML ของ JUnit
+เชลล์: พายธอน
+วิ่ง: |
+จากไลบรารี pathlib มีฟังก์ชัน Path
+import os
+import xml.etree.ElementTree as ET
+
+files = sorted(Path("junit-results").rglob("*.xml"))
+
+ถ้าไม่มีไฟล์ใดๆ:
+raise SystemExit("ไม่พบรายงานในรูปแบบ XML ของ JUnit")
+
+combined = ET.Element("testsuites")
+
+ผลรวม = {
+“tests”: 0,
+“ความล้มเหลว”: 0
+“ข้อผิดพลาด”: 0
+“skipped”: 0,
+          }
+
+total_time = 0.0
+
+สำหรับแต่ละเส้นทางในรายการไฟล์:
+root = ET.parse(path).getroot()
+
+ถ้า root.tag == “testsuite”:
+suites = [root]
+elif root.tag == “testsuites”:
+suites = list(root.findall("testsuite"))
+อื่นๆ:
+raise ValueError()
+“องค์ประกอบรากของ JUnit ที่ไม่คาดคิด: {root.tag}”
+                  )
+
+สำหรับแต่ละชุดข้อมูลใน suites:
+combined.append(suite)
+
+สำหรับค่า key ในตัวแปร totals:
+totals[key] += int(
+suite.attrib.get(key, “0”)
+                      )
+
+total_time += float(
+suite.attrib.get("time", "0")
+                  )
+
+สำหรับคู่ค่าที่อยู่ใน totals.items():
+combined.set(key, str(value))
+
+combined.set("time", f"{total_time:.6f}")
+combined.set("name", "EKADONIS JCS Combined Test Results")
+
+ET.indent(combined)
+
+output = Path("combined-results")
+output.mkdir(exist_ok=True)
+
+ET.ElementTree(combined).write(
+ผลลัพธ์: /“junit-combined.xml”
+encoding="utf-8",
+xml_declaration=True,
+          )
+
+print(
+“รวมรายงานจำนวน {len(files)} ฉบับเข้าด้วยกัน”
+“ด้วยจำนวนการทดสอบทั้งหมด {totals['tests']} ครั้ง”
+          )
+
+# --- สรุปผลการดำเนินการบน GitHub ---
+passed = max(
+              0,
+totals["tests"]
+– totals["failures"]
+– totals["errors"]
+– totals["skipped"]
+          )
+
+ความสำเร็จ = (
+totals["failures"] == 0
+และ totals["errors"] == 0
+          )
+
+status_icon = “✅ ผ่าน” หากประสบความสำเร็จ มิฉะนั้นจะเป็น “❌ ล้มเหลว”
+summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+
+ถ้ามีไฟล์สรุป:
+สรุป = f"""### 🧪 ผลการทดสอบแบบรวมของ EKADONIS ({status_icon})””
+
+| ตัวชี้วัด | จำนวนครั้ง |
+| :--- | ---: |
+| **จำนวนการทดสอบทั้งหมด** | `{totals["tests"]}` |
+| **สอบผ่าน** | `{passed}` |
+| **ความล้มเหลว** | `{totals["failures"]}` |
+| **ข้อผิดพลาด** | `{totals["errors"]}` |
+| **ข้ามไป** | `{totals["skipped"]}` |
+| **ระยะเวลาโดยรวม** | `{total_time:.3f}s` |
+| **ไฟล์รายงานที่ถูกรวมเข้าด้วยกัน** | `{len(files)}` |
+
+"""
+with open(summary_file, “a”, encoding="utf-8”) as f:
+f.write(summary)
+
+– ชื่อ: อัปโหลดรายงาน JUnit ที่รวมไว้ด้วยกัน
+การใช้งาน: actions/upload-artifact@v4
+พร้อมกับ:
+ชื่อ: ekadonis-junit-combined
+เส้นทาง: combined-results/junit-combined.xml
+if-no-files-found: ไม่พบไฟล์ใดๆ: ข้อผิดพลาด
+ระยะเวลาการเก็บรักษาข้อมูล: 90 วัน
+
+Thought for 13s
+The merge-junit job is a solid, self-contained GitHub Actions step that:
+
+Downloads every artifact matching junit-*
+Finds all *.xml files under junit-results
+Parses each file (handles both <testsuite> and <testsuites> roots)
+Aggregates the individual <testsuite> elements into a single <testsuites> root
+Computes the summed totals (tests, failures, errors, skipped, time)
+Writes combined-results/junit-combined.xml
+Appends a nice Markdown summary table to $GITHUB_STEP_SUMMARY
+Uploads the combined report as the artifact ekadonis-junit-combined
+Small improvements you may want
+yaml
+- name: Merge JUnit XML
+  shell: python
+  run: |
+    from pathlib import Path
+    import os
+    import xml.etree.ElementTree as ET
+
+    files = sorted(Path("junit-results").rglob("*.xml"))
+
+    if not files:
+        raise SystemExit("No JUnit XML reports found")
+
+    combined = ET.Element("testsuites")
+    totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+    total_time = 0.0
+
+    for path in files:
+        root = ET.parse(path).getroot()
+
+        if root.tag == "testsuite":
+            suites = [root]
+        elif root.tag == "testsuites":
+            suites = list(root.findall("testsuite"))
+        else:
+            raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+        for suite in suites:
+            # Preserve original suite name if present, otherwise invent one
+            if "name" not in suite.attrib:
+                suite.set("name", path.stem)
+
+            combined.append(suite)
+
+            for key in totals:
+                totals[key] += int(suite.attrib.get(key, "0"))
+            total_time += float(suite.attrib.get("time", "0") or 0)
+
+    for key, value in totals.items():
+        combined.set(key, str(value))
+    combined.set("time", f"{total_time:.6f}")
+    combined.set("name", "EKADONIS JCS Combined Test Results")
+
+    ET.indent(combined)          # Python ≥ 3.9
+
+    output = Path("combined-results")
+    output.mkdir(exist_ok=True)
+    out_file = output / "junit-combined.xml"
+
+    ET.ElementTree(combined).write(
+        out_file,
+        encoding="utf-8",
+        xml_declaration=True,
+    )
+
+    print(f"Merged {len(files)} reports → {totals['tests']} tests")
+
+    # --- GitHub Step Summary ---
+    passed = max(0, totals["tests"] - totals["failures"] - totals["errors"] - totals["skipped"])
+    success = totals["failures"] == 0 and totals["errors"] == 0
+    status_icon = "✅ PASS" if success else "❌ FAIL"
+
+    summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_file:
+        with open(summary_file, "a", encoding="utf-8") as f:
+            f.write(f"""### 🧪 EKADONIS Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+Optional extras you might add later
+Fail the job explicitly when there are failures/errors (currently it only shows ❌ in the summary):
+python
+if not success:
+    raise SystemExit("Combined test suite contains failures or errors")
+Support for disabled attribute (some frameworks emit it).
+Deduplicate suite names if the same suite appears in multiple reports.
+Use lxml instead of stdlib ElementTree if you ever need XPath or better performance (rarely needed).
+Would you like me to:
+
+add the “fail on test failure” behaviour,
+make the summary richer (list the failing test cases),
+turn this into a reusable composite action, or
+something else?
+ทำเป็น composite action
+นี่คือ Composite Action ที่พร้อมใช้งาน
+
+โครงสร้างไฟล์ที่แนะนำ
+.github/
+└── actions/
+    └── merge-junit/
+        └── action.yml
+ไฟล์ action.yml
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into a single combined report and write a summary to GitHub Step Summary'
+author: 'EKADONIS'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  pattern:
+    description: 'Artifact name pattern to download (e.g. junit-*)'
+    required: false
+    default: 'junit-*'
+  download-path:
+    description: 'Path where artifacts will be downloaded'
+    required: false
+    default: 'junit-results'
+  output-path:
+    description: 'Directory to write the combined report'
+    required: false
+    default: 'combined-results'
+  output-filename:
+    description: 'Filename of the combined JUnit report'
+    required: false
+    default: 'junit-combined.xml'
+  report-name:
+    description: 'Name attribute for the root <testsuites> element'
+    required: false
+    default: 'EKADONIS JCS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Whether the action should fail if there are failures or errors'
+    required: false
+    default: 'false'
+  retention-days:
+    description: 'Retention days for the uploaded artifact'
+    required: false
+    default: '90'
+
+outputs:
+  combined-report-path:
+    description: 'Full path to the combined JUnit XML file'
+    value: ${{ steps.merge.outputs.combined-report-path }}
+  total-tests:
+    description: 'Total number of tests'
+    value: ${{ steps.merge.outputs.total-tests }}
+  failures:
+    description: 'Number of failures'
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    description: 'Number of errors'
+    value: ${{ steps.merge.outputs.errors }}
+  skipped:
+    description: 'Number of skipped tests'
+    value: ${{ steps.merge.outputs.skipped }}
+  success:
+    description: 'Whether all tests passed (true/false)'
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download all JUnit artifacts
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.download-path }}
+        merge-multiple: true
+
+    - name: Inspect downloaded reports
+      shell: bash
+      run: |
+        echo "Looking for JUnit XML files..."
+        find "${{ inputs.download-path }}" -type f -name "*.xml" -print || true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        DOWNLOAD_PATH: ${{ inputs.download-path }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OUTPUT_FILENAME: ${{ inputs.output-filename }}
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        download_path = Path(os.environ["DOWNLOAD_PATH"])
+        output_path = Path(os.environ["OUTPUT_PATH"])
+        output_filename = os.environ["OUTPUT_FILENAME"]
+        report_name = os.environ["REPORT_NAME"]
+        fail_on_failure = os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1", "yes")
+
+        files = sorted(download_path.rglob("*.xml"))
+
+        if not files:
+            raise SystemExit("No JUnit XML reports found")
+
+        combined = ET.Element("testsuites")
+        totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+        total_time = 0.0
+
+        for path in files:
+            root = ET.parse(path).getroot()
+
+            if root.tag == "testsuite":
+                suites = [root]
+            elif root.tag == "testsuites":
+                suites = list(root.findall("testsuite"))
+            else:
+                raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+            for suite in suites:
+                if "name" not in suite.attrib:
+                    suite.set("name", path.stem)
+                combined.append(suite)
+
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0"))
+                total_time += float(suite.attrib.get("time", "0") or 0)
+
+        for key, value in totals.items():
+            combined.set(key, str(value))
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", report_name)
+
+        ET.indent(combined)
+
+        output_path.mkdir(parents=True, exist_ok=True)
+        out_file = output_path / output_filename
+
+        ET.ElementTree(combined).write(
+            out_file,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+        print(f"Merged {len(files)} reports with {totals['tests']} tests → {out_file}")
+
+        # --- GitHub Step Summary ---
+        passed = max(0, totals["tests"] - totals["failures"] - totals["errors"] - totals["skipped"])
+        success = totals["failures"] == 0 and totals["errors"] == 0
+        status_icon = "✅ PASS" if success else "❌ FAIL"
+
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+
+        # Set outputs
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"combined-report-path={out_file}\n")
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"skipped={totals['skipped']}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if fail_on_failure and not success:
+            raise SystemExit("Combined test suite contains failures or errors")
+
+    - name: Upload combined JUnit report
+      uses: actions/upload-artifact@v4
+      with:
+        name: ekadonis-junit-combined
+        path: ${{ inputs.output-path }}/${{ inputs.output-filename }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+วิธีใช้งานใน Workflow
+yaml
+jobs:
+  merge-junit:
+    name: Merge JUnit reports
+    if: always()
+    needs:
+      - test-pr
+      - test-full
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Merge JUnit reports
+        id: merge
+        uses: ./.github/actions/merge-junit
+        with:
+          pattern: junit-*
+          # fail-on-test-failure: true   # เปิดถ้าต้องการให้ job fail เมื่อมี test fail
+
+      # ตัวอย่างการใช้ outputs
+      - name: Show results
+        run: |
+          echo "Total tests : ${{ steps.merge.outputs.total-tests }}"
+          echo "Failures    : ${{ steps.merge.outputs.failures }}"
+          echo "Success     : ${{ steps.merge.outputs.success }}"
+          echo "Report path : ${{ steps.merge.outputs.combined-report-path }}"
+จุดเด่นของ Composite Action นี้
+รับ pattern, path, ชื่อรายงาน ฯลฯ ได้
+มี outputs ให้ใช้ต่อได้
+รองรับ fail-on-test-failure
+เขียน summary ลง GitHub Step Summary อัตโนมัติ
+อัปโหลด artifact ให้เรียบร้อย
+ต้องการให้ปรับอะไรเพิ่มไหมครับ? เช่น เปลี่ยนชื่อ artifact, เพิ่มการ list ชื่อ test ที่ fail, หรือทำให้รองรับ matrix หลาย OS มากขึ้น?
+
+ทำเป็น action.yml ให้หน่อย
+
+Thought for 6s
+นี่คือไฟล์ action.yml แบบสมบูรณ์พร้อมใช้ครับ
+
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into a single combined report and write a summary to GitHub Step Summary'
+author: 'EKADONIS'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  pattern:
+    description: 'Artifact name pattern to download (e.g. junit-*)'
+    required: false
+    default: 'junit-*'
+  download-path:
+    description: 'Path where artifacts will be downloaded'
+    required: false
+    default: 'junit-results'
+  output-path:
+    description: 'Directory to write the combined report'
+    required: false
+    default: 'combined-results'
+  output-filename:
+    description: 'Filename of the combined JUnit report'
+    required: false
+    default: 'junit-combined.xml'
+  report-name:
+    description: 'Name attribute for the root <testsuites> element'
+    required: false
+    default: 'EKADONIS JCS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Whether the action should fail if there are failures or errors'
+    required: false
+    default: 'false'
+  artifact-name:
+    description: 'Name of the uploaded combined artifact'
+    required: false
+    default: 'ekadonis-junit-combined'
+  retention-days:
+    description: 'Retention days for the uploaded artifact'
+    required: false
+    default: '90'
+
+outputs:
+  combined-report-path:
+    description: 'Full path to the combined JUnit XML file'
+    value: ${{ steps.merge.outputs.combined-report-path }}
+  total-tests:
+    description: 'Total number of tests'
+    value: ${{ steps.merge.outputs.total-tests }}
+  failures:
+    description: 'Number of failures'
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    description: 'Number of errors'
+    value: ${{ steps.merge.outputs.errors }}
+  skipped:
+    description: 'Number of skipped tests'
+    value: ${{ steps.merge.outputs.skipped }}
+  success:
+    description: 'Whether all tests passed (true/false)'
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download all JUnit artifacts
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.download-path }}
+        merge-multiple: true
+
+    - name: Inspect downloaded reports
+      shell: bash
+      run: |
+        echo "Looking for JUnit XML files..."
+        find "${{ inputs.download-path }}" -type f -name "*.xml" -print || true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        DOWNLOAD_PATH: ${{ inputs.download-path }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OUTPUT_FILENAME: ${{ inputs.output-filename }}
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        download_path = Path(os.environ["DOWNLOAD_PATH"])
+        output_path = Path(os.environ["OUTPUT_PATH"])
+        output_filename = os.environ["OUTPUT_FILENAME"]
+        report_name = os.environ["REPORT_NAME"]
+        fail_on_failure = os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1", "yes")
+
+        files = sorted(download_path.rglob("*.xml"))
+
+        if not files:
+            raise SystemExit("No JUnit XML reports found")
+
+        combined = ET.Element("testsuites")
+        totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+        total_time = 0.0
+
+        for path in files:
+            root = ET.parse(path).getroot()
+
+            if root.tag == "testsuite":
+                suites = [root]
+            elif root.tag == "testsuites":
+                suites = list(root.findall("testsuite"))
+            else:
+                raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+            for suite in suites:
+                if "name" not in suite.attrib:
+                    suite.set("name", path.stem)
+                combined.append(suite)
+
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0"))
+                total_time += float(suite.attrib.get("time", "0") or 0)
+
+        for key, value in totals.items():
+            combined.set(key, str(value))
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", report_name)
+
+        ET.indent(combined)
+
+        output_path.mkdir(parents=True, exist_ok=True)
+        out_file = output_path / output_filename
+
+        ET.ElementTree(combined).write(
+            out_file,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+        print(f"Merged {len(files)} reports with {totals['tests']} tests → {out_file}")
+
+        # --- GitHub Step Summary ---
+        passed = max(0, totals["tests"] - totals["failures"] - totals["errors"] - totals["skipped"])
+        success = totals["failures"] == 0 and totals["errors"] == 0
+        status_icon = "✅ PASS" if success else "❌ FAIL"
+
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+
+        # Set outputs
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"combined-report-path={out_file}\n")
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"skipped={totals['skipped']}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if fail_on_failure and not success:
+            raise SystemExit("Combined test suite contains failures or errors")
+
+    - name: Upload combined JUnit report
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-path }}/${{ inputs.output-filename }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+วิธีใช้
+วางไฟล์ไว้ที่:
+
+.github/actions/merge-junit/action.yml
+แล้วเรียกใช้ใน workflow:
+
+yaml
+- name: Merge JUnit reports
+  uses: ./.github/actions/merge-junit
+  with:
+    pattern: junit-*
+    # fail-on-test-failure: true
+อัปเดต action.yml ให้หน่อย
+
+Thought for 6s
+อัปเดต action.yml แล้วครับ (เวอร์ชันปรับปรุง)
+
+สิ่งที่อัปเดต
+เพิ่ม input download-artifacts (เปิด/ปิดการ download ได้)
+รองรับ attribute disabled (บาง framework ใช้)
+จัดการค่า time ที่เป็นค่าว่างได้ดีขึ้น
+เพิ่ม output passed และ total-time
+ปรับ summary ให้อ่านง่ายขึ้น
+ใส่ id ให้ step upload
+โค้ด Python แข็งแรงขึ้นเล็กน้อย
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into a single combined report and write a summary to GitHub Step Summary'
+author: 'EKADONIS'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  pattern:
+    description: 'Artifact name pattern to download (e.g. junit-*)'
+    required: false
+    default: 'junit-*'
+  download-artifacts:
+    description: 'Whether to download artifacts (set to false if files are already present)'
+    required: false
+    default: 'true'
+  download-path:
+    description: 'Path where artifacts will be downloaded / searched'
+    required: false
+    default: 'junit-results'
+  output-path:
+    description: 'Directory to write the combined report'
+    required: false
+    default: 'combined-results'
+  output-filename:
+    description: 'Filename of the combined JUnit report'
+    required: false
+    default: 'junit-combined.xml'
+  report-name:
+    description: 'Name attribute for the root <testsuites> element'
+    required: false
+    default: 'EKADONIS JCS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Whether the action should fail if there are failures or errors'
+    required: false
+    default: 'false'
+  artifact-name:
+    description: 'Name of the uploaded combined artifact'
+    required: false
+    default: 'ekadonis-junit-combined'
+  retention-days:
+    description: 'Retention days for the uploaded artifact'
+    required: false
+    default: '90'
+
+outputs:
+  combined-report-path:
+    description: 'Full path to the combined JUnit XML file'
+    value: ${{ steps.merge.outputs.combined-report-path }}
+  total-tests:
+    description: 'Total number of tests'
+    value: ${{ steps.merge.outputs.total-tests }}
+  passed:
+    description: 'Number of passed tests'
+    value: ${{ steps.merge.outputs.passed }}
+  failures:
+    description: 'Number of failures'
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    description: 'Number of errors'
+    value: ${{ steps.merge.outputs.errors }}
+  skipped:
+    description: 'Number of skipped tests'
+    value: ${{ steps.merge.outputs.skipped }}
+  total-time:
+    description: 'Total duration in seconds'
+    value: ${{ steps.merge.outputs.total-time }}
+  success:
+    description: 'Whether all tests passed (true/false)'
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download all JUnit artifacts
+      if: inputs.download-artifacts == 'true'
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.download-path }}
+        merge-multiple: true
+
+    - name: Inspect downloaded reports
+      shell: bash
+      run: |
+        echo "Looking for JUnit XML files in ${{ inputs.download-path }}..."
+        find "${{ inputs.download-path }}" -type f -name "*.xml" -print || true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        DOWNLOAD_PATH: ${{ inputs.download-path }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OUTPUT_FILENAME: ${{ inputs.output-filename }}
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        download_path = Path(os.environ["DOWNLOAD_PATH"])
+        output_path = Path(os.environ["OUTPUT_PATH"])
+        output_filename = os.environ["OUTPUT_FILENAME"]
+        report_name = os.environ["REPORT_NAME"]
+        fail_on_failure = os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1", "yes")
+
+        files = sorted(download_path.rglob("*.xml"))
+
+        if not files:
+            raise SystemExit(f"No JUnit XML reports found under {download_path}")
+
+        combined = ET.Element("testsuites")
+        totals = {
+            "tests": 0,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "disabled": 0,
+        }
+        total_time = 0.0
+
+        for path in files:
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError as e:
+                raise SystemExit(f"Failed to parse {path}: {e}")
+
+            if root.tag == "testsuite":
+                suites = [root]
+            elif root.tag == "testsuites":
+                suites = list(root.findall("testsuite"))
+            else:
+                raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+            for suite in suites:
+                if "name" not in suite.attrib or not suite.attrib["name"].strip():
+                    suite.set("name", path.stem)
+
+                combined.append(suite)
+
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0") or 0)
+
+                time_val = suite.attrib.get("time", "0") or "0"
+                total_time += float(time_val)
+
+        for key, value in totals.items():
+            if value > 0 or key in ("tests", "failures", "errors", "skipped"):
+                combined.set(key, str(value))
+
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", report_name)
+
+        ET.indent(combined)
+
+        output_path.mkdir(parents=True, exist_ok=True)
+        out_file = output_path / output_filename
+
+        ET.ElementTree(combined).write(
+            out_file,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+        print(f"Merged {len(files)} reports → {totals['tests']} tests → {out_file}")
+
+        # Calculate passed
+        passed = max(
+            0,
+            totals["tests"]
+            - totals["failures"]
+            - totals["errors"]
+            - totals["skipped"]
+            - totals["disabled"],
+        )
+        success = totals["failures"] == 0 and totals["errors"] == 0
+        status_icon = "✅ PASS" if success else "❌ FAIL"
+
+        # GitHub Step Summary
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Disabled** | `{totals["disabled"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+
+        # Set outputs
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"combined-report-path={out_file}\n")
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"passed={passed}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"skipped={totals['skipped']}\n")
+            f.write(f"total-time={total_time:.6f}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if fail_on_failure and not success:
+            raise SystemExit("Combined test suite contains failures or errors")
+
+    - name: Upload combined JUnit report
+      id: upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-path }}/${{ inputs.output-filename }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+ตัวอย่างการเรียกใช้
+yaml
+- name: Merge JUnit reports
+  id: merge
+  uses: ./.github/actions/merge-junit
+  with:
+    pattern: junit-*
+    fail-on-test-failure: true
+    # download-artifacts: false   # ถ้าไฟล์มีอยู่แล้ว
+ต้องการให้ปรับอะไรเพิ่มอีกไหมครับ?
+
+ส่ง file ให้หน่อย
+นี่คือไฟล์ action.yml ฉบับล่าสุดครับ (คัดลอกไปวางได้เลย)
+
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into a single combined report and write a summary to GitHub Step Summary'
+author: 'EKADONIS'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  pattern:
+    description: 'Artifact name pattern to download (e.g. junit-*)'
+    required: false
+    default: 'junit-*'
+  download-artifacts:
+    description: 'Whether to download artifacts (set to false if files are already present)'
+    required: false
+    default: 'true'
+  download-path:
+    description: 'Path where artifacts will be downloaded / searched'
+    required: false
+    default: 'junit-results'
+  output-path:
+    description: 'Directory to write the combined report'
+    required: false
+    default: 'combined-results'
+  output-filename:
+    description: 'Filename of the combined JUnit report'
+    required: false
+    default: 'junit-combined.xml'
+  report-name:
+    description: 'Name attribute for the root <testsuites> element'
+    required: false
+    default: 'EKADONIS JCS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Whether the action should fail if there are failures or errors'
+    required: false
+    default: 'false'
+  artifact-name:
+    description: 'Name of the uploaded combined artifact'
+    required: false
+    default: 'ekadonis-junit-combined'
+  retention-days:
+    description: 'Retention days for the uploaded artifact'
+    required: false
+    default: '90'
+
+outputs:
+  combined-report-path:
+    description: 'Full path to the combined JUnit XML file'
+    value: ${{ steps.merge.outputs.combined-report-path }}
+  total-tests:
+    description: 'Total number of tests'
+    value: ${{ steps.merge.outputs.total-tests }}
+  passed:
+    description: 'Number of passed tests'
+    value: ${{ steps.merge.outputs.passed }}
+  failures:
+    description: 'Number of failures'
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    description: 'Number of errors'
+    value: ${{ steps.merge.outputs.errors }}
+  skipped:
+    description: 'Number of skipped tests'
+    value: ${{ steps.merge.outputs.skipped }}
+  total-time:
+    description: 'Total duration in seconds'
+    value: ${{ steps.merge.outputs.total-time }}
+  success:
+    description: 'Whether all tests passed (true/false)'
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download all JUnit artifacts
+      if: inputs.download-artifacts == 'true'
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.download-path }}
+        merge-multiple: true
+
+    - name: Inspect downloaded reports
+      shell: bash
+      run: |
+        echo "Looking for JUnit XML files in ${{ inputs.download-path }}..."
+        find "${{ inputs.download-path }}" -type f -name "*.xml" -print || true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        DOWNLOAD_PATH: ${{ inputs.download-path }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OUTPUT_FILENAME: ${{ inputs.output-filename }}
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        download_path = Path(os.environ["DOWNLOAD_PATH"])
+        output_path = Path(os.environ["OUTPUT_PATH"])
+        output_filename = os.environ["OUTPUT_FILENAME"]
+        report_name = os.environ["REPORT_NAME"]
+        fail_on_failure = os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1", "yes")
+
+        files = sorted(download_path.rglob("*.xml"))
+
+        if not files:
+            raise SystemExit(f"No JUnit XML reports found under {download_path}")
+
+        combined = ET.Element("testsuites")
+        totals = {
+            "tests": 0,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "disabled": 0,
+        }
+        total_time = 0.0
+
+        for path in files:
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError as e:
+                raise SystemExit(f"Failed to parse {path}: {e}")
+
+            if root.tag == "testsuite":
+                suites = [root]
+            elif root.tag == "testsuites":
+                suites = list(root.findall("testsuite"))
+            else:
+                raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+            for suite in suites:
+                if "name" not in suite.attrib or not suite.attrib["name"].strip():
+                    suite.set("name", path.stem)
+
+                combined.append(suite)
+
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0") or 0)
+
+                time_val = suite.attrib.get("time", "0") or "0"
+                total_time += float(time_val)
+
+        for key, value in totals.items():
+            if value > 0 or key in ("tests", "failures", "errors", "skipped"):
+                combined.set(key, str(value))
+
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", report_name)
+
+        ET.indent(combined)
+
+        output_path.mkdir(parents=True, exist_ok=True)
+        out_file = output_path / output_filename
+
+        ET.ElementTree(combined).write(
+            out_file,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+        print(f"Merged {len(files)} reports → {totals['tests']} tests → {out_file}")
+
+        # Calculate passed
+        passed = max(
+            0,
+            totals["tests"]
+            - totals["failures"]
+            - totals["errors"]
+            - totals["skipped"]
+            - totals["disabled"],
+        )
+        success = totals["failures"] == 0 and totals["errors"] == 0
+        status_icon = "✅ PASS" if success else "❌ FAIL"
+
+        # GitHub Step Summary
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Disabled** | `{totals["disabled"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+
+        # Set outputs
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"combined-report-path={out_file}\n")
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"passed={passed}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"skipped={totals['skipped']}\n")
+            f.write(f"total-time={total_time:.6f}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if fail_on_failure and not success:
+            raise SystemExit("Combined test suite contains failures or errors")
+
+    - name: Upload combined JUnit report
+      id: upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-path }}/${{ inputs.output-filename }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+sav ไฟล์นี้ไว้ที่:
+
+.github/actions/merge-junit/action.yml
+ส่ง file ทั้งหมดมาให้หน่อย
+นี่คือไฟล์ทั้งหมดสำหรับ Composite Action ครับ
+
+1. โครงสร้างโฟลเดอร์
+.github/
+└── actions/
+    └── merge-junit/
+        ├── action.yml
+        └── README.md
+2. ไฟล์ action.yml
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into a single combined report and write a summary to GitHub Step Summary'
+author: 'EKADONIS'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  pattern:
+    description: 'Artifact name pattern to download (e.g. junit-*)'
+    required: false
+    default: 'junit-*'
+  download-artifacts:
+    description: 'Whether to download artifacts (set to false if files are already present)'
+    required: false
+    default: 'true'
+  download-path:
+    description: 'Path where artifacts will be downloaded / searched'
+    required: false
+    default: 'junit-results'
+  output-path:
+    description: 'Directory to write the combined report'
+    required: false
+    default: 'combined-results'
+  output-filename:
+    description: 'Filename of the combined JUnit report'
+    required: false
+    default: 'junit-combined.xml'
+  report-name:
+    description: 'Name attribute for the root <testsuites> element'
+    required: false
+    default: 'EKADONIS JCS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Whether the action should fail if there are failures or errors'
+    required: false
+    default: 'false'
+  artifact-name:
+    description: 'Name of the uploaded combined artifact'
+    required: false
+    default: 'ekadonis-junit-combined'
+  retention-days:
+    description: 'Retention days for the uploaded artifact'
+    required: false
+    default: '90'
+
+outputs:
+  combined-report-path:
+    description: 'Full path to the combined JUnit XML file'
+    value: ${{ steps.merge.outputs.combined-report-path }}
+  total-tests:
+    description: 'Total number of tests'
+    value: ${{ steps.merge.outputs.total-tests }}
+  passed:
+    description: 'Number of passed tests'
+    value: ${{ steps.merge.outputs.passed }}
+  failures:
+    description: 'Number of failures'
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    description: 'Number of errors'
+    value: ${{ steps.merge.outputs.errors }}
+  skipped:
+    description: 'Number of skipped tests'
+    value: ${{ steps.merge.outputs.skipped }}
+  total-time:
+    description: 'Total duration in seconds'
+    value: ${{ steps.merge.outputs.total-time }}
+  success:
+    description: 'Whether all tests passed (true/false)'
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download all JUnit artifacts
+      if: inputs.download-artifacts == 'true'
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.download-path }}
+        merge-multiple: true
+
+    - name: Inspect downloaded reports
+      shell: bash
+      run: |
+        echo "Looking for JUnit XML files in ${{ inputs.download-path }}..."
+        find "${{ inputs.download-path }}" -type f -name "*.xml" -print || true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        DOWNLOAD_PATH: ${{ inputs.download-path }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OUTPUT_FILENAME: ${{ inputs.output-filename }}
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        download_path = Path(os.environ["DOWNLOAD_PATH"])
+        output_path = Path(os.environ["OUTPUT_PATH"])
+        output_filename = os.environ["OUTPUT_FILENAME"]
+        report_name = os.environ["REPORT_NAME"]
+        fail_on_failure = os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1", "yes")
+
+        files = sorted(download_path.rglob("*.xml"))
+
+        if not files:
+            raise SystemExit(f"No JUnit XML reports found under {download_path}")
+
+        combined = ET.Element("testsuites")
+        totals = {
+            "tests": 0,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "disabled": 0,
+        }
+        total_time = 0.0
+
+        for path in files:
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError as e:
+                raise SystemExit(f"Failed to parse {path}: {e}")
+
+            if root.tag == "testsuite":
+                suites = [root]
+            elif root.tag == "testsuites":
+                suites = list(root.findall("testsuite"))
+            else:
+                raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+            for suite in suites:
+                if "name" not in suite.attrib or not suite.attrib["name"].strip():
+                    suite.set("name", path.stem)
+
+                combined.append(suite)
+
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0") or 0)
+
+                time_val = suite.attrib.get("time", "0") or "0"
+                total_time += float(time_val)
+
+        for key, value in totals.items():
+            if value > 0 or key in ("tests", "failures", "errors", "skipped"):
+                combined.set(key, str(value))
+
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", report_name)
+
+        ET.indent(combined)
+
+        output_path.mkdir(parents=True, exist_ok=True)
+        out_file = output_path / output_filename
+
+        ET.ElementTree(combined).write(
+            out_file,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+        print(f"Merged {len(files)} reports → {totals['tests']} tests → {out_file}")
+
+        # Calculate passed
+        passed = max(
+            0,
+            totals["tests"]
+            - totals["failures"]
+            - totals["errors"]
+            - totals["skipped"]
+            - totals["disabled"],
+        )
+        success = totals["failures"] == 0 and totals["errors"] == 0
+        status_icon = "✅ PASS" if success else "❌ FAIL"
+
+        # GitHub Step Summary
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Disabled** | `{totals["disabled"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+
+        # Set outputs
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"combined-report-path={out_file}\n")
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"passed={passed}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"skipped={totals['skipped']}\n")
+            f.write(f"total-time={total_time:.6f}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if fail_on_failure and not success:
+            raise SystemExit("Combined test suite contains failures or errors")
+
+    - name: Upload combined JUnit report
+      id: upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-path }}/${{ inputs.output-filename }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+3. ไฟล์ README.md
+markdown
+# Merge JUnit Reports
+
+Composite Action สำหรับรวมไฟล์ JUnit XML หลายไฟล์เข้าด้วยกันเป็นรายงานเดียว พร้อมเขียนสรุปผลลง GitHub Step Summary
+
+## Features
+
+- ดาวน์โหลด artifact ตาม pattern ที่กำหนด
+- รวมหลายไฟล์ JUnit XML (`<testsuite>` หรือ `<testsuites>`)
+- คำนวณ totals (tests, failures, errors, skipped, disabled, time)
+- เขียนสรุปผลลง `$GITHUB_STEP_SUMMARY`
+- อัปโหลด artifact รายงานรวม
+- รองรับ `fail-on-test-failure`
+
+## Usage
+
+```yaml
+jobs:
+  merge-junit:
+    name: Merge JUnit reports
+    if: always()
+    needs:
+      - test-pr
+      - test-full
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Merge JUnit reports
+        id: merge
+        uses: ./.github/actions/merge-junit
+        with:
+          pattern: junit-*
+          fail-on-test-failure: true
+
+      - name: Show results
+        run: |
+          echo "Total tests : ${{ steps.merge.outputs.total-tests }}"
+          echo "Passed      : ${{ steps.merge.outputs.passed }}"
+          echo "Failures    : ${{ steps.merge.outputs.failures }}"
+          echo "Success     : ${{ steps.merge.outputs.success }}"
+Inputs
+Input	Description	Default
+pattern	Artifact name pattern	junit-*
+download-artifacts	ดาวน์โหลด artifact หรือไม่	true
+download-path	โฟลเดอร์สำหรับค้นหา/ดาวน์โหลด	junit-results
+output-path	โฟลเดอร์เก็บรายงานรวม	combined-results
+output-filename	ชื่อไฟล์รายงานรวม	junit-combined.xml
+report-name	ชื่อใน root <testsuites>	EKADONIS JCS Combined Test Results
+fail-on-test-failure	ให้ action fail เมื่อมี failure/error	false
+artifact-name	ชื่อ artifact ที่อัปโหลด	ekadonis-junit-combined
+retention-days	จำนวนวันเก็บ artifact	90
+Outputs
+Output	Description
+combined-report-path	path ของไฟล์รายงานรวม
+total-tests	จำนวน test ทั้งหมด
+passed	จำนวน test ที่ผ่าน
+failures	จำนวน failures
+errors	จำนวน errors
+skipped	จำนวน skipped
+total-time	เวลาทั้งหมด (วินาที)
+success	true / false
+
+---
+
+วางทั้ง 2 ไฟล์ตามโครงสร้างด้านบนได้เลยครับ
+ส่ง file action.yml มาให้หน่อย
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into a single combined report and write a summary to GitHub Step Summary'
+author: 'EKADONIS'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  pattern:
+    description: 'Artifact name pattern to download (e.g. junit-*)'
+    required: false
+    default: 'junit-*'
+  download-artifacts:
+    description: 'Whether to download artifacts (set to false if files are already present)'
+    required: false
+    default: 'true'
+  download-path:
+    description: 'Path where artifacts will be downloaded / searched'
+    required: false
+    default: 'junit-results'
+  output-path:
+    description: 'Directory to write the combined report'
+    required: false
+    default: 'combined-results'
+  output-filename:
+    description: 'Filename of the combined JUnit report'
+    required: false
+    default: 'junit-combined.xml'
+  report-name:
+    description: 'Name attribute for the root <testsuites> element'
+    required: false
+    default: 'EKADONIS JCS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Whether the action should fail if there are failures or errors'
+    required: false
+    default: 'false'
+  artifact-name:
+    description: 'Name of the uploaded combined artifact'
+    required: false
+    default: 'ekadonis-junit-combined'
+  retention-days:
+    description: 'Retention days for the uploaded artifact'
+    required: false
+    default: '90'
+
+outputs:
+  combined-report-path:
+    description: 'Full path to the combined JUnit XML file'
+    value: ${{ steps.merge.outputs.combined-report-path }}
+  total-tests:
+    description: 'Total number of tests'
+    value: ${{ steps.merge.outputs.total-tests }}
+  passed:
+    description: 'Number of passed tests'
+    value: ${{ steps.merge.outputs.passed }}
+  failures:
+    description: 'Number of failures'
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    description: 'Number of errors'
+    value: ${{ steps.merge.outputs.errors }}
+  skipped:
+    description: 'Number of skipped tests'
+    value: ${{ steps.merge.outputs.skipped }}
+  total-time:
+    description: 'Total duration in seconds'
+    value: ${{ steps.merge.outputs.total-time }}
+  success:
+    description: 'Whether all tests passed (true/false)'
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download all JUnit artifacts
+      if: inputs.download-artifacts == 'true'
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.download-path }}
+        merge-multiple: true
+
+    - name: Inspect downloaded reports
+      shell: bash
+      run: |
+        echo "Looking for JUnit XML files in ${{ inputs.download-path }}..."
+        find "${{ inputs.download-path }}" -type f -name "*.xml" -print || true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        DOWNLOAD_PATH: ${{ inputs.download-path }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OUTPUT_FILENAME: ${{ inputs.output-filename }}
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        download_path = Path(os.environ["DOWNLOAD_PATH"])
+        output_path = Path(os.environ["OUTPUT_PATH"])
+        output_filename = os.environ["OUTPUT_FILENAME"]
+        report_name = os.environ["REPORT_NAME"]
+        fail_on_failure = os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1", "yes")
+
+        files = sorted(download_path.rglob("*.xml"))
+
+        if not files:
+            raise SystemExit(f"No JUnit XML reports found under {download_path}")
+
+        combined = ET.Element("testsuites")
+        totals = {
+            "tests": 0,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "disabled": 0,
+        }
+        total_time = 0.0
+
+        for path in files:
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError as e:
+                raise SystemExit(f"Failed to parse {path}: {e}")
+
+            if root.tag == "testsuite":
+                suites = [root]
+            elif root.tag == "testsuites":
+                suites = list(root.findall("testsuite"))
+            else:
+                raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+            for suite in suites:
+                if "name" not in suite.attrib or not suite.attrib["name"].strip():
+                    suite.set("name", path.stem)
+
+                combined.append(suite)
+
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0") or 0)
+
+                time_val = suite.attrib.get("time", "0") or "0"
+                total_time += float(time_val)
+
+        for key, value in totals.items():
+            if value > 0 or key in ("tests", "failures", "errors", "skipped"):
+                combined.set(key, str(value))
+
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", report_name)
+
+        ET.indent(combined)
+
+        output_path.mkdir(parents=True, exist_ok=True)
+        out_file = output_path / output_filename
+
+        ET.ElementTree(combined).write(
+            out_file,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+        print(f"Merged {len(files)} reports → {totals['tests']} tests → {out_file}")
+
+        # Calculate passed
+        passed = max(
+            0,
+            totals["tests"]
+            - totals["failures"]
+            - totals["errors"]
+            - totals["skipped"]
+            - totals["disabled"],
+        )
+        success = totals["failures"] == 0 and totals["errors"] == 0
+        status_icon = "✅ PASS" if success else "❌ FAIL"
+
+        # GitHub Step Summary
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Disabled** | `{totals["disabled"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+
+        # Set outputs
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"combined-report-path={out_file}\n")
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"passed={passed}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"skipped={totals['skipped']}\n")
+            f.write(f"total-time={total_time:.6f}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if fail_on_failure and not success:
+            raise SystemExit("Combined test suite contains failures or errors")
+
+    - name: Upload combined JUnit report
+      id: upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-path }}/${{ inputs.output-filename }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+ทำ action.yml ให้หน่อย
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into a single combined report and write a summary to GitHub Step Summary'
+author: 'EKADONIS'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  pattern:
+    description: 'Artifact name pattern to download (e.g. junit-*)'
+    required: false
+    default: 'junit-*'
+  download-artifacts:
+    description: 'Whether to download artifacts (set to false if files are already present)'
+    required: false
+    default: 'true'
+  download-path:
+    description: 'Path where artifacts will be downloaded / searched'
+    required: false
+    default: 'junit-results'
+  output-path:
+    description: 'Directory to write the combined report'
+    required: false
+    default: 'combined-results'
+  output-filename:
+    description: 'Filename of the combined JUnit report'
+    required: false
+    default: 'junit-combined.xml'
+  report-name:
+    description: 'Name attribute for the root <testsuites> element'
+    required: false
+    default: 'EKADONIS JCS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Whether the action should fail if there are failures or errors'
+    required: false
+    default: 'false'
+  artifact-name:
+    description: 'Name of the uploaded combined artifact'
+    required: false
+    default: 'ekadonis-junit-combined'
+  retention-days:
+    description: 'Retention days for the uploaded artifact'
+    required: false
+    default: '90'
+
+outputs:
+  combined-report-path:
+    description: 'Full path to the combined JUnit XML file'
+    value: ${{ steps.merge.outputs.combined-report-path }}
+  total-tests:
+    description: 'Total number of tests'
+    value: ${{ steps.merge.outputs.total-tests }}
+  passed:
+    description: 'Number of passed tests'
+    value: ${{ steps.merge.outputs.passed }}
+  failures:
+    description: 'Number of failures'
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    description: 'Number of errors'
+    value: ${{ steps.merge.outputs.errors }}
+  skipped:
+    description: 'Number of skipped tests'
+    value: ${{ steps.merge.outputs.skipped }}
+  total-time:
+    description: 'Total duration in seconds'
+    value: ${{ steps.merge.outputs.total-time }}
+  success:
+    description: 'Whether all tests passed (true/false)'
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download all JUnit artifacts
+      if: inputs.download-artifacts == 'true'
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.download-path }}
+        merge-multiple: true
+
+    - name: Inspect downloaded reports
+      shell: bash
+      run: |
+        echo "Looking for JUnit XML files in ${{ inputs.download-path }}..."
+        find "${{ inputs.download-path }}" -type f -name "*.xml" -print || true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        DOWNLOAD_PATH: ${{ inputs.download-path }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OUTPUT_FILENAME: ${{ inputs.output-filename }}
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        download_path = Path(os.environ["DOWNLOAD_PATH"])
+        output_path = Path(os.environ["OUTPUT_PATH"])
+        output_filename = os.environ["OUTPUT_FILENAME"]
+        report_name = os.environ["REPORT_NAME"]
+        fail_on_failure = os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1", "yes")
+
+        files = sorted(download_path.rglob("*.xml"))
+
+        if not files:
+            raise SystemExit(f"No JUnit XML reports found under {download_path}")
+
+        combined = ET.Element("testsuites")
+        totals = {
+            "tests": 0,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "disabled": 0,
+        }
+        total_time = 0.0
+
+        for path in files:
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError as e:
+                raise SystemExit(f"Failed to parse {path}: {e}")
+
+            if root.tag == "testsuite":
+                suites = [root]
+            elif root.tag == "testsuites":
+                suites = list(root.findall("testsuite"))
+            else:
+                raise ValueError(f"Unexpected JUnit root element: {root.tag} in {path}")
+
+            for suite in suites:
+                if "name" not in suite.attrib or not suite.attrib["name"].strip():
+                    suite.set("name", path.stem)
+
+                combined.append(suite)
+
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0") or 0)
+
+                time_val = suite.attrib.get("time", "0") or "0"
+                total_time += float(time_val)
+
+        for key, value in totals.items():
+            if value > 0 or key in ("tests", "failures", "errors", "skipped"):
+                combined.set(key, str(value))
+
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", report_name)
+
+        ET.indent(combined)
+
+        output_path.mkdir(parents=True, exist_ok=True)
+        out_file = output_path / output_filename
+
+        ET.ElementTree(combined).write(
+            out_file,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+        print(f"Merged {len(files)} reports → {totals['tests']} tests → {out_file}")
+
+        passed = max(
+            0,
+            totals["tests"]
+            - totals["failures"]
+            - totals["errors"]
+            - totals["skipped"]
+            - totals["disabled"],
+        )
+        success = totals["failures"] == 0 and totals["errors"] == 0
+        status_icon = "✅ PASS" if success else "❌ FAIL"
+
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({status_icon})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total Tests** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Disabled** | `{totals["disabled"]}` |
+| **Total Duration** | `{total_time:.3f}s` |
+| **Report Files Merged** | `{len(files)}` |
+
+""")
+
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"combined-report-path={out_file}\n")
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"passed={passed}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"skipped={totals['skipped']}\n")
+            f.write(f"total-time={total_time:.6f}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if fail_on_failure and not success:
+            raise SystemExit("Combined test suite contains failures or errors")
+
+    - name: Upload combined JUnit report
+      id: upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-path }}/${{ inputs.output-filename }}
+        if-no-files-found: error
+        retention-days: ${{ inputs.retention-days }}
+ทำ action.yml แบบสั้นๆ
+yaml
+name: 'Merge JUnit Reports'
+description: 'Merge multiple JUnit XML reports into one'
+
+inputs:
+  pattern:
+    description: 'Artifact pattern'
+    default: 'junit-*'
+  report-name:
+    description: 'Root testsuites name'
+    default: 'EKADONIS Combined Test Results'
+  fail-on-test-failure:
+    description: 'Fail if there are failures/errors'
+    default: 'false'
+
+outputs:
+  total-tests:
+    value: ${{ steps.merge.outputs.total-tests }}
+  failures:
+    value: ${{ steps.merge.outputs.failures }}
+  errors:
+    value: ${{ steps.merge.outputs.errors }}
+  success:
+    value: ${{ steps.merge.outputs.success }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download JUnit artifacts
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: junit-results
+        merge-multiple: true
+
+    - name: Merge JUnit XML
+      id: merge
+      shell: python
+      env:
+        REPORT_NAME: ${{ inputs.report-name }}
+        FAIL_ON_TEST_FAILURE: ${{ inputs.fail-on-test-failure }}
+      run: |
+        from pathlib import Path
+        import os
+        import xml.etree.ElementTree as ET
+
+        files = sorted(Path("junit-results").rglob("*.xml"))
+        if not files:
+            raise SystemExit("No JUnit XML reports found")
+
+        combined = ET.Element("testsuites")
+        totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+        total_time = 0.0
+
+        for path in files:
+            root = ET.parse(path).getroot()
+            suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
+
+            for suite in suites:
+                combined.append(suite)
+                for key in totals:
+                    totals[key] += int(suite.attrib.get(key, "0") or 0)
+                total_time += float(suite.attrib.get("time", "0") or 0)
+
+        for k, v in totals.items():
+            combined.set(k, str(v))
+        combined.set("time", f"{total_time:.6f}")
+        combined.set("name", os.environ["REPORT_NAME"])
+
+        ET.indent(combined)
+        Path("combined-results").mkdir(exist_ok=True)
+        out = Path("combined-results/junit-combined.xml")
+        ET.ElementTree(combined).write(out, encoding="utf-8", xml_declaration=True)
+
+        passed = max(0, totals["tests"] - totals["failures"] - totals["errors"] - totals["skipped"])
+        success = totals["failures"] == 0 and totals["errors"] == 0
+
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write(f"""### 🧪 Combined Test Summary ({'✅ PASS' if success else '❌ FAIL'})
+
+| Metrics | Count |
+| :--- | ---: |
+| **Total** | `{totals["tests"]}` |
+| **Passed** | `{passed}` |
+| **Failures** | `{totals["failures"]}` |
+| **Errors** | `{totals["errors"]}` |
+| **Skipped** | `{totals["skipped"]}` |
+| **Duration** | `{total_time:.3f}s` |
+""")
+
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"total-tests={totals['tests']}\n")
+            f.write(f"failures={totals['failures']}\n")
+            f.write(f"errors={totals['errors']}\n")
+            f.write(f"success={'true' if success else 'false'}\n")
+
+        if os.environ.get("FAIL_ON_TEST_FAILURE", "false").lower() in ("true", "1") and not success:
+            raise SystemExit("Tests failed")
+
+    - name: Upload combined report
+      uses: actions/upload-artifact@v4
+      with:
+        name: ekadonis-junit-combined
+        path: combined-results/junit-combined.xml
+        retention-days: 90
+วางไฟล์นี้ที่:
+วางไฟล์นี้ไว้ที่:
+
+.github/actions/merge-junit/action.yml
+รวม action.yml ทั้งหมดให้หน่อย
+ส่ง action.yml ไปทาง Discord
+ทำ action.yml แบบสั้นๆ
+
+
+
+Ask anything
+สามารถถามอะไรก็ได้
+ไม่มีไฟล์ที่เลือก
+Fast
+You are using a free Grok version. Upgrade to Premium
+คุณกำลังใช้งาน Grok ในเวอร์ชันฟรีอยู่ กรุณาอัปเกรดเป็นเวอร์ชันพรีเมียมแทน.
+
