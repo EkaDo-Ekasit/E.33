@@ -375,6 +375,24 @@ import {
   NebulaFactoryExportSummary,
   readPersistedNebulaFactoryExportSummary,
 } from "./utils/nebulaArtifactFactory";
+import {
+  BioenergeticsExportSummary,
+  BioenergeticsLedgerEntry,
+  BioenergeticsRunResult,
+  readPersistedBioenergeticsExportSummary,
+} from "./utils/bioenergeticsLayers";
+import {
+  CircuitEvolveResult,
+  IntegratedCircuitExportSummary,
+  IntegratedCircuitLedgerEntry,
+  readPersistedIcbExportSummary,
+} from "./utils/integratedBioCircuit";
+import {
+  HazardAssessment,
+  HazardExportSummary,
+  HazardLedgerEntry,
+  readPersistedHazardExportSummary,
+} from "./utils/hazardSentinel";
 import { PartnerRegistryView } from "./components/PartnerRegistryView";
 import { ResourceAllocationPanel } from "./components/ResourceAllocationPanel";
 import { MidTierSelectionPanel } from "./components/MidTierSelectionPanel";
@@ -425,6 +443,9 @@ import { BackgroundRuntimeCircuitView } from "./components/BackgroundRuntimeCirc
 import { LiveCompassCircuitView } from "./components/LiveCompassCircuitView";
 import { NebulaSafeLabView } from "./components/NebulaSafeLabView";
 import { NebulaArtifactFactoryView } from "./components/NebulaArtifactFactoryView";
+import { BioenergeticsLayersView } from "./components/BioenergeticsLayersView";
+import { IntegratedBioCircuitView } from "./components/IntegratedBioCircuitView";
+import { HazardSentinelView } from "./components/HazardSentinelView";
 import { HeaderInspector } from "./components/HeaderInspector";
 import { FrameLogTable } from "./components/FrameLogTable";
 import { FrameGenerator } from "./components/FrameGenerator";
@@ -478,6 +499,7 @@ import {
   HeartPulse,
   BarChart3,
   GitPullRequest,
+  GitBranch,
   Compass,
   MapPin,
 } from "lucide-react";
@@ -488,8 +510,8 @@ export default function App() {
   const [isStreaming, setIsStreaming] = useState<boolean>(true);
   const [streamRateHz, setStreamRateHz] = useState<number>(2); // Default 2Hz
   const [activeMainTab, setActiveMainTab] = useState<
-    "inspector" | "generator" | "code" | "book" | "bio" | "genetics" | "quality" | "wave" | "clinic" | "plasma" | "partners" | "resources" | "mid_tier" | "trade" | "time_cell" | "araya" | "tgpsc" | "g01_next" | "spectrocrop" | "vesicle" | "mito_mdp" | "cross_system" | "symphony" | "mam_de" | "atp_reserve" | "pulsar_cell" | "personal_shiva" | "email_manifest" | "umbilical_nexus" | "placenta_knowledge" | "immunohematology" | "blood_circulation" | "umbilical_command_set" | "unified_master_note" | "weibo_snapshot" | "run081_cell" | "hagfish_scb_hunt" | "nebula_master_capsule" | "run097_memory_reconciliation" | "synthetic_lineage_sim" | "token_supply_xr" | "cellular_energy_stress" | "entity_graph_ewbg" | "biophilia_nls_sim" | "isha_system_circuit" | "stella_aarch64_engine" | "system_circuit_bus" | "self_improvement_loop" | "stella_self_discovery" | "external_system_circuit" | "signal_export_transmitter" | "inbound_external_bridge" | "unified_all_port_circuit" | "nebula_unified_core" | "nebula_approval_flow" | "live_geolocation" | "background_runtime_circuit" | "live_compass_circuit" | "nebula_safe_lab" | "nebula_artifact_factory"
-  >("nebula_artifact_factory");
+    "inspector" | "generator" | "code" | "book" | "bio" | "genetics" | "quality" | "wave" | "clinic" | "plasma" | "partners" | "resources" | "mid_tier" | "trade" | "time_cell" | "araya" | "tgpsc" | "g01_next" | "spectrocrop" | "vesicle" | "mito_mdp" | "cross_system" | "symphony" | "mam_de" | "atp_reserve" | "pulsar_cell" | "personal_shiva" | "email_manifest" | "umbilical_nexus" | "placenta_knowledge" | "immunohematology" | "blood_circulation" | "umbilical_command_set" | "unified_master_note" | "weibo_snapshot" | "run081_cell" | "hagfish_scb_hunt" | "nebula_master_capsule" | "run097_memory_reconciliation" | "synthetic_lineage_sim" | "token_supply_xr" | "cellular_energy_stress" | "entity_graph_ewbg" | "biophilia_nls_sim" | "isha_system_circuit" | "stella_aarch64_engine" | "system_circuit_bus" | "self_improvement_loop" | "stella_self_discovery" | "external_system_circuit" | "signal_export_transmitter" | "inbound_external_bridge" | "unified_all_port_circuit" | "nebula_unified_core" | "nebula_approval_flow" | "live_geolocation" | "background_runtime_circuit" | "live_compass_circuit" | "nebula_safe_lab" | "nebula_artifact_factory" | "bioenergetics_layers" | "integrated_bio_circuit" | "hazard_sentinel"
+  >("hazard_sentinel");
 
   // Local Heart Rate history state
   const [heartRateHistory, setHeartRateHistory] = useState<HeartRateEntry[]>([
@@ -679,6 +701,18 @@ export default function App() {
   const [nebulaFactorySummary, setNebulaFactorySummary] =
     useState<NebulaFactoryExportSummary | null>(() =>
       readPersistedNebulaFactoryExportSummary()
+    );
+  const [bioenergeticsSummary, setBioenergeticsSummary] =
+    useState<BioenergeticsExportSummary | null>(() =>
+      readPersistedBioenergeticsExportSummary()
+    );
+  const [icbSummary, setIcbSummary] =
+    useState<IntegratedCircuitExportSummary | null>(() =>
+      readPersistedIcbExportSummary()
+    );
+  const [hazardSummary, setHazardSummary] =
+    useState<HazardExportSummary | null>(() =>
+      readPersistedHazardExportSummary()
     );
 
   // Google Maps Platform Demo Key quota banner state (Tier 1 & 2)
@@ -3031,6 +3065,90 @@ export default function App() {
     });
   };
 
+  const handleEmitBioenergeticsFrame = (
+    frame: SE33FrameData,
+    run: BioenergeticsRunResult
+  ) => {
+    setFrames((prev) => [frame, ...prev.slice(0, 99)]);
+    setSelectedFrame(frame);
+    toast.success("Emitted S.E.33 Frame for Bioenergetics 3-Layer", {
+      description: `Mode=${run.mode} · ${run.nSpikes} spikes · peakForce=${run.peakForce.toFixed(2)}`,
+    });
+  };
+
+  const handleTriggerBioenergeticsKhandha = (
+    bLedger: BioenergeticsLedgerEntry[],
+    run: BioenergeticsRunResult,
+    label: string
+  ) => {
+    const nextTelemetry: KhandhaTelemetryInput = {
+      ...khandhaTelemetry,
+      stimulusLabel: `BIOENERGETICS:${label}:F=${run.peakForce.toFixed(2)}:N${bLedger.length}`,
+    };
+    const nextState = advanceKhandhaStage(khandhaState, nextTelemetry);
+    setKhandhaTelemetry(nextTelemetry);
+    setKhandhaState(nextState);
+    toast.success("Khandha Intake Logged for Bioenergetics 3-Layer", {
+      description: `Stage: ${khandhaState.currentStage} -> ${nextState.currentStage}`,
+    });
+  };
+
+  const handleEmitIcbFrame = (
+    frame: SE33FrameData,
+    result: CircuitEvolveResult
+  ) => {
+    setFrames((prev) => [frame, ...prev.slice(0, 99)]);
+    setSelectedFrame(frame);
+    toast.success("Emitted S.E.33 Frame for Integrated Bio Circuit", {
+      description: `Epochs=${result.epochs} · FinalForce=${result.finalMeanForce.toFixed(3)} · Events=${result.eventCount}`,
+    });
+  };
+
+  const handleTriggerIcbKhandha = (
+    iLedger: IntegratedCircuitLedgerEntry[],
+    result: CircuitEvolveResult,
+    label: string
+  ) => {
+    const nextTelemetry: KhandhaTelemetryInput = {
+      ...khandhaTelemetry,
+      stimulusLabel: `ICB:${label}:F=${result.finalMeanForce.toFixed(3)}:N${iLedger.length}`,
+    };
+    const nextState = advanceKhandhaStage(khandhaState, nextTelemetry);
+    setKhandhaTelemetry(nextTelemetry);
+    setKhandhaState(nextState);
+    toast.success("Khandha Intake Logged for Integrated Bio Circuit", {
+      description: `Stage: ${khandhaState.currentStage} -> ${nextState.currentStage}`,
+    });
+  };
+
+  const handleEmitHazardFrame = (
+    frame: SE33FrameData,
+    assessment: HazardAssessment
+  ) => {
+    setFrames((prev) => [frame, ...prev.slice(0, 99)]);
+    setSelectedFrame(frame);
+    toast.success("Emitted S.E.33 Frame for Hazard Sentinel", {
+      description: `${assessment.state} · ${assessment.hazard} · SIM_ONLY`,
+    });
+  };
+
+  const handleTriggerHazardKhandha = (
+    hLedger: HazardLedgerEntry[],
+    assessment: HazardAssessment,
+    label: string
+  ) => {
+    const nextTelemetry: KhandhaTelemetryInput = {
+      ...khandhaTelemetry,
+      stimulusLabel: `HAZARD:${label}:${assessment.state}:${assessment.hazard}:N${hLedger.length}`,
+    };
+    const nextState = advanceKhandhaStage(khandhaState, nextTelemetry);
+    setKhandhaTelemetry(nextTelemetry);
+    setKhandhaState(nextState);
+    toast.success("Khandha Intake Logged for Hazard Sentinel", {
+      description: `Stage: ${khandhaState.currentStage} -> ${nextState.currentStage}`,
+    });
+  };
+
   const handleGlobalConsolidatedExport = () => {
     try {
       const markdown = generateMasterExportMarkdown({
@@ -3096,6 +3214,9 @@ export default function App() {
         liveCompassCircuit: cmpSummary,
         nebulaSafeLab: nebulaLabSummary,
         nebulaArtifactFactory: nebulaFactorySummary,
+        bioenergeticsLayers: bioenergeticsSummary,
+        integratedBioCircuit: icbSummary,
+        hazardSentinel: hazardSummary,
       });
 
       const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8;" });
@@ -3959,6 +4080,39 @@ export default function App() {
           </button>
 
           <button
+            onClick={() => setActiveMainTab("bioenergetics_layers")}
+            className={`px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap shrink-0 ${
+              activeMainTab === "bioenergetics_layers"
+                ? "bg-emerald-500/30 text-emerald-100 border border-emerald-400/70 shadow-lg shadow-emerald-500/20"
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
+            }`}
+          >
+            <Activity className="w-4 h-4 text-emerald-300" /> Bioenergetics 3L
+          </button>
+
+          <button
+            onClick={() => setActiveMainTab("integrated_bio_circuit")}
+            className={`px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap shrink-0 ${
+              activeMainTab === "integrated_bio_circuit"
+                ? "bg-amber-500/30 text-amber-100 border border-amber-400/70 shadow-lg shadow-amber-500/20"
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
+            }`}
+          >
+            <GitBranch className="w-4 h-4 text-amber-300" /> Integrated Circuit
+          </button>
+
+          <button
+            onClick={() => setActiveMainTab("hazard_sentinel")}
+            className={`px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap shrink-0 ${
+              activeMainTab === "hazard_sentinel"
+                ? "bg-rose-500/30 text-rose-100 border border-rose-400/70 shadow-lg shadow-rose-500/20"
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
+            }`}
+          >
+            <AlertTriangle className="w-4 h-4 text-rose-300" /> Hazard Sentinel
+          </button>
+
+          <button
             onClick={() => setActiveMainTab("time_cell")}
             className={`px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap shrink-0 ${
               activeMainTab === "time_cell"
@@ -4788,6 +4942,42 @@ export default function App() {
               onSummaryChange={setNebulaFactorySummary}
               onEmitFrame={handleEmitNebulaFactoryFrame}
               onTriggerKhandhaIntake={handleTriggerNebulaFactoryKhandha}
+              onTriggerMasterExport={handleGlobalConsolidatedExport}
+            />
+          </div>
+        )}
+
+        {/* MODULE 59: Bioenergetics 3-Layer Simulation (ETC -> Hodgkin-Huxley -> Cross-Bridge) */}
+        {activeMainTab === "bioenergetics_layers" && (
+          <div className="space-y-6">
+            <BioenergeticsLayersView
+              onSummaryChange={setBioenergeticsSummary}
+              onEmitFrame={handleEmitBioenergeticsFrame}
+              onTriggerKhandhaIntake={handleTriggerBioenergeticsKhandha}
+              onTriggerMasterExport={handleGlobalConsolidatedExport}
+            />
+          </div>
+        )}
+
+        {/* MODULE 60: Integrated Closed-Loop Circuit (Abstract Numeric Efficiency Traits) */}
+        {activeMainTab === "integrated_bio_circuit" && (
+          <div className="space-y-6">
+            <IntegratedBioCircuitView
+              onSummaryChange={setIcbSummary}
+              onEmitFrame={handleEmitIcbFrame}
+              onTriggerKhandhaIntake={handleTriggerIcbKhandha}
+              onTriggerMasterExport={handleGlobalConsolidatedExport}
+            />
+          </div>
+        )}
+
+        {/* MODULE 61: Fail-Closed Hazard Sentinel (SIM_ONLY) */}
+        {activeMainTab === "hazard_sentinel" && (
+          <div className="space-y-6">
+            <HazardSentinelView
+              onSummaryChange={setHazardSummary}
+              onEmitFrame={handleEmitHazardFrame}
+              onTriggerKhandhaIntake={handleTriggerHazardKhandha}
               onTriggerMasterExport={handleGlobalConsolidatedExport}
             />
           </div>

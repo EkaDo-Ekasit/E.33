@@ -118,7 +118,7 @@ describe("NS-TC-000001 / Module 58 — NEBULA Defensive Artifact Factory (MC-001
     });
     expect(md).toContain("[54. NS-TC-000001 NEBULA ARTIFACT FACTORY (MC-001..MC-012)]");
     expect(md).toContain("NoExternalAccess=TRUE");
-    expect(md).toContain("[55. SCOPE NOTICE]");
+    expect(md).toContain("SCOPE NOTICE]");
 
     const report = runAllArtifactFactorySelfTests();
     expect(report.allPassed).toBe(true);

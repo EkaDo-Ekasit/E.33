@@ -201,6 +201,18 @@ import {
   NebulaFactoryExportSummary,
   readPersistedNebulaFactoryExportSummary,
 } from "./nebulaArtifactFactory";
+import {
+  BioenergeticsExportSummary,
+  readPersistedBioenergeticsExportSummary,
+} from "./bioenergeticsLayers";
+import {
+  IntegratedCircuitExportSummary,
+  readPersistedIcbExportSummary,
+} from "./integratedBioCircuit";
+import {
+  HazardExportSummary,
+  readPersistedHazardExportSummary,
+} from "./hazardSentinel";
 
 export const TELEMETRY_SNAPSHOTS_STORAGE_KEY = "ekadonis_biotelemetry_snapshots";
 export const GENETICS_LEDGER_STORAGE_KEY = "ekadonis_bio_audit_genetics_ledger_v1";
@@ -353,6 +365,9 @@ export interface ConsolidatedExportInput {
   liveCompassCircuit?: LiveCompassExportSummary | null;
   nebulaSafeLab?: NebulaLabExportSummary | null;
   nebulaArtifactFactory?: NebulaFactoryExportSummary | null;
+  bioenergeticsLayers?: BioenergeticsExportSummary | null;
+  integratedBioCircuit?: IntegratedCircuitExportSummary | null;
+  hazardSentinel?: HazardExportSummary | null;
   exportedAt?: string;
 }
 
@@ -433,6 +448,9 @@ export function readPersistedExportData(): {
   liveCompassCircuit: LiveCompassExportSummary | null;
   nebulaSafeLab: NebulaLabExportSummary | null;
   nebulaArtifactFactory: NebulaFactoryExportSummary | null;
+  bioenergeticsLayers: BioenergeticsExportSummary | null;
+  integratedBioCircuit: IntegratedCircuitExportSummary | null;
+  hazardSentinel: HazardExportSummary | null;
 } {
   const geneticsLedger = readJsonFromLocalStorage<BioAuditLedgerEntry[]>(
     GENETICS_LEDGER_STORAGE_KEY,
@@ -510,6 +528,9 @@ export function readPersistedExportData(): {
   const liveCompassCircuit = readPersistedLiveCompassExportSummary();
   const nebulaSafeLab = readPersistedNebulaLabExportSummary();
   const nebulaArtifactFactory = readPersistedNebulaFactoryExportSummary();
+  const bioenergeticsLayers = readPersistedBioenergeticsExportSummary();
+  const integratedBioCircuit = readPersistedIcbExportSummary();
+  const hazardSentinel = readPersistedHazardExportSummary();
 
   return {
     geneticsLedger: Array.isArray(geneticsLedger) ? geneticsLedger : [],
@@ -567,6 +588,9 @@ export function readPersistedExportData(): {
     liveCompassCircuit,
     nebulaSafeLab,
     nebulaArtifactFactory,
+    bioenergeticsLayers,
+    integratedBioCircuit,
+    hazardSentinel,
   };
 }
 
@@ -652,6 +676,11 @@ export function generateMasterExportMarkdown(state: ConsolidatedExportInput): st
   const nebulaSafeLab = state.nebulaSafeLab ?? persisted.nebulaSafeLab;
   const nebulaArtifactFactory =
     state.nebulaArtifactFactory ?? persisted.nebulaArtifactFactory;
+  const bioenergeticsLayers =
+    state.bioenergeticsLayers ?? persisted.bioenergeticsLayers;
+  const integratedBioCircuit =
+    state.integratedBioCircuit ?? persisted.integratedBioCircuit;
+  const hazardSentinel = state.hazardSentinel ?? persisted.hazardSentinel;
 
   const totalFrames = state.frames.length;
   const validFrames = state.frames.filter((f) => f.isValid).length;
@@ -1330,7 +1359,40 @@ export function generateMasterExportMarkdown(state: ConsolidatedExportInput): st
           "- Artifact Factory  : MODULE=NEBULA_ARTIFACT_FACTORY_MC001_MC012 | DEFENSIVE_TEST_ARTIFACT | APPEND_ONLY=TRUE | NO_OVERWRITE=TRUE",
         ]),
     "",
-    "[55. SCOPE NOTICE]",
+    "[55. NS-TC-000001 BIOENERGETICS 3-LAYER SIMULATION]",
+    ...(bioenergeticsLayers
+      ? [
+          `- Simulation State  : ${bioenergeticsLayers.moduleId} | Mode=${bioenergeticsLayers.mode} | Runs=${bioenergeticsLayers.totalRuns} | O2Limited=${String(bioenergeticsLayers.o2Limited).toUpperCase()}`,
+          `- Biophysics Output : Spikes=${bioenergeticsLayers.nSpikes} (${bioenergeticsLayers.rateHz.toFixed(1)} Hz) | PeakForce=${bioenergeticsLayers.peakForce.toFixed(3)} | ATP/Glucose=${bioenergeticsLayers.atpPerGlucose}`,
+          `- Audit Ledger      : Entries=${bioenergeticsLayers.totalEntries} | ChainValid=${String(bioenergeticsLayers.valid).toUpperCase()} | HeadSHA256=${bioenergeticsLayers.headHash}`,
+        ]
+      : [
+          "- Bioenergetics 3L  : MODULE=BIOENERGETICS_3_LAYER_SIM | ETC->HODGKIN_HUXLEY->CROSS_BRIDGE | EDUCATIONAL_SIM=TRUE",
+        ]),
+    "",
+    "[56. NS-TC-000001 INTEGRATED BIO-FEEDBACK CIRCUIT]",
+    ...(integratedBioCircuit
+      ? [
+          `- Circuit State     : ${integratedBioCircuit.moduleId} | Epochs=${integratedBioCircuit.epochs} | Events=${integratedBioCircuit.totalEvents}`,
+          `- Fitness Delta     : BaselineForce=${integratedBioCircuit.baselineForce.toFixed(3)} -> FinalForce=${integratedBioCircuit.finalForce.toFixed(3)} | ATP_SYNTHASE=${integratedBioCircuit.finalFactors.ATP_SYNTHASE.toFixed(3)} | NAK_ATPASE=${integratedBioCircuit.finalFactors.NAK_ATPASE.toFixed(3)} | NAV_CHANNEL=${integratedBioCircuit.finalFactors.NAV_CHANNEL.toFixed(3)} | MYOSIN=${integratedBioCircuit.finalFactors.MYOSIN.toFixed(3)}`,
+          `- Audit Ledger      : Entries=${integratedBioCircuit.totalEntries} | ChainValid=${String(integratedBioCircuit.valid).toUpperCase()} | HeadSHA256=${integratedBioCircuit.headHash}`,
+        ]
+      : [
+          "- Integrated Circuit: MODULE=INTEGRATED_BIO_CIRCUIT | ABSTRACT_NUMERIC_TRAITS=TRUE | NO_DNA_SEQUENCES=TRUE",
+        ]),
+    "",
+    "[57. NS-TC-000001 FAIL-CLOSED HAZARD SENTINEL]",
+    ...(hazardSentinel
+      ? [
+          `- Sentinel State    : ${hazardSentinel.moduleId} | Mode=${hazardSentinel.mode} | HumanReview=${String(hazardSentinel.requiresHumanReview).toUpperCase()} | State=${hazardSentinel.lastState}`,
+          `- Latest Assessment : Hazard=${hazardSentinel.lastHazard} | Evidence=${hazardSentinel.evidenceCount} | Runs=${hazardSentinel.totalAssessments} | Reason=${hazardSentinel.lastReason}`,
+          `- Audit Ledger      : Entries=${hazardSentinel.totalEntries} | ChainValid=${String(hazardSentinel.valid).toUpperCase()} | HeadSHA256=${hazardSentinel.headHash}`,
+        ]
+      : [
+          "- Hazard Sentinel   : MODULE=HAZARD_SENTINEL_FAIL_CLOSED | MODE=SIM_ONLY | HUMAN_REVIEW=TRUE",
+        ]),
+    "",
+    "[58. SCOPE NOTICE]",
     "- This consolidated export represents live local simulation & protocol telemetry state only.",
     "- All biomedical/genetic computations are non-clinical educational & research artifacts.",
   ];
